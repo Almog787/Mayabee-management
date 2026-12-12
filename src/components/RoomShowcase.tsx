@@ -12,14 +12,19 @@ const svgModules = import.meta.glob("../svg/*.svg", {
   eager: true,
 }) as Record<string, string>
 
-const coverModules = import.meta.glob("../covers/*.webp", {
+const coverModules = import.meta.glob("../covers/*.{webp,jpg,png}", {
   query: "?url",
   import: "default",
   eager: true,
 }) as Record<string, string>
 
 function coverUrl(art: string): string | null {
-  return coverModules[`../covers/${art}.webp`] ?? null
+  return (
+    coverModules[`../covers/${art}.webp`] ??
+    coverModules[`../covers/${art}.jpg`] ??
+    coverModules[`../covers/${art}.png`] ??
+    null
+  )
 }
 
 function artDataUrl(art: string): string {

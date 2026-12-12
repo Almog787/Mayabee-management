@@ -1,0 +1,28 @@
+/* MAYA & BRUNO — Moonlit Courtyard skin over the shared base theme.
+   Midnight indigo slate, warm lantern amber, and silver moonlight. */
+
+:root {
+  --bg-0: #070a14;
+  --bg-1: #101628;
+  --bg-2: #18213a;
+  --stone-1: #28324a;
+  --stone-2: #161d2e;
+  --torch: #ffbe5c;
+  --torch-deep: #d47c24;
+  --gold: #d9b150;
+  --gold-bright: #f7de8a;
+  --parchment: #f0e6cc;
+  --lapis: #5ea3d9;
+  --text: #e6ebf5;
+  --text-dim: #9aa7c4;
+}
+
+#title-bg {
+  background:
+    linear-gradient(180deg, rgba(7, 10, 20, 0.35) 0%, rgba(7, 10, 20, 0.85) 100%),
+    url('art/cover.jpg') center center / cover no-repeat;
+}
+
+#gus-dock {
+  filter: drop-shadow(0 0 12px rgba(102, 224, 146, 0.32));
+}

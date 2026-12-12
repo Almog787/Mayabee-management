@@ -11,493 +11,520 @@ order they spell is checked end to end by `npm run walk:rooms`.
 
 ---
 
-## 1. The Pilgrim's Road (single-player, 7 rooms)
+## 1. Maya & Bruno: The Moonlit Courtyard (single-player, 5 rooms)
 
-**1. The Oubliette**
+**1. חצר הירח**
 
-- Count what the verse tells you to count: the crows in the chalk drawing, the rats in the chalk drawing, the chains on the wall. Three counts, three rings, same order. → **Seven crows, four rats, two chains: set the rings to VII, IV, II.**
+- ספרי משמאל לימין רק את חתולי הטוקסידו שעיניהם הירוקות פקוחות, את העששיות הדולקות באור זהוב, ואת חצאי הירח הכסופים. → **כווני את מנעול השער ל-4 - 3 - 2 (ארבעה חתולים ערים, שלוש עששיות דולקות, שני ירחים).**
+
+**2. חממת העששיות**
+
+- שלוש משקולות מתוך 2, 3, 5, 8 ו-9 חייבות להגיע לסכום 14. אם נשים את ה-9, מה נותר להשלים בשתי אבנים? → **בחרי את המשקולות 2, 3 ו-9 (יחד 14). אף צירוף אחר של שלוש אבנים לא מגיע ל-14.**
+
+**3. מרתף השעונים**
+
+- (1) פתחי את ארון הקיר באמצעות מפתח המרתף מהתיק שלך כדי לגלות את סדר הקריאה של בקבוקי החלב שעל המדף. → **פתחי את ארון הברזל עם מפתח המרתף, ולאחר מכן קראי את הבקבוקים מ-12:00 עם כיוון השעון: MILK.**
+- (2) השעות שעל הבקבוקים הן 12:00, 03:00, 06:00 ו-09:00. סדרי אותן עם כיוון השעון מהשעה שתים-עשרה. → **12:00 הוא M, 03:00 הוא I, 06:00 הוא L, ו-09:00 הוא K. הזיני MILK במנעול התיבה.**
+
+**4. גג הרעפים**
+
+- קחי את הכיוון ההפוך בדיוק ב-180 מעלות לכל ארובה: צפון הופך לדרום, מזרח למערב, דרום-מערב לצפון-מזרח וצפון-מערב לדרום-מזרח. → **כווני את ארבע החוגות ל-S, W, NE, SE.**
+
+**5. עליית הגג והדלת הביתה**
+
+- סדרי את ארבעת התגים לפי הגומחות משמאל לימין (או לפי מספר הפעמונים מ-1 עד 4): ירח מהחממה (פעמון 1), שפם מהגג (2 פעמונים), מפתח מהחצר (3 פעמונים), ופנס מהמרתף (4 פעמונים). → **ירח = H, שפם = O, מפתח = M, פנס = E: כווני את הטבעות למילה HOME כדי לחזור הביתה.**
+
+**Collectibles pooled across the game, by number:** H O M E — the finale's entry above says how they are read.
+
+---
+
+## 2. The Pilgrim's Road (single-player, 7 rooms)
+
+**1. בור השכחה**
+
+- ספרי את מה שהחרוז מורה לספור: העורבים בציור הגיר, העכברושים בציור הגיר, השלשלאות שעל הקיר. שלוש ספירות, שלוש טבעות, באותו הסדר. → **שבעה עורבים, ארבעה עכברושים, שתי שלשלאות: כווני את הטבעות ל-VII, IV, II.**
 - Collectible: **R** (7)
 
-**2. The Guard Room**
+**2. חדר המשמר**
 
-- (1) The tusked one is the Boar — first watch. The Serpent follows him directly. Now: Falcon comes directly after Stag, and the Wolf can stand neither first nor last. → **Draw the bolts: Boar, Serpent, Wolf, Stag, Falcon.**
-- (2) The cabinet back is a false panel, rusted at the seam. You carry a bar of honest iron. → **Click the iron crow in your satchel to hold it, then click the open cabinet.**
+- (1) בעל החטים הוא חזיר הבר — משמרת ראשונה. הנחש בא מיד אחריו. כעת: הבז בא מיד אחרי האייל, והזאב לא יכול לעמוד לא בראשונה ולא באחרונה. → **שלפי את הבריחים לפי הסדר: חזיר בר (Boar), נחש (Serpent), זאב (Wolf), אייל (Stag), בז (Falcon).**
+- (2) גב הארון הוא דופן מדומה, חלודה בתפר. את נושאת מוט של ברזל אמין. → **בחרי את לום הברזל בתיק כדי להחזיק אותו, ואז לחצי על הארון הפתוח.**
 - Collectible: **A** (3)
 
-**3. The Chapel**
+**3. הקפלה**
 
-- Order the bells by each saint's lilies, one to five. And one saint carries a shepherd's crook — the plaque gives him two turns: first AND last. → **Ring: Cuthbert, Edmund, Agnes, Dunstan, Brendan, then Cuthbert again — C, E, A, D, B, C.**
+- סדרי את הפעמונים לפי מספר השושנים של כל קדוש, מאחד עד חמש. ואחד הקדושים נושא מטה רועים — הלוחית נותנת לו שני תורות: ראשון וגם אחרון. → **צלצלי: קותברט, אדמונד, אגנס, דנסטן, ברנדן, ואז קותברט שוב — C, E, A, D, B, C.**
 - Collectible: **U** (4)
 
-**4. The Scriptorium**
+**4. הסקריפטוריום (חדר ההעתקה)**
 
-- (1) You have carried wax since the cell, and fire-makings since the guard room. In your satchel: hold one, click the other. → **Combine the flint & steel with the candle stub to make a lit candle, then use it on the empty sconce by the middle desk.**
-- (2) Line 2, word 4 of the Chronicle is 'no' — that's an N. Keep indexing; the five letters spell a direction you could follow. → **NORTH: 'no', 'Old', 'ravens', 'tunnel', 'hall'. Set the chest dials to N-O-R-T-H.**
+- (1) נשאת שעווה עוד מהתא, ואמצעי הצתה מחדר המשמר. בתיק החפצים שלך: בחרי אחד, ולחצי על השני. → **שלבי את הצור והפלדה עם בדל הנר כדי לקבל נר דולק, ואז השתמשי בו על הפמוט הריק שמעל השולחן המרכזי.**
+- (2) שורה 2, מילה 4 בכרוניקה היא 'no' — כלומר האות N. המשיכי לפי הסדר; חמש האותיות מאייתות כיוון מצפן באנגלית. → **NORTH: 'no', 'Old', 'ravens', 'tunnel', 'hall'. כווני את חוגות התיבה ל-N-O-R-T-H.**
 
-**5. The Still-Room**
+**5. חדר הזיקוק**
 
-- (1) Low on the jar shelf, a parchment corner sticks out from behind a loose board. Then: hold one half in your satchel and click the other. → **Take the left half from behind the shelf board, combine the two halves, then click the kettle.**
-- (2) Poppy three measures, valerian one, honey two. But look at your spoons: what measures exactly one? You have carried it since your cell. Then stir against the engraved sun-arrow, thrice. → **Papaver with the 3-notch spoon, Valeriana with your bent 1-notch spoon, Mel with the 2-notch spoon; stir counter-clockwise 3 times; light the hearth; pump until the FIRST whistle, then draw off.**
+- (1) נמוך על מדף הצנצנות, פינת קלף מציצה מאחורי לוח רופף. אחר כך: בחרי חצי אחד בתיק ולחצי על השני. → **קחי את החצי השמאלי מאחורי לוח המדף, חברי את שני החצאים, ואז לחצי על הקומקום.**
+- (2) שלוש מידות פרג, אחת ולריאן, שתיים דבש. אבל הסתכלי על הכפיות: מה מודד בדיוק אחת? נשאת אותה עוד מהתא. אחר כך ערבבי נגד חץ השמש החרוט, שלוש פעמים. → **הוסיפי Papaver עם כפית 3 החריצים, Valeriana עם הכפית הכפופה בעלת חריץ 1, ו-Mel עם כפית 2 החריצים; ערבבי נגד כיוון השעון 3 פעמים; הדליקי את האח; פמפמי במפוח עד השריקה הראשונה, ואז מזגי.**
 - Collectible: **A** (8)
 
-**6. The Great Hall**
+**6. האולם הגדול**
 
-- (1) Feed the mastiff the drugged meat. Then the handles: the chapel oil was labeled "for the easing of hinges and of souls." → **Hold the drugged meat and click the dog. Then hold the holy oil and click the Wheel. Then the Wheel will turn.**
-- (2) Only handle A moves the innermost ring, and only C moves the outermost. Count what those two rings still need — the middle rings take care of themselves. → **Two pulls of A, one pull of B, two pulls of C — in any order. Keystones up.**
+- (1) האכילי את המסטיף בבשר המורדם. ואז הידיות: השמן מהקפלה נשא תווית "להקלת צירים ולהקלת נשמות." → **החזיקי את הבשר המורדם ולחצי על הכלב. אחר כך החזיקי את שמן הקודש ולחצי על הגלגל. אז הגלגל יסתובב.**
+- (2) רק ידית A מזיזה את הטבעת הפנימית ביותר, ורק C מזיזה את החיצונית ביותר. ספרי כמה סיבובים שתי הטבעות האלה עוד צריכות — האמצעיות יסתדרו. → **שתי משיכות של A, משיכה אחת של B, שתי משיכות של C — בכל סדר שהוא. כל אבני הראשה למעלה. (two pulls of A, one pull of B, two pulls of C)**
 - Collectible: **R** (5)
 
-**7. The Gatehouse**
+**7. בית השער**
 
-- (1) Ignore the order you found them in. The plaque gives the true order: "THE FEWEST RAYS SPEAK FIRST." Count each sun's rays and sort. → **3 rays A, 4 rays U, 5 rays R, 6 rays O, 7 rays R, 8 rays A — set the dials to AURORA. The dawn opens the door.**
-- (2) The crank fills the socket, but the sheared pawl is the real problem. You have carried a bar of honest iron since the guard room. → **Use the crank handle on the socket, wedge the iron crow through the drum spokes, then crank — three full turns.**
+- (1) התעלמי מהסדר שבו מצאת אותן. הלוחית נותנת את הסדר האמיתי: "בעלת מעט הקרניים מדברת ראשונה." ספרי את הקרניים של כל שמש ומייני. → **3 קרניים A, 4 קרניים U, 5 קרניים R, 6 קרניים O, 7 קרניים R, 8 קרניים A — כווני את החוגות ל-AURORA. השחר פותח את הדלת.**
+- (2) הארכובה ממלאת את השקע, אבל שן המחגר השבורה היא הבעיה האמיתית. נשאת איתך מוט ברזל אמין עוד מחדר המשמר. → **השתמשי בידית הארכובה על השקע, תקעי את לום הברזל בין חישורי התוף, ואז סובבי — שלושה סיבובים מלאים.**
 
 **Collectibles pooled across the game, by number:** A U R O R A — the finale's entry above says how they are read.
 
 ---
 
-## 2. Starfall Station (single-player, 7 rooms)
+## 3. Starfall Station (single-player, 7 rooms)
 
-**1. Cryo Bay**
+**1. מפרץ ההקפאה**
 
-- A reads 4, B reads 7, D reads 2, and the stamped law says A + B = C + D. Solve for the cracked one. → **C = 4 + 7 − 2 = 9. Enter 4-7-9-2.**
+- A מראה 4, B מראה 7, D מראה 2, והחוק המוטבע אומר A + B = C + D. פתרי עבור המד הסדוק. → **C = 4 + 7 − 2 = 9. הזיני 4-7-9-2.**
 - Collectible: **U** (6)
 
-**2. Hydroponics Ring**
+**2. טבעת ההידרופוניקה**
 
-- The valves are seized — every tile turns CLOCKWISE only. Plan each tile's final facing before you spin past it; a straight has two useful facings, an elbow four. → **Route the middle row up and over the blocked center: right from the inlet, up at the second column, across the top, down at the far corner, out. Turn each tile until the highlighted flow reaches the return.**
+- השסתומים תפוסים — כל אריח מסתובב עם כיוון השעון בלבד. תכנני את הפנייה הסופית של כל אריח לפני שתדלגי עליה; לצינור ישר יש שני כיוונים שימושיים, ולמרפק ארבעה. → **נתבי את השורה האמצעית למעלה ומעל המרכז החתוך: ימינה (right) מהכניסה, למעלה (up) בעמודה השנייה, לרוחב החלק העליון, למטה (down) בפינה הרחוקה, והחוצה. סובבי כל אריח עד שהזרימה המודגשת תגיע ליציאה.**
 - Collectible: **A** (3)
 
-**3. Med Bay**
+**3. מרפאה**
 
-- (1) Four digits fluoresce: 2, 0, 8, 5. And a crewman who "never shuts up" about a lost station left his reasoning on his bunk. Find the year on a wall. → **The memorial reads AURORA STATION — LOST 2085. Enter 2085.**
-- (2) Take the biogel and keycard, log the shard on the tray, then badge the core door. → **Hold nothing — just click the core access door with the keycard in your rig and shard 3 logged.**
+- (1) ארבע ספרות זורחות: 2, 0, 8, 5. ואיש צוות ש"אף פעם לא סותם" על תחנה אבודה השאיר את ההסבר על מיטתו. מצאי את השנה על הקיר. → **לוח ההנצחה קורא: תחנת אורורה — אבדה ב-2085 (AURORA STATION — LOST 2085). הזיני 2085.**
+- (2) קחי את הביוג׳ל ואת כרטיס המפתח, תעדי את הרסיס על המגש, ואז העבירי כרטיס בדלת הליבה. → **אל תחזיקי דבר — פשוט לחצי על דלת הגישה לליבה כשכרטיס המפתח בציוד שלך ורסיס 3 מתועד.**
 - Collectible: **E** (5)
 
-**4. AI Core**
+**4. ליבת ה-AI**
 
-- (1) Long, thin, magnetic. You pocketed exactly that in the cryo bay, under the impression it was junk. → **Hold the magnet stylus and click the breaker panel.**
-- (2) D is poison: if D is up, one of the alarm's two right-hand terms fires no matter what C does. So the door's (C OR D) must be carried by C alone. → **A up, B down, C up, D down.**
+- (1) ארוך, דק, מגנטי. שמת בדיוק דבר כזה בכיס במפרץ ההקפאה, תחת הרושם שזו גרוטאה. → **בחרי את חרט המגנט ולחצי על לוח המפסקים.**
+- (2) D הוא רעל: אם D למעלה, אחד משני האיברים הימניים של האזעקה יופעל בלי קשר למה ש-C עושה. לכן התנאי (C OR D) של הדלת חייב להישען על C בלבד. → **A למעלה (up), B למטה (down), C למעלה (up), D למטה (down).**
 - Collectible: **W** (2)
 
-**5. Observation Deck**
+**5. סיפון התצפית**
 
-- Translate glyph by glyph: triangle-dot is 12. Do the same for yaw and roll, then feed all three to attitude control. → **Pitch 12, yaw 284, roll 0.**
+- תרגמי גליף אחר גליף: משולש-נקודה הם 12. עשי אותו הדבר עבור yaw ו-roll, ואז הזיני את שלושתם לבקרת הזווית. → **Pitch 12, yaw 284, roll 0.**
 - Collectible: **K** (4)
 
-**6. Reactor Control**
+**6. חדר בקרת הכור**
 
-- (1) Metal slug, deep socket, live current. The cryo bay junk drawer already solved this for you. → **Hold the magnet stylus and click the bus panel.**
-- (2) Fifty is the trap: 25+15+10 makes it with three cells — forbidden. Only one PAIR reaches fifty. Start there and the rest places itself. → **40+10 to life support, 25 alone to door servos, 15 alone to uplink pre-charge.**
+- (1) גוש מתכת, שקע עמוק, זרם חי. מגירת הגרוטאות במפרץ ההקפאה כבר פתרה לך את זה. → **בחרי את חרט המגנט ולחצי על לוח הפסים.**
+- (2) חמישים הוא המלכודת: 25+15+10 נותן אותו בשלושה תאים — וזה אסור. רק זוג אחד מגיע לחמישים. התחילי שם והשאר מסתדר מעצמו. → **40+10 לתמיכת חיים, 25 לבד לסרוו הדלת, 15 לבד לטעינה מקדימה למשדר.**
 - Collectible: **P** (7)
 
-**7. Pod Bay**
+**7. מפרץ תאי המילוט**
 
-- (1) What did it fail to find? Cross-check your own log: the blank pod, the 212-kilogram scale, the sealed med file, the empty core that "migrated to maintenance chassis 7". Now read your sleeve. → **Look at your hands. Then let Gus talk. The pod was never your door — the bulkhead behind the bay is.**
-- (2) Thaw the frozen lines before you power them; power the bus before the gyros can fight the spin; null the tumble before the dish will hold a heading and raise the carrier; get RV-7's answer before you commit; the cell bursts last. → **THERMAL, POWER BUS, ATTITUDE, CARRIER, HANDSHAKE, BURST.**
-- (3) The uplink array is through the rear bulkhead — the station's voice. You are going to become a sentence it says. → **Click the opened bulkhead at the back of the bay.**
-- (4) Biogel mends the emitter. The capacitor powers it. The word is written in your six shards — the plaque on the console says how to order them: fewest wave-peaks speaks first. The direction is in your suit log, from the observation deck. → **Gel the emitter, seat the capacitor, type WAKEUP, set AZ 117 / EL 43. Then the console wants the cold-start sequence.**
+- (1) מה הוא לא מצא? הצליבי עם היומן שלך: התא הריק משם, המשקל של 212 ק"ג, התיק הרפואי החתום, הליבה הריקה ש"הועברה לשלדת תחזוקה 7". עכשיו קראי את השרוול שלך. → **הביטי בידיים שלך. ואז תני לגאס לדבר. תא המילוט מעולם לא היה הדלת שלך — הדלת האטומה שמאחורי המפרץ היא כן.**
+- (2) הפשירי את הקווים הקפואים לפני שתזרימי להם כוח; חברי את פס הכוח לפני שהג׳ירוסקופים יילחמו בסחרור; עצרי את הגלגול לפני שהצלחת תחזיק כיוון ותעלה גל נושא; קבלי מענה מ-RV-7 לפני השידור; הקבל פורץ בסוף. → **THERMAL, POWER BUS, ATTITUDE, CARRIER, HANDSHAKE, BURST.**
+- (3) מערך השידור נמצא מעבר לדלת האחורית — הקול של התחנה. את עומדת להפוך למשפט שהיא הוגה. → **לחצי על הדלת האטומה הפתוחה בקצה האחורי של המפרץ.**
+- (4) הביוג׳ל מאחה את הפולט. הקבל מזין אותו. המילה כתובה בששת הרסיסים שלך — הלוחית על הקונסולה אומרת איך לסדר אותם: מיעוט פסגות הגל מדבר ראשון. הכיוון נמצא ביומן החליפה שלך, מסיפון התצפית. → **מרחי ביוג׳ל על הפולט, הושיבי את הקבל, הקלידי WAKEUP, כווני AZ 117 / EL 43. אחר כך הקונסולה תרצה את רצף ההתנעה הקרה.**
 
 **Collectibles pooled across the game, by number:** W A K E U P — the finale's entry above says how they are read.
 
 ---
 
-## 3. The Wild Court (single-player, 7 rooms)
+## 4. The Wild Court (single-player, 7 rooms)
 
-**1. The Sinkhole Nave**
+**1. אולם הבולען**
 
-- Sheathed claws and four toes is the cat; three round toes the tapir. And the third trace? Nothing WALKED there. What travels without feet? → **Left jaguar, middle tapir, right boa — the drag-line is a serpent's. The harpy and the monkey never passed this gate at all.**
+- טפרים מכונסים וארבע אצבעות הם של החתול הגדול; שלוש אצבעות עגולות הן של הטפיר. והעקבה השלישית? שום דבר לא צעד שם. מי נע בלי רגליים? → **משמאל לימין: יגואר (jaguar), טפיר (tapir), בואה (boa) — פס הגרירה הוא של נחש. ההרפיה והקוף כלל לא עברו בשער הזה.**
 - Collectible: **N**
 
-**2. The Ferry Pool**
+**2. בריכת המעבורת**
 
-- The bird can never be left beside the kit OR the figs. Take the bird first; when you bring the second charge over, take the bird BACK with you. → **Bird over, return empty, kit over, bird back, figs over, return empty, bird over. Seven crossings.**
+- אסור להשאיר את הגוזל לבד עם הגור או עם התאנות. העבירי את הגוזל ראשון; כשתביאי את המטען השני, קחי את הגוזל בחזרה איתך. → **גוזל עובר, חזרה ריקה, גור עובר, גוזל חוזר, תאנות עוברות, חזרה ריקה, גוזל עובר. שבע חציות (seven crossings).**
 
-**3. The Painted Grove**
+**3. החורשה המצוירת**
 
-- Two laws kill two borders outright: tapir cannot touch tapir (Heights and Scar), and macaw cannot touch jaguar (Fern and River). Raze those crossings. Then make every outer ground count exactly three neighbours. → **Raze both cross-passes (Heights–Scar and River–Fern) and raise all four ring borders. Then judge it.**
+- שני חוקים פוסלים שני גבולות מיד: טפיר אינו יכול לגעת בטפיר (פסגות וצלקת), וארה אינה יכולה לגעת ביגואר (שרכים ונהר). בטלי את שני המעברים האלה. אחר כך ודאי שלכל שטח חיצוני יש בדיוק שלושה שכנים. → **בטלי את שני המעברים הצולבים (פסגות–צלקת ונהר–שרכים: Heights–Scar, River–Fern) והקימי את כל ארבעת גבולות הטבעת. אז העמידי למשפט.**
 - Collectible: **O**
 
-**4. The Totem of Teeth**
+**4. טוטם השיניים**
 
-- (1) The machete, on the strangler vines. → **Cut drum III free at the totem, then read the reliefs — they are meals, not decorations.**
-- (2) Sky ate shadow-cat. Shadow-cat scorns singer and dancer, so its meal was the coil. Coil ate singer; singer ate dancer. → **Top to bottom: harpy, ocelot, boa, tree-frog, mantis.**
+- (1) המאצ׳טה, על הגפן החונקת. → **חתכי את תוף III לחופשי בטוטם, ואז קראי את התבליטים — הם ארוחות, לא קישוטים.**
+- (2) השמיים אכלו את חתול הצללים. חתול הצללים בז למזמר ולרקדן, ולכן ארוחתו הייתה הפיתול. הפיתול אכל את המזמר; המזמר אכל את הרקדן. → **מלמעלה למטה: הרפיה (harpy), אוצלוט (ocelot), בואה (boa), אילנית (tree-frog), גמל שלמה (mantis).**
 
-**5. The Morpho Gallery**
+**5. גלריית המורפו**
 
-- Hold the amber lens to the mosaic to wake the left wing. Then mirror it: outer stays outer, top stays top — a reflection, not a copy. → **Top-outer azure teardrop, top-inner gold disc, mid-outer violet oval, mid-inner azure disc, low-outer gold teardrop, low-inner violet disc.**
+- הרימי את עדשת הענבר מול הפסיפס כדי להעיר את הכנף השמאלית. אחר כך שקפי אותה בראי: חיצוני נשאר חיצוני, עליון נשאר עליון — השתקפות, לא העתק. → **עליון־חיצוני טיפת תכלת (azure teardrop), עליון־פנימי דיסקית זהב (gold disc), אמצע־חיצוני אליפסה סגולה (violet oval), אמצע־פנימי דיסקית תכלת (azure disc), תחתון־חיצוני טיפת זהב (gold teardrop), תחתון־פנימי דיסקית סגולה (violet disc).**
 - Collectible: **C**
 
-**6. The Tithe Hall**
+**6. אולם המעשר**
 
-- (1) The snapped cord wants cordage. You have carried some since the pool. → **The vine cord, on the broken pan.**
-- (2) Three against three: balance means the lie waits in the two you held back; a tilt means it hides on the LIGHTER side. Then one against one. → **Three against three, then one against one of the lighter group — and if those two balance, it is the third. The Scale never needs a third answer.**
+- (1) החבל הקרוע זקוק לחבל. את נושאת אחד מאז הבריכה. → **חבל הגפן, על הכף השבורה.**
+- (2) שלושה מול שלושה: שוויון אומר שהשקר מחכה בשניים ששמרת בצד; נטייה אומרת שהוא מסתתר בצד הקל יותר. אחר כך אחד מול אחד. → **שלושה מול שלושה (three against three), ואז אחד מול אחד (one against one) מהקבוצה הקלה יותר — ואם שני אלה מתאזנים, זה השלישי. המאזניים לעולם אינם זקוקים לתשובה שלישית.**
 - Collectible: **A**
 
-**7. The Verdict Roots**
+**7. שורשי פסק הדין**
 
-- (1) Everything strange you journaled — the compass, the bird with your voice, 1911 — was one fact wearing many masks. → **You were summoned. The trials were testimony. Touch the Speaking Stone and hear the verdict.**
-- (2) As the totem eats: sky, shadow-cat, coil, singer, dancer. And the advocate insists on the last word. → **C-A-N-O-P-Y. Canopy.**
-- (3) Spread your survey on the Stone. Wax and ochre knead into a seal — and a dead man's compass makes a fine straightedge. → **Map on the Stone; combine beeswax and ochre if you haven't; paste on the map; then walk out.**
+- (1) כל דבר מוזר שרשמת ביומן — המצפן, הציפור עם הקול שלך, 1911 — היה עובדה אחת שעטתה מסכות רבות. → **זומנת לכאן. המבחנים היו עדות. געי באבן הדוברת ושמעי את פסק הדין.**
+- (2) כפי שהטוטם אוכל: שמיים, חתול צללים, פיתול, מזמר, רקדן. והסניגור מתעקש על המילה האחרונה. → **C-A-N-O-P-Y. הקלידי canopy.**
+- (3) פרשי את מפת הסקר שלך על האבן. שעווה ואוכרה נילושות לחותם — ומצפן של אדם מת משמש כסרגל משובח. → **המפה על האבן; חברי שעוות דבורים ואוכרה אם עוד לא עשית זאת; משחת החותם על המפה; ואז צאי החוצה.**
 
 **Collectibles pooled across the game** (unnumbered): N, P, O, Y, C, A — the finale's entry above says how they are read.
 
 ---
 
-## 4. The Gate of Life (single-player, 7 rooms)
+## 5. The Gate of Life (single-player, 7 rooms)
 
-**1. The Carcer**
+**1. הקרקר (הצינוק)**
 
-- Read the verse down the margin: the first letter of each line, top to bottom, five tumblers. → **A-R-E-N-A. And lever the drain with the strigil before you go.**
+- קראי את השיר לאורך השוליים השמאליים: האות הראשונה של כל שורה, מלמעלה למטה, חמישה גלגלים. → **A-R-E-N-A. והניפי את סבכת הניקוז עם הסטריגיליס לפני שאת יוצאת.**
 
-**2. The Armamentarium**
+**2. הנשקייה (Armamentarium)**
 
-- The chaser is the crestless one whose only crestless rival is at the smith; his shield he shares with a second pair of hands; his blade is whatever the complaints have not already given away. → **Smooth egg helm, tall scutum, straight gladius. Sound the inspection.**
+- הרודף הוא זה שראשו חלק ויריבו היחיד נטול הכרבולת אצל הנפח; את אמצעי ההגנה שלו הוא חולק עם זוג ידיים נוסף; והנשק שלו הוא מה שהתלונות טרם שייכו לאחר. → **הקסדה החלקה כביצה (egg helm), המגן הקמור הגבוה (scutum) והחרב הישרה (gladius). השמיעי את פעמון הביקורת.**
 - Collectible: **M** (1)
 
-**3. The Shrine of Nemesis**
+**3. מקדש נמסיס**
 
-- Fill the five, pour it into the three: what stays behind is two. The rest is bookkeeping. → **Fill V, pour into III (2 left in V), empty III, move the 2 across, refill V, top up III — the V holds exactly IIII. Pour it into the lamp.**
+- מלאי את החמישה, מזגי לתוך השלושה: מה שנשאר מאחור הוא שתיים. השאר הוא הנהלת חשבונות. → **מלאי V, מזגי לתוך III (נשאר 2 ב-V), רוקני את III, העבירי אליו את ה-2, מלאי שוב V, השלימי לתוך III — כעת ב-V יש בדיוק IIII. מזגי אותו למנורה.**
 - Collectible: **I** (2)
 
-**4. The Lanista's Tablinum**
+**4. הטאבלינום של הלניסטה**
 
-- (1) Old tablets get re-waxed, not erased. Shave the wax with something a bathhouse would lend you. → **Hold the strigil and use it on the desk tablet: A-R-E-P-O, the second line.**
-- (2) It reads the same four ways: the last row is the first row backward, the fourth is the second backward. → **SATOR / AREPO / TENET / OPERA / ROTAS.**
+- (1) לוחות ישנים נמרחים מחדש בשעווה, לא נמחקים. גלחי את השעווה בכלי שבית מרחץ היה משאיל לך. → **בחרי בסטריגיליס והשתמשי בו על הלוח שעל השולחן: זה חושף את השורה השנייה (AREPO).**
+- (2) הוא נקרא אותו הדבר בארבע דרכים: השורה האחרונה היא השורה הראשונה מהסוף להתחלה, והרביעית היא השנייה במהופך. → **SATOR / AREPO / TENET / OPERA / ROTAS.**
 
-**5. The Hypogeum**
+**5. ההיפוגאום**
 
-- (1) Something in your loculus throws light. Hold it, then touch the niche. → **Hold the bronze mirror and use it on the niche: it catches the light-blade and the plan reads clean.**
-- (2) Follow the plan exactly, one instruction at a time. The wrong rooms are occupied, but the map remembers where you have been. → **Onward two. Turn right, onward two. Turn left, onward one. Turn right, onward one. The stair is the far corner.**
+- (1) יש בתיק שלך משהו שמשקף אור. החזיקי אותו, ואז געי בגומחה. → **בחרי במראת הארד והשתמשי בה על הגומחה: היא לוכדת את להב האור והתוכנית מתגלה בבירור.**
+- (2) עקבי אחר התוכנית בדיוק, הוראה אחת בכל פעם. החדרים השגויים מאוכלסים, אבל המפה זוכרת היכן כבר היית. → **קדימה שניים, פני ימינה, קדימה שניים, פני שמאלה, קדימה אחד, פני ימינה, קדימה אחד (Onward two, turn right, onward two, turn left, onward one, turn right, onward one). המדרגות נמצאות בפינה הרחוקה.**
 - Collectible: **O** (6)
 
-**6. The Great Winch**
+**6. הכננת הגדולה**
 
-- (1) The bronze key's square end matches the brake socket; the capstan socket is cut for a bar like the one from the broken capstan below. → **Hold the winch key and use it on the brake; hold the crank handle and use it on the capstan socket.**
-- (2) Drum's mark times block's sheaves — exactly XII, no less, no more. Three drums, three blocks, one product lands on twelve. → **Mount the III drum and the four-sheave block: three times four is twelve. Heave.**
+- (1) הקצה המרובע של מפתח הארד מתאים לשקע הבלם; שקע הכנן חתוך עבור מוט כמו זה שמהכנן המרוסק למטה. → **בחרי במפתח הכננת והשתמשי בו על הבלם; בחרי בידית הארכובה והשתמשי בה על שקע הכנן.**
+- (2) סימון התוף כפול גלגלי הגלגלת — בדיוק XII, לא פחות, לא יותר. שלושה תופים, שלוש גלגלות, מכפלה אחת בלבד מגיעה לשתים עשרה. → **הרכיבי את תוף III ואת גלגלת ארבעת הגלגלים (III drum, four-sheave block): שלוש כפול ארבע הם שתים עשרה. הרימי.**
 - Collectible: **S** (4)
 
-**7. The Porta Sanavivaria**
+**7. שער החיים (Porta Sanavivaria)**
 
-- (1) Soak the rag in the sacred oil — hold the one, touch the other, in your loculus. The dolabra was made for the bar and the bricks. → **Oiled rag on the hinge, dolabra on the bar, dolabra on the arch. Then read what the alcove holds.**
-- (2) Read the programma, the water-clock, and Felix's note. The procession opens the day; the beasts run in the morning; at the sixth hour the condemned die; the pairs are matched in the afternoon — but never before the arms are proved sharp; the Gate of Life is the day's last mercy. → **Procession, beast-hunt, noon killings, arms proved, the pairs, the sparing — POMPA, VENATIO, MERIDIES, PROBATIO, MVNVS, MISSIO.**
-- (3) Read Felix's tablet. Take the sword he earned. → **Take the rudis from the alcove, then open the gate — the order is already set.**
+- (1) הספיגי את הסמרטוט בשמן המקודש — החזיקי אחד וגעי בשני, בתוך התיק. הדולברה נועדה לבריח וללבנים. → **סמרטוט משומן על הציר, דולברה על הבריח, דולברה על הקשת. ואז קראי מה מחזיקה הגומחה.**
+- (2) קראי את הפרוגרמה, את שעון המים ואת הפתקה של פליקס. המצעד פותח את היום; החיות רצות בבוקר; בשעה השישית הנידונים מתים; הזוגות נלחמים אחר הצהריים — אך לעולם לא לפני שהנשק נבחן; ושער החיים הוא החסד האחרון של היום. → **תהלוכה, ציד חיות, הוצאות להורג בצהריים, בחינת נשק, הזוגות, החנינה — POMPA, VENATIO, MERIDIES, PROBATIO, MVNVS, MISSIO.**
+- (3) קראי את הלוח של פליקס. קחי את החרב שהוא הרוויח. → **קחי את הרודיס (rudis) מן הגומחה, ואז פתחי את השער — הסדר כבר קבוע.**
 
 **Collectibles pooled across the game, by number:** M I S S I O — the finale's entry above says how they are read.
 
 ---
 
-## 5. The Tomb of the Scarab (single-player, 5 rooms)
+## 6. The Tomb of the Scarab (single-player, 5 rooms)
 
-**1. The Antechamber**
+**1. חדר המבוא**
 
-- The figures walk right, toward the door, so those BEHIND the jackal-headed guide are the ones to his left. Count only those: scarabs, then blossoms, then ibis. → **Behind the jackal: 5 scarabs, 3 blossoms, 2 ibis. Set the rings to 5, 3, 2.**
+- הדמויות צועדות ימינה, אל הדלת, ולכן ההולכים מאחורי המדריך בעל ראש התן הם אלה שמשמאלו. ספרי רק אותם: חרפושיות, אז פרחים, אז ציפורי מגלן. → **מאחורי התן: 5 חרפושיות, 3 פרחים, 2 ציפורי מגלן. כווני את הטבעות ל-5, 3, 2.**
 
-**2. The Hall of the Scales**
+**2. אולם המאזניים**
 
-- Exactly three stones from 1, 2, 4, 7 and 9 must total 13. Try the 9 first: could two others make up the last 4? → **The 2, the 4 and the 7. (With the 9, the other two would need to be 1 and 3 — there is no 3.)**
+- שלוש אבנים בדיוק מתוך 1, 2, 4, 7 ו-9 צריכות להסתכם ל-13. נסי את ה-9 קודם: האם שתי אבנים אחרות יכולות להשלים את ה-4 הנותרים? → **ה-2, ה-4 וה-7. (עם ה-9, שתי האחרות היו חייבות להיות 1 ו-3 — ואין אבן 3.)**
 
-**3. The Scribe's Chamber**
+**3. חדר הסופר**
 
-- Signs face the start of their line. On the board they face left, so it reads left to right; in the cartouche the owl faces right, so the name starts at the right-hand end. → **Right to left: owl, reed, reed, loaf — M, A, A, T. Speak MAAT.**
+- הסימנים מביטים אל תחילת השורה שלהם. על הלוח הם פונים שמאלה, ולכן הוא נקרא משמאל לימין; בכרטוש הינשוף פונה ימינה, ולכן השם מתחיל בקצה הימני. → **מימין לשמאל: ינשוף, קנה, קנה, כיכר — M, A, A, T. אמרי MAAT.**
 
-**4. The Star Chamber**
+**4. חדר הכוכבים**
 
-- Sah is the three small stars in a tight row. Sopdet is the bright star right beside them — the other bright star stands far off round the ring. Bring HER to the eastern mark. → **From the start, turn the dial three times anticlockwise (↺): Sopdet, beside Sah's three stars, stands under the mark.**
+- סאח הם שלושת הכוכבים הקטנים בשורה צפופה. סופדת היא הכוכב הבהיר שצמוד ממש אליהם — הכוכב הבהיר השני ניצב הרחק ממול. הביאי אותה אל סימן המזרח. → **מההתחלה, סובבי את החוגה שלוש פעמים נגד כיוון השעון (↺ / three times anticlockwise): סופדת, לצד שלושת כוכבי סאח, נעמדת תחת הסימן.**
 
-**5. The Burial Chamber**
+**5. חדר הקבורה**
 
-- Ibis: the Scribe's amulet. Scarab: the Antechamber's. Star: the Star Chamber's. Feather: the Hall of the Scales'. Read their letters in the hollows' order, left to right. → **A (ibis), N (scarab), K (star), H (feather): ANKH. The beads agree — one, two, three, four.**
+- מגלן: קמע הסופר. חרפושית: קמע חדר המבוא. כוכב: קמע חדר הכוכבים. נוצה: קמע אולם המאזניים. קראי את אותיותיהם בסדר הגומחות, משמאל לימין. → **A (מגלן), N (חרפושית), K (כוכב), H (נוצה): ANKH. וגם החרוזים מסכימים — אחד, שניים, שלושה, ארבעה.**
 
 **Collectibles pooled across the game, by number:** A N K H — the finale's entry above says how they are read.
 
 ---
 
-## 6. Twin Signal Towers (two-player, 7 rooms)
+## 7. Twin Signal Towers (two-player, 7 rooms)
 
-Roles: West Tower = P1 · East Tower = P2.
+Roles: המגדל המערבי = P1 · המגדל המזרחי = P2.
 
-**1. The Watch Room**
+**1. חדר התצפית**
 
-- *West Tower:* Read the code on your wall to your partner (it is theirs). Then set your three dials to the code they read back to you. → **Your West hatch is 3 - 7 - 1.**
-- *West Tower:* Collectible: **S** (2)
-- *East Tower:* Read the code on your wall to your partner (it is theirs). Then set your three dials to the code they read back to you. → **Your East hatch is 5 - 2 - 8.**
+- *המגדל המערבי:* הקריאי לשותף שלך את הקוד שעל הקיר שלך (זה הקוד שלו). לאחר מכן כווני את שלוש החוגות שלך לקוד שהוא מקריא לך בחזרה. → **הפתח המערבי שלך הוא 3 - 7 - 1.**
+- *המגדל המערבי:* Collectible: **S** (2)
+- *המגדל המזרחי:* הקריאי לשותף שלך את הקוד שעל הקיר שלך (זה הקוד שלו). לאחר מכן כווני את שלוש החוגות שלך לקוד שהוא מקריא לך בחזרה. → **הפתח המזרחי שלך הוא 5 - 2 - 8.**
 
-**2. The Lamp Room**
+**2. חדר המנורה**
 
-- *West Tower:* Get your four reef bearings from your partner, panels 1–4. Your plate says: set each panel to the point opposite its reef (N↔S, E↔W). → **West panels: NE, SE, W, S.**
-- *East Tower:* Get your four reef bearings from your partner, panels 1–4. Your plate says: turn each a quarter sunwise from its reef (N→E, E→S, S→W, W→N). → **East panels: E, S, NW, N.**
-- *East Tower:* Collectible: **A** (1)
+- *המגדל המערבי:* בקשי מהשותף שלך את ארבעת כיווני השוניות שלך, לוחות 1–4. הלוחית שלך אומרת: כווני כל לוח לנקודה ההפוכה משוניתו (צפון↔דרום, מזרח↔מערב). → **לוחות המערב: NE, SE, W, S.**
+- *המגדל המזרחי:* בקשי מהשותף שלך את ארבעת כיווני השוניות שלך, לוחות 1–4. הלוחית שלך אומרת: סובבי כל לוח רבע סיבוב עם כיוון השעון משוניתו (צפון→מזרח, מזרח→דרום, דרום→מערב, מערב→צפון). → **לוחות המזרח: E, S, NW, N.**
+- *המגדל המזרחי:* Collectible: **A** (1)
 
-**3. The Signal Gallery**
+**3. גלריית האיתות**
 
-- *West Tower:* Count each burst: four groups, four letters. Read your four counts aloud; your partner looks each up on their page and reads you the word. Do the same for them. → **Your flashes decode to HOLD.**
-- *West Tower:* Collectible: **O** (4)
-- *East Tower:* Count each burst: four groups, four letters. Read your four counts aloud; your partner looks each up on their page and reads you the word. Do the same for them. → **Your flashes decode to TURN.**
+- *המגדל המערבי:* ספרי כל מטח: ארבע קבוצות, ארבע אותיות. הקריאי בקול את ארבע הספירות שלך; השותף שלך מחפש כל אחת בדף שלו ומקריא לך את המילה. עשי אותו הדבר עבורו. → **הבזקי המגדל המערבי מתפענחים ל-HOLD.**
+- *המגדל המערבי:* Collectible: **O** (4)
+- *המגדל המזרחי:* ספרי כל מטח: ארבע קבוצות, ארבע אותיות. הקריאי בקול את ארבע הספירות שלך; השותף שלך מחפש כל אחת בדף שלו ומקריא לך את המילה. עשי אותו הדבר עבורו. → **הבזקי המגדל המזרחי מתפענחים ל-TURN.**
 
-**4. The Chart Room**
+**4. חדר המפות**
 
-- *West Tower:* You can rule out the rock-fouled channels; ask your partner which of the rest are deep enough. → **The only channel both clear of rock AND deep enough is Channel III.**
-- *East Tower:* You can rule out the shallow channels; ask your partner which of the rest are clear of rock. → **The only channel both clear of rock AND deep enough is Channel III.**
-- *East Tower:* Collectible: **H** (3)
+- *המגדל המערבי:* את יכולה לפסול את הנתיבים החסומים בסלעים; שאלי את השותף שלך אילו מהנותרים עמוקים דיים. → **הנתיב היחיד שגם נקי מסלעים וגם עמוק דיו הוא נתיב III.**
+- *המגדל המזרחי:* את יכולה לפסול את הנתיבים הרדודים; שאלי את השותפה שלך אילו מהנותרים נקיים מסלעים. → **הנתיב היחיד שגם נקי מסלעים וגם עמוק דיו הוא נתיב III.**
+- *המגדל המזרחי:* Collectible: **H** (3)
 
-**5. The Bell Loft**
+**5. יציע הפעמון**
 
-- *West Tower:* Read your partner the rule on your plate (it is theirs). Ask them the rule on their plate (it is yours), then apply it to YOUR two gauge numbers. → **West rule is "difference": 9 − 4 = toll 5.**
-- *West Tower:* Collectible: **E** (6)
-- *East Tower:* Read your partner the rule on your plate (it is theirs). Ask them the rule on their plate (it is yours), then apply it to YOUR two gauge numbers. → **East rule is "sum": 5 + 3 = toll 8.**
+- *המגדל המערבי:* הקריאי לשותף שלך את הכלל שעל הלוחית שלך (זהו שלו). שאלי אותו מה הכלל שעל הלוחית שלו (זהו שלך), והחילי אותו על שני מספרי המדים שלך. → **הכלל במערב הוא "הפרש": 9 − 4 = 5 צלצולים.**
+- *המגדל המערבי:* Collectible: **E** (6)
+- *המגדל המזרחי:* הקריאי לשותף שלך את הכלל שעל הלוחית שלך (זהו שלו). שאלי אותו מה הכלל שעל הלוחית שלו (זהו שלך), והחילי אותו על שני מספרי המדים שלך. → **הכלל במזרח הוא "סכום": 5 + 3 = 8 צלצולים.**
 
-**6. The Beam Engine**
+**6. מנוע האלומה**
 
-- *West Tower:* Ask your partner for your five line pressures, in order. Your plate: open the even readings, shut the odd. → **West valves: OPEN, SHUT, OPEN, OPEN, SHUT.**
-- *East Tower:* Ask your partner for your five line pressures, in order. Your plate: open any reading above 30 lb, shut the rest. → **East valves: SHUT, OPEN, OPEN, SHUT, OPEN.**
-- *East Tower:* Collectible: **R** (5)
+- *המגדל המערבי:* בקשי מהשותף את חמשת לחצי הקו שלך לפי הסדר. הכלל שלך: השאירי את הזוגיים מעלה ואת האי-זוגיים מטה. → **שסתומי מערב: OPEN, SHUT, OPEN, OPEN, SHUT (פתוח, סגור, פתוח, פתוח, סגור).**
+- *המגדל המזרחי:* בקשי מהשותף את חמשת לחצי הקו שלך לפי הסדר. הכלל שלך: השאירי מעל 30 ליברות מעלה ואת השאר מטה. → **שסתומי מזרח: SHUT, OPEN, OPEN, SHUT, OPEN (סגור, פתוח, פתוח, סגור, פתוח).**
+- *המגדל המזרחי:* Collectible: **R** (5)
 
-**7. The Lantern Crown**
+**7. כיפת הפנס**
 
-- *West Tower:* Read each other your marks as "needle, letter". Then go round the compass sunwise from north — N, NE, E, SE, S, SW — reading the letter at each point. → **N:A, NE:S, E:H, SE:O, S:R, SW:E — set the wheel to ASHORE.**
-- *East Tower:* Read each other your marks as "needle, letter". Then go round the compass sunwise from north — N, NE, E, SE, S, SW — reading the letter at each point. → **N:A, NE:S, E:H, SE:O, S:R, SW:E — set the wheel to ASHORE.**
+- *המגדל המערבי:* הקריאו זו לזה את הסימנים כ"מחט, אות". אחר כך עברו על המצפן עם כיוון השעון מצפון — N, NE, E, SE, S, SW — וקראו את האות בכל כיוון. → **N:A, NE:S, E:H, SE:O, S:R, SW:E — כווני את הגלגל למילה ASHORE.**
+- *המגדל המזרחי:* הקריאו זו לזה את הסימנים כ"מחט, אות". אחר כך עברו על המצפן עם כיוון השעון מצפון — N, NE, E, SE, S, SW — וקראו את האות בכל כיוון. → **N:A, NE:S, E:H, SE:O, S:R, SW:E — כווני את הגלגל למילה ASHORE.**
 
 **Collectibles pooled across the game, by number:** A S H O R E — the finale's entry above says how they are read.
 
 ---
 
-## 7. The Looking Glass (two-player, 7 rooms)
+## 8. The Looking Glass (two-player, 7 rooms)
 
-Roles: The Waking Side = P1 · The Glass Side = P2.
+Roles: צד הערות = P1 · צד המראה = P2.
 
-**1. The Parlour**
+**1. הטרקלין**
 
-- *The Waking Side:* The backwards word on your wall is your PARTNER's. Read it to them; type the word they read from theirs. → **Your door-word is CANDLE.**
-- *The Waking Side:* Collectible: **R** (1)
-- *The Glass Side:* The backwards word on your wall is your PARTNER's. Read it to them; type the word they read from theirs. → **Your door-word is HEARTH.**
+- *צד הערות:* המילה ההפוכה על הקיר שלך היא של השותף. קראי לו אותה; הקלידי את המילה שהוא יקרא מהקיר שלו. → **מילת הדלת שלך היא CANDLE.**
+- *צד הערות:* Collectible: **R** (1)
+- *צד המראה:* המילה ההפוכה על הקיר שלך היא של השותף. קראי לו אותה; הקלידי את המילה שהוא יקרא מהקיר שלו. → **מילת הדלת שלך היא HEARTH.**
 
-**2. The Library**
+**2. הספרייה**
 
-- *The Waking Side:* Four marks, four letters. Read your marks aloud; your partner looks each up on their page and reads you the word. Do the same for them. → **Your marks spell MOTH.**
-- *The Glass Side:* Four marks, four letters. Read your marks aloud; your partner looks each up on their page and reads you the word. Do the same for them. → **Your marks spell VEIL.**
-- *The Glass Side:* Collectible: **E** (2)
+- *צד הערות:* ארבעה סמלים, ארבע אותיות. הקריאי את הסמלים שלך בקול; השותף ימצא כל אחד בעמוד שלו ויקריא לך את המילה. עשי אותו דבר עבורו. → **הסמלים שלך מאייתים MOTH.**
+- *צד המראה:* ארבעה סמלים, ארבע אותיות. הקריאי את הסמלים שלך בקול; השותף ימצא כל אחד בעמוד שלו ויקריא לך את המילה. עשי אותו דבר עבורו. → **הסמלים שלך מאייתים VEIL.**
+- *צד המראה:* Collectible: **E** (2)
 
-**3. The Nursery**
+**3. חדר הילדים**
 
-- *The Waking Side:* Their room is your mirror: what stands at your left stands at their right. Have them read you their card 1 to 4, then set it backwards — their 4th is your 1st. → **Waking figures: Owl, Hare, Wren, Fox.**
-- *The Waking Side:* Collectible: **V** (3)
-- *The Glass Side:* Their room is your mirror: what stands at your left stands at their right. Have them read you their card 1 to 4, then set it backwards — their 4th is your 1st. → **Glass figures: Wren, Owl, Fox, Hare.**
+- *צד הערות:* החדר שלו הוא המראה שלך: מה שעומד משמאלך עומד מימינו. בקשי שיקריא לך את הכרטיסייה 1 עד 4, והפכי את הסדר — הרביעית אצלו היא הראשונה אצלך. → **דמויות עירות: ינשוף, ארנבת, גדרון, שועל (Owl, Hare, Wren, Fox).**
+- *צד הערות:* Collectible: **V** (3)
+- *צד המראה:* החדר שלו הוא המראה שלך: מה שעומד משמאלך עומד מימינו. בקשי שיקריא לך את הכרטיסייה 1 עד 4, והפכי את הסדר — הרביעית אצלו היא הראשונה אצלך. → **דמויות מראה: גדרון, ינשוף, שועל, ארנבת (Wren, Owl, Fox, Hare).**
 
-**4. The Clock Room**
+**4. חדר השעונים**
 
-- *The Waking Side:* Your clock face shows four digits, backwards, for your partner. When they read you theirs, write the digits in reverse order. → **Your hour is 5271 (the glass clock reads 1725 — reversed).**
-- *The Glass Side:* Your clock face shows four digits, backwards, for your partner. When they read you theirs, write the digits in reverse order. → **Your hour is 8064 (the waking clock reads 4608 — reversed).**
-- *The Glass Side:* Collectible: **L** (4)
+- *צד הערות:* פני השעון שלך מציגים ארבע ספרות, הפוך, עבור השותף. כשהוא מקריא לך את שלו, כתבי את הספרות בסדר הפוך. → **השעה שלך היא 5271 (שעון המראה מציג 1725 — בהיפוך).**
+- *צד המראה:* פני השעון שלך מציגים ארבע ספרות, הפוך, עבור השותף. כשהוא מקריא לך את שלו, כתבי את הספרות בסדר הפוך. → **השעה שלך היא 8064 (שעון העירות מציג 4608 — בהיפוך).**
+- *צד המראה:* Collectible: **L** (4)
 
-**5. The Portrait Gallery**
+**5. גלריית הדיוקנאות**
 
-- *The Waking Side:* Your half: the sitter holds a black bird — that is two of the five. Ask your partner's half to tell the two apart. → **It is the lady in mourning grey with a raven at her shoulder — choose that portrait.**
-- *The Waking Side:* Collectible: **I** (5)
-- *The Glass Side:* Your half: the sitter wears mourning grey — that is two of the five. Ask your partner's half to tell the two apart. → **It is the lady in mourning grey with a raven at her shoulder — choose that portrait.**
+- *צד הערות:* החצי שלך: הדמות מחזיקה ציפור שחורה — זו אחת מתוך שתיים. בקשי את החצי של השותף כדי להבחין ביניהן. → **זוהי הגבירה באפור אבלות עם עורב על כתפה (raven, grey) — בחרי בדיוקן הזה.**
+- *צד הערות:* Collectible: **I** (5)
+- *צד המראה:* החצי שלך: הדמות לובשת אפור אבלות — זו אחת מתוך שתיים. בקשי את החצי של השותף כדי להבחין ביניהן. → **זוהי הגבירה באפור אבלות עם עורב על כתפה (raven, grey) — בחרי בדיוקן הזה.**
 
-**6. The Conservatory**
+**6. החממה**
 
-- *The Waking Side:* Ask your partner to read you the gardener's note. Open the taps whose plant wants water; shut the rest. → **Waking taps: OPEN, OPEN, SHUT, OPEN, SHUT (fern, lily, rose run).**
-- *The Glass Side:* Ask your partner to read you the gardener's note. Open the taps whose plant wants water; shut the rest. → **Glass taps: SHUT, OPEN, SHUT, OPEN, OPEN (orchid, ivy, fern run).**
-- *The Glass Side:* Collectible: **S** (6)
+- *צד הערות:* בקשי מהשותף לקרוא לך את פתק הגנן. הרימי את הברזים של הצמחים הצמאים והורידי את השאר. → **ברזי עירות: OPEN, OPEN, SHUT, OPEN, SHUT (שרך, שושן, ורד זורמים).**
+- *צד המראה:* בקשי מהשותף לקרוא לך את פתק הגנן. הרימי את הברזים של הצמחים הצמאים והורידי את השאר. → **ברזי מראה: SHUT, OPEN, SHUT, OPEN, OPEN (סחלב, קיסוס, שרך זורמים).**
+- *צד המראה:* Collectible: **S** (6)
 
-**7. The Mirror Hall**
+**7. אולם המראות**
 
-- *The Waking Side:* Lay all six shards out by number, 1 to 6 — that reads a word. The glass keeps its name backwards, so reverse it. → **In order the shards read R-E-V-L-I-S. Reversed: SILVER. Set the glass to SILVER.**
-- *The Glass Side:* Lay all six shards out by number, 1 to 6 — that reads a word. The glass keeps its name backwards, so reverse it. → **In order the shards read R-E-V-L-I-S. Reversed: SILVER. Set the glass to SILVER.**
+- *צד הערות:* סדרו את כל ששת השברים לפי מספר, 1 עד 6 — כך מתקבלת מילה. הזכוכית שומרת את שמה לאחור, אז הפכו את האותיות. → **בסדר המספרים השברים נותנים R-E-V-L-I-S. בהיפוך: SILVER. הזיני למראה SILVER.**
+- *צד המראה:* סדרו את כל ששת השברים לפי מספר, 1 עד 6 — כך מתקבלת מילה. הזכוכית שומרת את שמה לאחור, אז הפכו את האותיות. → **בסדר המספרים השברים נותנים R-E-V-L-I-S. בהיפוך: SILVER. הזיני למראה SILVER.**
 
 **Collectibles pooled across the game, by number:** R E V L I S — the finale's entry above says how they are read.
 
 ---
 
-## 8. Silent Alarm (two-player, 7 rooms)
+## 9. Silent Alarm (two-player, 7 rooms)
 
-Roles: The Hand = P1 · The Eye = P2.
+Roles: היד = P1 · העין = P2.
 
-**1. The Service Door**
+**1. דלת השירות**
 
-- *The Hand:* Four digits. Read the code on your screen aloud to your partner; set the four they read back on your keypad. → **Your door code is 5 - 1 - 9 - 3.**
-- *The Hand:* Collectible: **2** (2)
-- *The Eye:* Four digits. Read the code on your screen aloud to your partner; set the four they read back on your keypad. → **Your uplink code is 8 - 2 - 6 - 0.**
+- *היד:* ארבע ספרות. הקריאי בקול את הקוד שעל המסך שלך לשותף; כווני את ארבע החוגות למה שהוא מקריא בחזרה. → **קוד הדלת שלך הוא 5 - 1 - 9 - 3.**
+- *היד:* Collectible: **2** (2)
+- *העין:* ארבע ספרות. הקריאי בקול את הקוד שעל המסך שלך לשותף; כווני את ארבע החוגות למה שהוא מקריא בחזרה. → **קוד הקישור שלך הוא 8 - 2 - 6 - 0.**
 
-**2. The Camera Room**
+**2. חדר המצלמות**
 
-- *The Hand:* Ask for your four logged bearings, then turn each a quarter-turn clockwise: N→E, NE→SE, E→S, SE→SW, S→W, SW→NW, W→N, NW→NE. → **Your cameras: SE, W, N, NE.**
-- *The Eye:* Ask for your four logged bearings, then turn each a quarter-turn clockwise: N→E, NE→SE, E→S, SE→SW, S→W, SW→NW, W→N, NW→NE. → **Your channels: W, S, E, SW.**
-- *The Eye:* Collectible: **7** (1)
+- *היד:* בקשי את ארבעת הכיוונים הרשומים שלך, ואז סובבי כל אחד רבע-מעגל עם השעון: N←E, NE←SE, E←S, SE←SW, S←W, SW←NW, W←N, NW←NE. → **המצלמות שלך: SE, W, N, NE.**
+- *העין:* בקשי את ארבעת הכיוונים הרשומים שלך, ואז סובבי כל אחד רבע-מעגל עם השעון: N←E, NE←SE, E←S, SE←SW, S←W, SW←NW, W←N, NW←NE. → **הערוצים שלך: W, S, E, SW.**
+- *העין:* Collectible: **7** (1)
 
-**3. The Marble Gallery**
+**3. גלריית השיש**
 
-- *The Hand:* Count each burst: flashes, pause, flashes. Four groups, four letters. Your partner's page turns your counts into your word; your page turns theirs into theirs. → **Your word is SAFE.**
-- *The Hand:* Collectible: **4** (4)
-- *The Eye:* Count each burst: flashes, pause, flashes. Four groups, four letters. Your partner's page turns your counts into your word; your page turns theirs into theirs. → **Your word is DARK.**
+- *היד:* ספרי כל מקבץ: הבהובים, הפסקה, הבהובים. ארבע קבוצות, ארבע אותיות. העמוד של השותף הופך את הספירות למילה שלך; העמוד שלך את שלו לשלו. → **המילה שלך היא SAFE.**
+- *היד:* Collectible: **4** (4)
+- *העין:* ספרי כל מקבץ: הבהובים, הפסקה, הבהובים. ארבע קבוצות, ארבע אותיות. העמוד של השותף הופך את הספירות למילה שלך; העמוד שלך את שלו לשלו. → **המילה שלך היא DARK.**
 
-**4. The Records Room**
+**4. חדר הרשומות**
 
-- *The Hand:* You can see which are drilled decoys (I and IV). Ask your partner which the database calls "relocated." → **Box III — the only one on neither list.**
-- *The Eye:* You can read which are "relocated" (II and IV). Ask your partner which are drilled decoys. → **Box III — the only one on neither list.**
-- *The Eye:* Collectible: **9** (3)
+- *היד:* את רואה אילו קודחו (I ו-IV). שאלי את השותף אילו מסד הנתונים מסמן כ"הועברו". → **תיבה III — היחידה שלא מופיעה באף אחת משתי הרשימות.**
+- *העין:* את קוראת אילו "הועברו" (II ו-IV). שאלי את השותף אילו קודחו כפיתיונות. → **תיבה III — היחידה שלא מופיעה באף אחת משתי הרשימות.**
+- *העין:* Collectible: **9** (3)
 
-**5. The Clock Hall**
+**5. אולם השעונים**
 
-- *The Hand:* Your plate holds the EYE's rule; your gauges hold the HAND's numbers — swap with your partner and apply what they read you. → **Set 6 (7 − 1).**
-- *The Hand:* Collectible: **6** (6)
-- *The Eye:* Your plate holds the HAND's rule; your readouts hold the EYE's numbers — swap and apply theirs. → **Set 7 (3 + 4).**
+- *היד:* הלוחית שלך מחזיקה את כלל העין; המחוונים שלך את מספרי היד — החליפו והפעילו את מה שהוא מקריא לך. → **כווני 6 (7 − 1).**
+- *היד:* Collectible: **6** (6)
+- *העין:* הלוחית שלך מחזיקה את כלל היד; הקריאות שלך את מספרי העין — החליפו והפעילו את שלו. → **כווני 7 (3 + 4).**
 
-**6. The Power Room**
+**6. חדר החשמל**
 
-- *The Hand:* Ask for your five loads. Any circuit drawing MORE than 30 A goes DOWN; the rest stay UP — and 30 exactly is not more than 30. → **Your breakers: UP, DOWN, DOWN, UP, UP.**
-- *The Eye:* Ask for your five loads. Any circuit drawing MORE than 30 A goes DOWN; the rest stay UP — and 30 exactly is not more than 30. → **Your breakers: DOWN, DOWN, UP, UP, DOWN.**
-- *The Eye:* Collectible: **1** (5)
+- *היד:* בקשי את חמשת העומסים שלך. כל מעגל שצורך יותר מ-30 אמפר עובר למטה; השאר נשארים למעלה — ו-30 בדיוק אינו מעל 30. → **המפסקים שלך: UP, DOWN, DOWN, UP, UP (מעלה, מטה, מטה, מעלה, מעלה).**
+- *העין:* בקשי את חמשת העומסים שלך. כל מעגל שצורך יותר מ-30 אמפר עובר למטה; השאר נשארים למעלה — ו-30 בדיוק אינו מעל 30. → **המפסקים שלך: DOWN, DOWN, UP, UP, DOWN (מטה, מטה, מעלה, מעלה, מטה).**
+- *העין:* Collectible: **1** (5)
 
-**7. The Vault**
+**7. הכספת**
 
-- *The Hand:* Read each other your pins as "position, digit." Lay all six out by position, one first, and read off the six-digit number. Ignore the Client's code. → **The master is 7-2-9-4-1-6.**
-- *The Eye:* Read each other your pins as "position, digit." Lay all six out by position, one first, and read off the six-digit number. Ignore the Client's code. → **The master is 7-2-9-4-1-6.**
+- *היד:* הקריאו זה לזו את הפינים כ"מיקום, ספרה". סדרו את כל השישה לפי המיקום, אחת ראשונה, וקראו את המספר בן שש הספרות. התעלמו מהקוד של הלקוח. → **המאסטר הוא 7-2-9-4-1-6.**
+- *העין:* הקריאו זה לזו את הפינים כ"מיקום, ספרה". סדרו את כל השישה לפי המיקום, אחת ראשונה, וקראו את המספר בן שש הספרות. התעלמו מהקוד של הלקוח. → **המאסטר הוא 7-2-9-4-1-6.**
 
 **Collectibles pooled across the game, by number:** 7 2 9 4 1 6 — the finale's entry above says how they are read.
 
 ---
 
-## 9. Deep Six (two-player, 7 rooms)
+## 10. Deep Six (two-player, 7 rooms)
 
-Roles: The Diver = P1 · The Tender = P2.
+Roles: הצוללת = P1 · שומרת הקו = P2.
 
-**1. The Deck Hatch**
+**1. פתח הסיפון**
 
-- *The Diver:* Read the three-ring code on your screen to your partner (it is theirs). Then set your rings to the code they read back to you. → **Your deck hatch is 6 - 2 - 9.**
-- *The Diver:* Collectible: **A** (5)
-- *The Tender:* Read the three-ring code on your screen to your partner (it is theirs). Then set your rings to the code they read back to you. → **Your winch brake is 4 - 1 - 7.**
+- *הצוללת:* הקריאי את קוד שלוש הטבעות שעל המסך שלך לשותף (זה הקוד שלו). אחר כך כווני את הטבעות שלך לקוד שהוא מקריא בחזרה. → **פתח הסיפון שלך הוא 6 - 2 - 9.**
+- *הצוללת:* Collectible: **A** (5)
+- *שומרת הקו:* הקריאי את קוד שלוש הטבעות שעל המסך שלך לשותף (זה הקוד שלו). אחר כך כווני את הטבעות שלך לקוד שהוא מקריא בחזרה. → **בלם הכננת שלך הוא 4 - 1 - 7.**
 
-**2. The Buried Airlock**
+**2. תא הלחץ הקבור**
 
-- *The Diver:* Your brief: the airlock returns HARD and RINGING. Have your tender read the four contacts and pick the one that is both. Set column, then row. → **C-4 is the only contact that is both hard and ringing. Dig there.**
-- *The Tender:* Set the three gain figures your diver reads off the sounder; read them all four contacts — cell, hard/soft, ringing/dull. → **Your sonar gain is 0-8-8.**
-- *The Tender:* Collectible: **S** (8)
+- *הצוללת:* התדריך שלך: תא הלחץ מחזיר קשה ומהדהד. בקשי מהתומך להקריא את ארבעת המגעים ובחרי בזה שמקיים את שניהם. כווני עמודה ואז שורה. → **C-4 היא המטרה היחידה שגם קשה וגם מהדהדת. חפרי שם (C4).**
+- *שומרת הקו:* כווני את שלוש ספרות ההגבר שהצוללת קוראת ממד העומק; הקריאי לה את כל ארבעת המגעים. → **הגבר הסונאר שלך הוא 0-8-8.**
+- *שומרת הקו:* Collectible: **S** (8)
 
-**3. The Mirrors**
+**3. המראות**
 
-- *The Diver:* Set the three mirror swivels to the angles on your tender's optical plan; read them the corridor bearing in return. → **Your mirrors are 3 - 7 - 4.**
-- *The Diver:* Collectible: **C** (11)
-- *The Tender:* Swing the lamp to the bearing your diver reads off the wall; read them the three mirror angles from your plan. → **Your lamp bearing is 1 - 9 - 5.**
+- *הצוללת:* כווני את שלוש המראות לזוויות שבתוכנית האופטית של התומך; הקריאי לו את כיוון המסדרון בתמורה. → **המראות שלך הן 3 - 7 - 4.**
+- *הצוללת:* Collectible: **C** (11)
+- *שומרת הקו:* הפני את הפנס לכיוון שהצוללת קוראת מהקיר; הקריאי לה את שלוש זוויות המראה מהתוכנית שלך. → **כיוון הפנס שלך הוא 1 - 9 - 5.**
 
-**4. The Ballast**
+**4. מיכל האיזון**
 
-- *The Diver:* Read your two gauges (12 and 5) to your tender; their panel says whether to add them or take the difference. Set that. → **Your rule is SUM: 12 + 5 = set 17.**
-- *The Tender:* Read your two gauges (13 and 6) to your diver; their side says add or difference. Set that. → **Your rule is GAP: 13 − 6 = set 07.**
-- *The Tender:* Collectible: **E** (14)
+- *הצוללת:* הקריאי את שני השעונים (12 ו-5) לתומך; הלוח שלו אומר אם לחבר או לקחת הפרש. הזיני את התוצאה. → **הכלל שלך הוא סכום (SUM): 12 + 5 = הזיני 17.**
+- *שומרת הקו:* הקריאי את שני השעונים (13 ו-6) לצוללת; בצד שלה כתוב חיבור או הפרש. הזיני את התוצאה. → **הכלל שלך הוא הפרש (GAP): 13 − 6 = הזיני 07.**
+- *שומרת הקו:* Collectible: **E** (14)
 
-**5. The Wireless Key**
+**5. מפתח האלחוט**
 
-- *The Diver:* Read your four flash-counts to your partner; they decode with their page and read you the four-letter word. Enter it. → **Your word is TIDE.**
-- *The Diver:* Collectible: **N** (17)
-- *The Tender:* Read your four flash-counts to your partner; they decode with their page and read you the four-letter word. Enter it. → **Your word is DIVE.**
+- *הצוללת:* הקריאי את ארבע ספירות ההבהובים שלך לשותף; הוא מפענח בעמוד שלו ומקריא לך את המילה בת ארבע האותיות. הזיני אותה. → **המילה שלך היא TIDE.**
+- *הצוללת:* Collectible: **N** (17)
+- *שומרת הקו:* הקריאי את ארבע ספירות ההבהובים שלך לשותף; הוא מפענח בעמוד שלו ומקריא לך את המילה בת ארבע האותיות. הזיני אותה. → **המילה שלך היא DIVE.**
 
-**6. The Engine Telegraph**
+**6. טלגרף המנוע**
 
-- *The Diver:* Lever A drives pointers 1&2, B drives 2&3, C drives 3&4. The target is 1-2-2-1. Work out how many pulls of each. → **Pull A once, B once, C once — that gives 1-2-2-1.**
-- *The Tender:* Set the winch to the two-figure load your diver reads you. → **The winch load is 12.**
-- *The Tender:* Collectible: **D** (20)
+- *הצוללת:* ידית A מזיזה את מחוגים 1 ו-2, B את 2 ו-3, C את 3 ו-4. היעד הוא 1-2-2-1. חשבי כמה משיכות מכל ידית. → **משכי A פעם אחת, B פעם אחת, C פעם אחת — זה נותן 1-2-2-1.**
+- *שומרת הקו:* כווני את הכננת לעומס בן שתי הספרות שהצוללת מקריאה לך. → **עומס הכננת הוא 12.**
+- *שומרת הקו:* Collectible: **D** (20)
 
-**7. The Ascent**
+**7. העלייה**
 
-- *The Diver:* Lay all six marks in fathom order: 5, 8, 11, 14, 17, 20 — then read their letters straight down. → **5-A, 8-S, 11-C, 14-E, 17-N, 20-D → the word is ASCEND.**
-- *The Tender:* Lay all six marks in fathom order: 5, 8, 11, 14, 17, 20 — then read their letters straight down. → **5-A, 8-S, 11-C, 14-E, 17-N, 20-D → the word is ASCEND.**
+- *הצוללת:* סדרי את כל ששת הסימנים לפי עומקם: 5, 8, 11, 14, 17, 20 — וקראי את האותיות שלהם לפי הסדר. → **5-A, 8-S, 11-C, 14-E, 17-N, 20-D ← המילה היא ASCEND.**
+- *שומרת הקו:* סדרי את כל ששת הסימנים לפי עומקם: 5, 8, 11, 14, 17, 20 — וקראי את האותיות שלהם לפי הסדר. → **5-A, 8-S, 11-C, 14-E, 17-N, 20-D ← המילה היא ASCEND.**
 
 **Collectibles pooled across the game, by number:** A S C E N D — the finale's entry above says how they are read.
 
 ---
 
-## 10. The Vault (4-player, 5 rooms)
+## 11. The Vault (4-player, 5 rooms)
 
-Roles: The Cracker = P1 · The Wire = P2 · The Face = P3 · The Wheel = P4.
+Roles: הפורצת = P1 · אשת החוטים = P2 · אשת הפנים = P3 · הנהגת = P4.
 
-**1. Getting In**
+**1. כניסה פנימה**
 
-- *The Cracker:* Read The Wheel nothing; ask them for your rule. Their screen says: "read the figures on your serial plate BACKWARDS". Apply it to your serial plate. → **Your Your Way In code is 3 - 1 - 7.**
-- *The Cracker:* Collectible: **4** (1)
-- *The Wire:* Read The Cracker nothing; ask them for your rule. Their screen says: "add ONE to every figure on your serial plate (9 turns to 0)". Apply it to your serial plate. → **Your Your Way In code is 5 - 2 - 8.**
-- *The Wire:* Collectible: **7** (2)
-- *The Face:* Read The Wire nothing; ask them for your rule. Their screen says: "SWAP the first and last figures of your serial plate". Apply it to your serial plate. → **Your Your Way In code is 9 - 4 - 6.**
-- *The Wheel:* Read The Face nothing; ask them for your rule. Their screen says: "take ONE from every figure on your serial plate (0 turns to 9)". Apply it to your serial plate. → **Your Your Way In code is 1 - 7 - 5.**
+- *הפורצת:* בקשי מהנהגת לקרוא לך את הכלל שעל המסך שלה: "קראי את הספרות שעל לוחית הסדרה הפוך". הפעילי אותו על לוחית הסדרה שלך. → **הקוד שלך עבור הדרך פנימה הוא 3 - 1 - 7.**
+- *הפורצת:* Collectible: **4** (1)
+- *אשת החוטים:* בקשי מהפורצת לקרוא לך את הכלל שעל המסך שלה: "הוסיפי אחת לכל ספרה בלוחית (9 הופך ל-0)". הפעילי אותו על לוחית הסדרה שלך. → **הקוד שלך עבור הדרך פנימה הוא 5 - 2 - 8.**
+- *אשת החוטים:* Collectible: **7** (2)
+- *אשת הפנים:* בקשי מאשת החוטים לקרוא לך את הכלל שעל המסך שלה: "החליפי בין הספרה הראשונה לאחרונה בלוחית". הפעילי אותו על לוחית הסדרה שלך. → **הקוד שלך עבור הדרך פנימה הוא 9 - 4 - 6.**
+- *הנהגת:* בקשי מאשת הפנים לקרוא לך את הכלל שעל המסך שלה: "הפחיתי אחת מכל ספרה בלוחית (0 הופך ל-9)". הפעילי אותו על לוחית הסדרה שלך. → **הקוד שלך עבור הדרך פנימה הוא 1 - 7 - 5.**
 
-**2. Killing the Alarms**
+**2. נטרול האזעקות**
 
-- *The Cracker:* Read The Wheel nothing; ask them for your rule. Their screen says: "add ONE to every figure on your serial plate (9 turns to 0)". Apply it to your serial plate. → **Your Your Cut-Out code is 4 - 8 - 2.**
-- *The Wire:* Read The Cracker nothing; ask them for your rule. Their screen says: "SWAP the first and last figures of your serial plate". Apply it to your serial plate. → **Your Your Cut-Out code is 2 - 0 - 9.**
-- *The Face:* Read The Wire nothing; ask them for your rule. Their screen says: "take ONE from every figure on your serial plate (0 turns to 9)". Apply it to your serial plate. → **Your Your Cut-Out code is 6 - 5 - 1.**
-- *The Face:* Collectible: **1** (3)
-- *The Wheel:* Read The Face nothing; ask them for your rule. Their screen says: "read the figures on your serial plate BACKWARDS". Apply it to your serial plate. → **Your Your Cut-Out code is 7 - 3 - 0.**
-- *The Wheel:* Collectible: **9** (4)
+- *הפורצת:* בקשי מהנהגת לקרוא לך את הכלל שעל המסך שלה: "הוסיפי אחת לכל ספרה בלוחית (9 הופך ל-0)". הפעילי אותו על לוחית הסדרה שלך. → **הקוד שלך עבור קוד הניתוק שלך הוא 4 - 8 - 2.**
+- *אשת החוטים:* בקשי מהפורצת לקרוא לך את הכלל שעל המסך שלה: "החליפי בין הספרה הראשונה לאחרונה בלוחית". הפעילי אותו על לוחית הסדרה שלך. → **הקוד שלך עבור קוד הניתוק שלך הוא 2 - 0 - 9.**
+- *אשת הפנים:* בקשי מאשת החוטים לקרוא לך את הכלל שעל המסך שלה: "הפחיתי אחת מכל ספרה בלוחית (0 הופך ל-9)". הפעילי אותו על לוחית הסדרה שלך. → **הקוד שלך עבור קוד הניתוק שלך הוא 6 - 5 - 1.**
+- *אשת הפנים:* Collectible: **1** (3)
+- *הנהגת:* בקשי מאשת הפנים לקרוא לך את הכלל שעל המסך שלה: "קראי את הספרות שעל לוחית הסדרה הפוך". הפעילי אותו על לוחית הסדרה שלך. → **הקוד שלך עבור קוד הניתוק שלך הוא 7 - 3 - 0.**
+- *הנהגת:* Collectible: **9** (4)
 
-**3. The Manager's Office**
+**3. משרד המנהל**
 
-- *The Cracker:* Read The Wheel nothing; ask them for your rule. Their screen says: "SWAP the first and last figures of your serial plate". Apply it to your serial plate. → **Your Your Lock code is 8 - 6 - 3.**
-- *The Cracker:* Collectible: **3** (5)
-- *The Wire:* Read The Cracker nothing; ask them for your rule. Their screen says: "take ONE from every figure on your serial plate (0 turns to 9)". Apply it to your serial plate. → **Your Your Lock code is 1 - 9 - 4.**
-- *The Wire:* Collectible: **6** (6)
-- *The Face:* Read The Wire nothing; ask them for your rule. Their screen says: "read the figures on your serial plate BACKWARDS". Apply it to your serial plate. → **Your Your Lock code is 5 - 0 - 7.**
-- *The Wheel:* Read The Face nothing; ask them for your rule. Their screen says: "add ONE to every figure on your serial plate (9 turns to 0)". Apply it to your serial plate. → **Your Your Lock code is 6 - 2 - 8.**
+- *הפורצת:* בקשי מהנהגת לקרוא לך את הכלל שעל המסך שלה: "החליפי בין הספרה הראשונה לאחרונה בלוחית". הפעילי אותו על לוחית הסדרה שלך. → **הקוד שלך עבור המנעול שלך הוא 8 - 6 - 3.**
+- *הפורצת:* Collectible: **3** (5)
+- *אשת החוטים:* בקשי מהפורצת לקרוא לך את הכלל שעל המסך שלה: "הפחיתי אחת מכל ספרה בלוחית (0 הופך ל-9)". הפעילי אותו על לוחית הסדרה שלך. → **הקוד שלך עבור המנעול שלך הוא 1 - 9 - 4.**
+- *אשת החוטים:* Collectible: **6** (6)
+- *אשת הפנים:* בקשי מאשת החוטים לקרוא לך את הכלל שעל המסך שלה: "קראי את הספרות שעל לוחית הסדרה הפוך". הפעילי אותו על לוחית הסדרה שלך. → **הקוד שלך עבור המנעול שלך הוא 5 - 0 - 7.**
+- *הנהגת:* בקשי מאשת הפנים לקרוא לך את הכלל שעל המסך שלה: "הוסיפי אחת לכל ספרה בלוחית (9 הופך ל-0)". הפעילי אותו על לוחית הסדרה שלך. → **הקוד שלך עבור המנעול שלך הוא 6 - 2 - 8.**
 
-**4. The Antechamber**
+**4. חדר המבוא**
 
-- *The Cracker:* Read The Wheel nothing; ask them for your rule. Their screen says: "take ONE from every figure on your serial plate (0 turns to 9)". Apply it to your serial plate. → **Your Your Gate code is 3 - 5 - 0.**
-- *The Wire:* Read The Cracker nothing; ask them for your rule. Their screen says: "read the figures on your serial plate BACKWARDS". Apply it to your serial plate. → **Your Your Gate code is 7 - 1 - 2.**
-- *The Face:* Read The Wire nothing; ask them for your rule. Their screen says: "add ONE to every figure on your serial plate (9 turns to 0)". Apply it to your serial plate. → **Your Your Gate code is 4 - 8 - 9.**
-- *The Wheel:* Read The Face nothing; ask them for your rule. Their screen says: "SWAP the first and last figures of your serial plate". Apply it to your serial plate. → **Your Your Gate code is 2 - 0 - 5.**
+- *הפורצת:* בקשי מהנהגת לקרוא לך את הכלל שעל המסך שלה: "הפחיתי אחת מכל ספרה בלוחית (0 הופך ל-9)". הפעילי אותו על לוחית הסדרה שלך. → **הקוד שלך עבור השער שלך הוא 3 - 5 - 0.**
+- *אשת החוטים:* בקשי מהפורצת לקרוא לך את הכלל שעל המסך שלה: "קראי את הספרות שעל לוחית הסדרה הפוך". הפעילי אותו על לוחית הסדרה שלך. → **הקוד שלך עבור השער שלך הוא 7 - 1 - 2.**
+- *אשת הפנים:* בקשי מאשת החוטים לקרוא לך את הכלל שעל המסך שלה: "הוסיפי אחת לכל ספרה בלוחית (9 הופך ל-0)". הפעילי אותו על לוחית הסדרה שלך. → **הקוד שלך עבור השער שלך הוא 4 - 8 - 9.**
+- *הנהגת:* בקשי מאשת הפנים לקרוא לך את הכלל שעל המסך שלה: "החליפי בין הספרה הראשונה לאחרונה בלוחית". הפעילי אותו על לוחית הסדרה שלך. → **הקוד שלך עבור השער שלך הוא 2 - 0 - 5.**
 
-**5. The Vault**
+**5. הכספת**
 
-- *The Cracker:* The odd tumblers fall first, low to high, then the even: the chips go #1, #3, #5, then #2, #4, #6. Whoever holds each reads its digit. → **The master combination is 4 - 1 - 3 - 7 - 9 - 6.**
-- *The Wire:* The odd tumblers fall first, low to high, then the even: the chips go #1, #3, #5, then #2, #4, #6. Whoever holds each reads its digit. → **The master combination is 4 - 1 - 3 - 7 - 9 - 6.**
-- *The Face:* The odd tumblers fall first, low to high, then the even: the chips go #1, #3, #5, then #2, #4, #6. Whoever holds each reads its digit. → **The master combination is 4 - 1 - 3 - 7 - 9 - 6.**
-- *The Wheel:* The odd tumblers fall first, low to high, then the even: the chips go #1, #3, #5, then #2, #4, #6. Whoever holds each reads its digit. → **The master combination is 4 - 1 - 3 - 7 - 9 - 6.**
+- *הפורצת:* קודם נופלים הזיזים האי-זוגיים מהנמוך לגבוה, ואז הזוגיים: האסימונים מסתדרים לפי #1, #3, #5, ואז #2, #4, #6. כל שותפה מקריאה את הספרה שעל האסימון שבידה. → **הצירוף הראשי של הכספת הוא 4 - 1 - 3 - 7 - 9 - 6.**
+- *אשת החוטים:* קודם נופלים הזיזים האי-זוגיים מהנמוך לגבוה, ואז הזוגיים: האסימונים מסתדרים לפי #1, #3, #5, ואז #2, #4, #6. כל שותפה מקריאה את הספרה שעל האסימון שבידה. → **הצירוף הראשי של הכספת הוא 4 - 1 - 3 - 7 - 9 - 6.**
+- *אשת הפנים:* קודם נופלים הזיזים האי-זוגיים מהנמוך לגבוה, ואז הזוגיים: האסימונים מסתדרים לפי #1, #3, #5, ואז #2, #4, #6. כל שותפה מקריאה את הספרה שעל האסימון שבידה. → **הצירוף הראשי של הכספת הוא 4 - 1 - 3 - 7 - 9 - 6.**
+- *הנהגת:* קודם נופלים הזיזים האי-זוגיים מהנמוך לגבוה, ואז הזוגיים: האסימונים מסתדרים לפי #1, #3, #5, ואז #2, #4, #6. כל שותפה מקריאה את הספרה שעל האסימון שבידה. → **הצירוף הראשי של הכספת הוא 4 - 1 - 3 - 7 - 9 - 6.**
 
 **Collectibles pooled across the game, by number:** 4 7 1 9 3 6 — the finale's entry above says how they are read.
 
 ---
 
-## 11. Trial by Jury (4-player, 5 rooms)
+## 12. Trial by Jury (4-player, 5 rooms)
 
-Roles: The Heron = P1 · The Gecko = P2 · The Boar = P3 · The Parrot = P4.
+Roles: האנפה = P1 · השממית = P2 · חזיר הבר = P3 · התוכי = P4.
 
-**1. The Fig-Tree**
+**1. עץ התאנה**
 
-- *The Heron:* Ask The Parrot for the bench's ruling on you: "you have the first and last counts the wrong way round — SWAP them". Apply it to your tally. → **The figure your account needs is 4 - 2 - 8.**
-- *The Heron:* Collectible: **C** (1)
-- *The Gecko:* Ask The Heron for the bench's ruling on you: "an echo doubled one of each — TAKE ONE from each count (0 turns to 9)". Apply it to your tally. → **The figure your account needs is 1 - 7 - 3.**
-- *The Boar:* Ask The Gecko for the bench's ruling on you: "give your tally from the LAST thing you counted back to the first". Apply it to your tally. → **The figure your account needs is 9 - 0 - 5.**
-- *The Parrot:* Ask The Boar for the bench's ruling on you: "the dark hid one of every kind — ADD ONE to each count (9 turns to 0)". Apply it to your tally. → **The figure your account needs is 6 - 5 - 1.**
+- *האנפה:* בקשי מהתוכי לקרוא לך את פסיקת בית המשפט לגבייך: "ספירתך הראשונה והאחרונה הפוכות — החליפי ביניהן". הפעילי אותה על המניין שלך. → **המספר שגרסתך דורשת הוא 4 - 2 - 8.**
+- *האנפה:* Collectible: **C** (1)
+- *השממית:* בקשי מהאנפה לקרוא לך את פסיקת בית המשפט לגבייך: "הד הכפיל אחד מכל סוג — הפחיתי אחת מכל ספירה (0 הופך ל-9)". הפעילי אותה על המניין שלך. → **המספר שגרסתך דורשת הוא 1 - 7 - 3.**
+- *חזיר הבר:* בקשי מהשממית לקרוא לך את פסיקת בית המשפט לגבייך: "מסרי את המניין שלך מהדבר האחרון שספרת בחזרה לראשון". הפעילי אותה על המניין שלך. → **המספר שגרסתך דורשת הוא 9 - 0 - 5.**
+- *התוכי:* בקשי מחזיר הבר לקרוא לך את פסיקת בית המשפט לגבייך: "החשיכה הסתירה אחד מכל סוג — הוסיפי אחת לכל ספירה (9 הופך ל-0)". הפעילי אותה על המניין שלך. → **המספר שגרסתך דורשת הוא 6 - 5 - 1.**
 
-**2. The Truce-Stone**
+**2. אבן השביתה**
 
-- *The Heron:* Ask The Parrot for the bench's ruling on you: "an echo doubled one of each — TAKE ONE from each count (0 turns to 9)". Apply it to your tally. → **The figure your account needs is 3 - 8 - 0.**
-- *The Gecko:* Ask The Heron for the bench's ruling on you: "give your tally from the LAST thing you counted back to the first". Apply it to your tally. → **The figure your account needs is 7 - 4 - 9.**
-- *The Gecko:* Collectible: **R** (2)
-- *The Boar:* Ask The Gecko for the bench's ruling on you: "the dark hid one of every kind — ADD ONE to each count (9 turns to 0)". Apply it to your tally. → **The figure your account needs is 2 - 1 - 6.**
-- *The Parrot:* Ask The Boar for the bench's ruling on you: "you have the first and last counts the wrong way round — SWAP them". Apply it to your tally. → **The figure your account needs is 5 - 2 - 4.**
+- *האנפה:* בקשי מהתוכי לקרוא לך את פסיקת בית המשפט לגבייך: "הד הכפיל אחד מכל סוג — הפחיתי אחת מכל ספירה (0 הופך ל-9)". הפעילי אותה על המניין שלך. → **המספר שגרסתך דורשת הוא 3 - 8 - 0.**
+- *השממית:* בקשי מהאנפה לקרוא לך את פסיקת בית המשפט לגבייך: "מסרי את המניין שלך מהדבר האחרון שספרת בחזרה לראשון". הפעילי אותה על המניין שלך. → **המספר שגרסתך דורשת הוא 7 - 4 - 9.**
+- *השממית:* Collectible: **R** (2)
+- *חזיר הבר:* בקשי מהשממית לקרוא לך את פסיקת בית המשפט לגבייך: "החשיכה הסתירה אחד מכל סוג — הוסיפי אחת לכל ספירה (9 הופך ל-0)". הפעילי אותה על המניין שלך. → **המספר שגרסתך דורשת הוא 2 - 1 - 6.**
+- *התוכי:* בקשי מחזיר הבר לקרוא לך את פסיקת בית המשפט לגבייך: "ספירתך הראשונה והאחרונה הפוכות — החליפי ביניהן". הפעילי אותה על המניין שלך. → **המספר שגרסתך דורשת הוא 5 - 2 - 4.**
 
-**3. The Muddy Bank**
+**3. הגדה הבוצית**
 
-- *The Heron:* Ask The Parrot for the bench's ruling on you: "give your tally from the LAST thing you counted back to the first". Apply it to your tally. → **The figure your account needs is 6 - 1 - 7.**
-- *The Gecko:* Ask The Heron for the bench's ruling on you: "the dark hid one of every kind — ADD ONE to each count (9 turns to 0)". Apply it to your tally. → **The figure your account needs is 0 - 9 - 3.**
-- *The Boar:* Ask The Gecko for the bench's ruling on you: "you have the first and last counts the wrong way round — SWAP them". Apply it to your tally. → **The figure your account needs is 4 - 5 - 8.**
-- *The Boar:* Collectible: **O** (3)
-- *The Parrot:* Ask The Boar for the bench's ruling on you: "an echo doubled one of each — TAKE ONE from each count (0 turns to 9)". Apply it to your tally. → **The figure your account needs is 8 - 3 - 2.**
+- *האנפה:* בקשי מהתוכי לקרוא לך את פסיקת בית המשפט לגבייך: "מסרי את המניין שלך מהדבר האחרון שספרת בחזרה לראשון". הפעילי אותה על המניין שלך. → **המספר שגרסתך דורשת הוא 6 - 1 - 7.**
+- *השממית:* בקשי מהאנפה לקרוא לך את פסיקת בית המשפט לגבייך: "החשיכה הסתירה אחד מכל סוג — הוסיפי אחת לכל ספירה (9 הופך ל-0)". הפעילי אותה על המניין שלך. → **המספר שגרסתך דורשת הוא 0 - 9 - 3.**
+- *חזיר הבר:* בקשי מהשממית לקרוא לך את פסיקת בית המשפט לגבייך: "ספירתך הראשונה והאחרונה הפוכות — החליפי ביניהן". הפעילי אותה על המניין שלך. → **המספר שגרסתך דורשת הוא 4 - 5 - 8.**
+- *חזיר הבר:* Collectible: **O** (3)
+- *התוכי:* בקשי מחזיר הבר לקרוא לך את פסיקת בית המשפט לגבייך: "הד הכפיל אחד מכל סוג — הפחיתי אחת מכל ספירה (0 הופך ל-9)". הפעילי אותה על המניין שלך. → **המספר שגרסתך דורשת הוא 8 - 3 - 2.**
 
-**4. The Broken Bough**
+**4. הענף השבור**
 
-- *The Heron:* Ask The Parrot for the bench's ruling on you: "the dark hid one of every kind — ADD ONE to each count (9 turns to 0)". Apply it to your tally. → **The figure your account needs is 2 - 5 - 4.**
-- *The Gecko:* Ask The Heron for the bench's ruling on you: "you have the first and last counts the wrong way round — SWAP them". Apply it to your tally. → **The figure your account needs is 8 - 0 - 6.**
-- *The Boar:* Ask The Gecko for the bench's ruling on you: "an echo doubled one of each — TAKE ONE from each count (0 turns to 9)". Apply it to your tally. → **The figure your account needs is 3 - 7 - 1.**
-- *The Parrot:* Ask The Boar for the bench's ruling on you: "give your tally from the LAST thing you counted back to the first". Apply it to your tally. → **The figure your account needs is 1 - 4 - 9.**
-- *The Parrot:* Collectible: **W** (4)
+- *האנפה:* בקשי מהתוכי לקרוא לך את פסיקת בית המשפט לגבייך: "החשיכה הסתירה אחד מכל סוג — הוסיפי אחת לכל ספירה (9 הופך ל-0)". הפעילי אותה על המניין שלך. → **המספר שגרסתך דורשת הוא 2 - 5 - 4.**
+- *השממית:* בקשי מהאנפה לקרוא לך את פסיקת בית המשפט לגבייך: "ספירתך הראשונה והאחרונה הפוכות — החליפי ביניהן". הפעילי אותה על המניין שלך. → **המספר שגרסתך דורשת הוא 8 - 0 - 6.**
+- *חזיר הבר:* בקשי מהשממית לקרוא לך את פסיקת בית המשפט לגבייך: "הד הכפיל אחד מכל סוג — הפחיתי אחת מכל ספירה (0 הופך ל-9)". הפעילי אותה על המניין שלך. → **המספר שגרסתך דורשת הוא 3 - 7 - 1.**
+- *התוכי:* בקשי מחזיר הבר לקרוא לך את פסיקת בית המשפט לגבייך: "מסרי את המניין שלך מהדבר האחרון שספרת בחזרה לראשון". הפעילי אותה על המניין שלך. → **המספר שגרסתך דורשת הוא 1 - 4 - 9.**
+- *התוכי:* Collectible: **W** (4)
 
-**5. The Verdict**
+**5. גזר הדין**
 
-- *The Heron:* Read your exhibits around the jury in order — #1, then #2, #3, #4 — to spell the thief. For the liar, recall whose prints were in the mud despite their sworn word. → **The liar is the Gecko. The exhibits spell CROW.**
-- *The Gecko:* Read your exhibits around the jury in order — #1, then #2, #3, #4 — to spell the thief. For the liar, recall whose prints were in the mud despite their sworn word. → **The liar is the Gecko. The exhibits spell CROW.**
-- *The Boar:* Read your exhibits around the jury in order — #1, then #2, #3, #4 — to spell the thief. For the liar, recall whose prints were in the mud despite their sworn word. → **The liar is the Gecko. The exhibits spell CROW.**
-- *The Parrot:* Read your exhibits around the jury in order — #1, then #2, #3, #4 — to spell the thief. For the liar, recall whose prints were in the mud despite their sworn word. → **The liar is the Gecko. The exhibits spell CROW.**
+- *האנפה:* הקריאו את המוצגים בין המושבעות לפי הסדר — #1, ואז #2, #3, #4 — כדי לאיית את שם הגנבת (באנגלית). לגבי השקרנית, הזכרי עקבות של מי הופיעו בבוץ בניגוד למילה שנשבעה. → **השקרנית היא השממית. המוצגים מאייתים CROW.**
+- *השממית:* הקריאו את המוצגים בין המושבעות לפי הסדר — #1, ואז #2, #3, #4 — כדי לאיית את שם הגנבת (באנגלית). לגבי השקרנית, הזכרי עקבות של מי הופיעו בבוץ בניגוד למילה שנשבעה. → **השקרנית היא השממית. המוצגים מאייתים CROW.**
+- *חזיר הבר:* הקריאו את המוצגים בין המושבעות לפי הסדר — #1, ואז #2, #3, #4 — כדי לאיית את שם הגנבת (באנגלית). לגבי השקרנית, הזכרי עקבות של מי הופיעו בבוץ בניגוד למילה שנשבעה. → **השקרנית היא השממית. המוצגים מאייתים CROW.**
+- *התוכי:* הקריאו את המוצגים בין המושבעות לפי הסדר — #1, ואז #2, #3, #4 — כדי לאיית את שם הגנבת (באנגלית). לגבי השקרנית, הזכרי עקבות של מי הופיעו בבוץ בניגוד למילה שנשבעה. → **השקרנית היא השממית. המוצגים מאייתים CROW.**
 
 **Collectibles pooled across the game, by number:** C R O W — the finale's entry above says how they are read.

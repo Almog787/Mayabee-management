@@ -4,14 +4,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { liveRooms } from "../data/rooms";
 import { ImageStreamHero, type StreamImage } from "./ui/image-stream-hero";
 
-const coverModules = import.meta.glob("../covers/*.webp", {
+const coverModules = import.meta.glob("../covers/*.{webp,jpg,png}", {
   query: "?url",
   import: "default",
   eager: true,
 }) as Record<string, string>;
 
 const cover = (art: string): string | undefined =>
-  coverModules[`../covers/${art}.webp`];
+  coverModules[`../covers/${art}.webp`] ??
+  coverModules[`../covers/${art}.jpg`] ??
+  coverModules[`../covers/${art}.png`];
 
 const doorCount = (n: number): string =>
   n === 1 ? "דלת אחת" : `${n} דלתות`;

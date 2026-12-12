@@ -912,6 +912,9 @@ function stopEmbers() {
 function endHeroHtml(art, poster) {
   if (!art) return '';
   const base = cfg.assetBase || '';
+  if (!/\.(mp4|webm)$/i.test(art)) {
+    return `<div class="end-hero"><img src="${base}${art}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"/></div>`;
+  }
   const posterAttr = poster ? ` poster="${base}${poster}"` : '';
   return `<div class="end-hero"><video autoplay muted loop playsinline${posterAttr}><source src="${base}${art}" type="video/mp4"></video></div>`;
 }

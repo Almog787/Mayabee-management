@@ -3,13 +3,16 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react"
 import { liveRooms } from "../data/rooms"
 
-const coverModules = import.meta.glob("../covers/*.webp", {
+const coverModules = import.meta.glob("../covers/*.{webp,jpg,png}", {
   query: "?url",
   import: "default",
   eager: true,
 }) as Record<string, string>
 
-const cover = (art: string): string | undefined => coverModules[`../covers/${art}.webp`]
+const cover = (art: string): string | undefined =>
+  coverModules[`../covers/${art}.webp`] ??
+  coverModules[`../covers/${art}.jpg`] ??
+  coverModules[`../covers/${art}.png`]
 
 const CYCLE_MS = 8000
 const SWIPE_PX = 56

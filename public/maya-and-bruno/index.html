@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <script>if (!/\/$|\.\w+$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מאיה וברונו: ליל חצר הירח — מאיה שקד</title>
+  <meta name="description" content="הרפתקת כניסה למאיה שקד ולחתול הטוקסידו שלה ברונו. חמישה מרחבים קסומים לאור ירח, חידות בעבודת יד ותגי קולר מכסף." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="חדרי הבריחה של מאיה שקד" />
+  <meta property="og:title" content="מאיה וברונו: ליל חצר הירח" />
+  <meta property="og:description" content="מאיה וחתול הטוקסידו ברונו ננעלו בחצר בחצות — פתרו חמישה מרחבים והשיבו את ברונו הביתה." />
+  <meta property="og:image" content="art/cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="מאיה וברונו: ליל חצר הירח" />
+  <meta name="twitter:description" content="מאיה וחתול הטוקסידו ברונו ננעלו בחצר בחצות — פתרו חמישה מרחבים והשיבו את ברונו הביתה." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128008;&#8205;&#11035;</text></svg>" />
+  <link rel="stylesheet" href="../shared/css/main.css" />
+  <link rel="stylesheet" href="../shared/css/animations.css" />
+  <link rel="stylesheet" href="../shared/css/title.css" />
+  <link rel="stylesheet" href="skin.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ============ TITLE SCREEN ============ -->
+    <section id="title-screen" class="screen">
+      <div id="title-bg"></div>
+      <div id="title-stars"></div>
+      <div class="title-content">
+        <p class="title-kicker">סיפור הפתיחה · מאיה שקד וברונו חתול הטוקסידו</p>
+        <h1 id="game-title">ליל חצר הירח</h1>
+        <p class="title-sub" id="game-tagline">מאיה, משב רוח של חצות טרק את שער הברזל והפיל את פעמון הקולר של ברונו — עקבו יחד אחר עקבות הירח והחזירו אתכם הביתה.</p>
+        <div class="title-buttons">
+          <button class="btn btn-primary" id="btn-new-game">התחילי את ההרפתקה</button>
+          <button class="btn hidden" id="btn-continue">המשיכי</button>
+          <button class="btn btn-ghost" id="btn-how">איך משחקים</button>
+          <a class="btn btn-ghost" href="../" style="text-decoration:none;">&#8962; כל החדרים</a>
+        </div>
+        <p class="title-foot">חמישה מרחבים &middot; כ-30 דקות &middot; מומלץ לשחק עם שמע פעיל</p>
+      </div>
+    </section>
+
+    <!-- ============ GAME SCREEN ============ -->
+    <section id="game-screen" class="screen hidden">
+      <header id="hud">
+        <div class="hud-left">
+          <span id="room-badge"></span>
+          <h2 id="room-title"></h2>
+        </div>
+        <div class="hud-center">
+          <div id="timer" title="זמן עד סיום הלילה">30:00</div>
+        </div>
+        <div class="hud-right">
+          <button class="hud-btn" id="btn-journal" title="מחברת הלילה — כל מה שגיליתם">
+            <span class="hud-btn-icon">&#9998;</span> יומן
+          </button>
+          <button class="hud-btn" id="btn-sound" title="הפעלת/השתקת שמע">
+            <span class="hud-btn-icon" id="sound-icon">&#9834;</span>
+          </button>
+          <button class="hud-btn" id="btn-restart" title="התחילי מחדש">&#8635;</button>
+          <a class="hud-btn" href="../" title="חזרה לבחירת חדרים" style="text-decoration:none;">&#8962;</a>
+        </div>
+      </header>
+
+      <main id="stage">
+        <div id="scene-wrap">
+          <div id="scene" aria-label="סצנת הרפתקה"></div>
+          <div id="hotspots"></div>
+          <div id="embers" aria-hidden="true"></div>
+          <div id="vignette" aria-hidden="true"></div>
+          <button id="gus-dock" title="ברונו, חתול הטוקסידו שלך — תקועה? שאלי אותו." aria-label="בקשי עזרה מברונו"></button>
+        </div>
+      </main>
+
+      <div id="narration-bar">
+        <div id="message-card" class="hidden">
+          <p id="message-text"></p>
+          <span id="message-more" aria-hidden="true">&#9660;</span>
+        </div>
+      </div>
+
+      <footer id="inventory">
+        <span id="inv-label">תיק</span>
+        <div id="inv-slots"></div>
+      </footer>
+    </section>
+
+    <!-- ============ OVERLAYS ============ -->
+    <div id="modal-root"></div>
+    <div id="fader"></div>
+    <div id="fly-layer" aria-hidden="true"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

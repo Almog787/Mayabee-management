@@ -21,6 +21,7 @@ const PUB = path.join(ROOT, 'public');
 
 // Series order, with the names the dashboard uses.
 const GAMES = [
+  ['maya-and-bruno', 'Maya & Bruno: The Moonlit Courtyard'],
   ['pilgrims-road', "The Pilgrim's Road"],
   ['starfall-station', 'Starfall Station'],
   ['wild-court', 'The Wild Court'],
