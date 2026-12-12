@@ -7,7 +7,8 @@
 import { configureSave, hasSave, resetState } from '../../shared/js/state.js';
 import { initEngine, startRun, teardown, retryCurrentRoom, game } from '../../shared/js/engine.js';
 import { GUS } from './gus.js';
-import { setRole, saveKeyForRole } from './role.js';
+import { setRole, getRole, saveKeyForRole } from './role.js';
+import { setupSoloRelay } from '../../shared/js/solo-relay.js';
 import rooms from './rooms/index.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -105,11 +106,51 @@ function backToTitle() {
   showScreen('#title-screen');
 }
 
+const solo = setupSoloRelay({
+  slug: 'silent-alarm',
+  roles: [
+    { id: 'p1', who: 'מאיה', label: 'היד (באולמות)' },
+    { id: 'p2', who: 'ברונו', label: 'העין (מסכי השליטה)' },
+  ],
+  setRole,
+  getRole,
+  saveKeyForRole,
+  collectiblesByRoom: {
+    0: [{ role: 'p1', id: 'pin_b' }],
+    1: [{ role: 'p2', id: 'pin_a' }],
+    2: [{ role: 'p1', id: 'pin_d' }],
+    3: [{ role: 'p2', id: 'pin_c' }],
+    4: [{ role: 'p1', id: 'pin_f' }],
+    5: [{ role: 'p2', id: 'pin_e' }],
+  },
+  howSoloHtml: `
+    <p><strong>שוד שקט בשחקנית יחידה למאיה שקד ולברונו!</strong> שלטי גם באולמות המוזיאון וגם במערכות האבטחה בלי שני מכשירים.</p>
+    <p><strong>מעבר בין העמדות.</strong> לחצי בסרגל העליון כדי לדלג בין <strong>היד</strong> (בתוך האולם מול המנעול) לבין <strong>העין</strong> (שבה ברונו צופה בשרטוטים, מצלמות ולוח המפסקים).</p>
+    <p><strong>פיני הכספת.</strong> אל תשכחי לשלוף את פין הפלדה בכל זירה (לפעמים אצל היד ולפעמים אצל העין). ששת הפינים יתאחדו אוטומטית בתיק שלך עבור הכספת הסופית.</p>`,
+});
+
+if (solo.solo) {
+  CONFIG.onBeforeAdvance = solo.onBeforeAdvance;
+  CONFIG.onRoomAdvance = solo.onRoomAdvance;
+  CONFIG.journalEmpty = 'התיק עוד דק, מאיה. כל קוד, שרטוט, שידור ופתק שתבחני בין האולמות למסכי השליטה יירשם כאן — יחד עם ששת פיני הכספת של מאיה וברונו.';
+  CONFIG.victory.story = `מאיה שקד, הדלת האחרונה נפתחת על הקומבינציה הראשית שהרכבת משני הצדדים, והאזעקה
+    השקטה נותרת דוממת. החוט החשוד ליד רציף הפריקה כבר נחתך בזמן, והזמיר של לארקספור
+    מחליק נקי אל התיק. ברונו צועד החוצה דרך תעלת השירות עם כפפות לבנות נקיות — מבצע
+    של מאיה וברונו, חלק וללא עקבות לפני השחר.`;
+  CONFIG.defeat.story = `מאיה, השעון פוגש את משמרת הבוקר לפני שהששת של הפינים התאחדה, והבריחים
+    נסגרים. למטה ברונו עוצר לרגע על תעלת האוורור עם עיניים ירוקות ומרגיעות — יש עוד הזדמנות.`;
+  CONFIG.restartConfirm = 'מאיה, ללכת ולהתחיל את המבצע מחדש בשתי העמדות?';
+}
+
 initEngine(rooms, {
   config: CONFIG,
   onEnd(action) {
     teardown();
     if (action === 'restart') {
+      if (solo.solo) {
+        solo.restartSolo();
+        return;
+      }
       resetState();
       startRun(false);
       showScreen('#game-screen');
@@ -121,31 +162,17 @@ initEngine(rooms, {
   },
 });
 
-$('#btn-begin').addEventListener('click', showRoleScreen);
+if (!solo.solo) {
+  $('#btn-begin').addEventListener('click', showRoleScreen);
+  $('#btn-how').addEventListener('click', () => {
+    game.dialog({
+      title: 'איך משחקות — שתיים על הקו (?coop=1)',
+      html: `<p><strong>מצב דו-שחקניות, מאיה.</strong> אחת בתפקיד <strong>היד</strong> והשנייה <strong>העין</strong>.</p>`,
+      buttons: [{ label: 'חזרה', class: 'btn-ghost' }, { label: 'צאי לעבודה', class: 'btn-primary', onClick: showRoleScreen }],
+    });
+  });
+}
 $('#btn-role-back').addEventListener('click', backToTitle);
 $('#pick-hand').addEventListener('click', () => enterRole('p1'));
 $('#pick-eye').addEventListener('click', () => enterRole('p2'));
 
-$('#btn-how').addEventListener('click', () => {
-  game.dialog({
-    title: 'איך משחקות — שתיים על הקו',
-    html: `
-      <p><strong>זהו משחק שיתופי לשניים, מאיה.</strong> משחקים על שני מכשירים (או שתי לשוניות
-      דפדפן). אחת מכן היא <strong>היד</strong> (שחקנית 1), בתוך המוזיאון עם הידיים על
-      המנעולים; השנייה היא <strong>העין</strong> (שחקנית 2), בוואן עם התוכניות הגנובות,
-      מצלמות האבטחה וכל מערכות הבניין על מסך ירוק. הישארו בשיחה או באותו חדר — תדברו
-      כל הזמן.</p>
-      <p><strong>כל אחת רואה רק חצי.</strong> בכל זירה, הקוד, הכיוון או הקריאה שפותחים את
-      המנעול <em>שלך</em> מופיעים על המסך של <em>השותפה שלך</em> — ושלה על שלך. תארו בקול
-      מה אתן רואות; זה כל המשחק.</p>
-      <p><strong>שעה אחת.</strong> כשמשמרת הבוקר מגיעה ב-00:00 המשימה נשרפת. שני הצדדים חייבים
-      לסיים כדי שהזמיר יעוף.</p>
-      <p><strong>הסתכלי על הכול.</strong> אזורים זוהרים ניתנים לבחינה; הכול נרשם בתיק המבצע
-      (למעלה), כולל פיני הפלדה לכספת — כל אחת תחזיק רק שלושה, והקומבינציה הסופית דורשת את ששתם.</p>
-      <p><strong>גאס.</strong> העכברוש שבפינה רץ בתוך הקירות האלה כבר שנים. שלושה רמזים בכל
-      זירה: רטט של השפם (&minus;1:00), החוט למשוך (&minus;2:00), כל המהלך (&minus;4:00).
-      רמזים שכבר נפתחו נשארים זמינים בחינם.</p>
-      <p><strong>ההתקדמות נשמרת אוטומטית</strong>, בנפרד לכל צד.</p>`,
-    buttons: [{ label: 'חזרה', class: 'btn-ghost' }, { label: 'צאי לעבודה', class: 'btn-primary', onClick: showRoleScreen }],
-  });
-});

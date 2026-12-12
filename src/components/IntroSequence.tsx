@@ -116,12 +116,12 @@ export default function IntroSequence() {
 
         <div className="intro-copy">
           <div className="intro-top">
-            <p className="intro-kicker">מהדורה אישית למאיה שקד · יחידה · זוגות · קבוצות</p>
-            <h1 className="intro-word">חדרי הבריחה של מאיה שקד</h1>
+            <p className="intro-kicker">מהדורת שחקנית יחידה · מאיה שקד וברונו · נבנה על ידי Almog787</p>
+            <h1 className="intro-word">חדרי הבריחה של מאיה וברונו</h1>
           </div>
           <div className="intro-bottom">
             <p className="intro-sub">
-              {doorCount(liveRooms.length)} ממתינות לך, מאיה. שעה אחת בכל חדר. בחרי את הדלת שלך.
+              {doorCount(liveRooms.length)} ממתינות לך ולברונו חתול הטוקסידו. בחרי את הדלת שלך.
             </p>
             <div className="intro-actions">
               <button ref={enterRef} className="intro-enter" onClick={flyThrough}>

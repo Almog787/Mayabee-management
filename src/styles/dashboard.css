@@ -49,7 +49,7 @@ a { color: inherit; }
   font-weight: 800; font-size: clamp(17px, 2.2vw, 22px); letter-spacing: 0.04em;
   color: var(--accent); text-decoration: none; text-transform: uppercase;
 }
-.nav-links { display: flex; gap: clamp(16px, 2vw, 28px); }
+.nav-links { display: flex; align-items: center; gap: clamp(12px, 1.8vw, 24px); }
 .nav-links a {
   color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500;
   opacity: 0.82; transition: opacity 0.2s;
@@ -361,4 +361,323 @@ a { color: inherit; }
   }
   .bb-dot:hover::after { background: rgba(255, 255, 255, 0.55); }
   .bb-dot.on::after { background: var(--accent); border-color: var(--accent); transform: scale(1.2); }
+}
+
+/* ---------- PWA install button, recommended banner, guide modal & offline pill ---------- */
+.pwa-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 7px;
+  border: 1px solid rgba(240, 180, 41, 0.58);
+  background: linear-gradient(180deg, rgba(240, 180, 41, 0.22), rgba(240, 180, 41, 0.08));
+  color: #ffe29a;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s var(--ease-out), background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.pwa-nav-btn:hover {
+  background: linear-gradient(180deg, rgba(240, 180, 41, 0.34), rgba(240, 180, 41, 0.15));
+  border-color: var(--accent);
+  box-shadow: 0 4px 18px rgba(240, 180, 41, 0.28);
+}
+.pwa-nav-btn:active { transform: scale(0.97); }
+
+.pwa-recommend-wrap {
+  position: relative;
+  z-index: 4;
+  padding: 0 clamp(18px, 5vw, 60px);
+  margin: 4px auto 22px;
+}
+.pwa-recommend-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background:
+    radial-gradient(110% 140% at 92% 15%, rgba(240, 180, 41, 0.14) 0%, transparent 56%),
+    linear-gradient(135deg, rgba(25, 29, 41, 0.94), rgba(14, 17, 25, 0.96));
+  border: 1px solid rgba(240, 180, 41, 0.32);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+}
+.pwa-recommend-icon {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid rgba(240, 180, 41, 0.45);
+  background: #0a0b10;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+.pwa-recommend-icon img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.pwa-recommend-copy { flex: 1 1 auto; min-width: 0; text-align: right; }
+.pwa-recommend-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--dim);
+}
+.pwa-rec-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: rgba(240, 180, 41, 0.18);
+  border: 1px solid rgba(240, 180, 41, 0.5);
+  color: #ffd978;
+  font-weight: 800;
+  font-size: 11.5px;
+}
+.pwa-recommend-copy h2 {
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.pwa-recommend-copy p {
+  font-size: 13.5px;
+  color: var(--dim);
+  line-height: 1.5;
+}
+.pwa-recommend-cta { flex: 0 0 auto; }
+.pwa-banner-btn { white-space: nowrap; }
+
+.pwa-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(4, 5, 10, 0.8);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.pwa-modal-card {
+  position: relative;
+  width: min(520px, 94vw);
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 26px 26px 22px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #181c28, #10131c);
+  border: 1px solid rgba(240, 180, 41, 0.42);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+  text-align: right;
+  color: var(--text);
+}
+.pwa-modal-close {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.pwa-modal-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.pwa-modal-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 10px;
+}
+.pwa-modal-lead {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--dim);
+  margin-bottom: 16px;
+}
+.pwa-steps {
+  margin: 0 0 20px;
+  padding-inline-start: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #efeae0;
+}
+.pwa-open-tab {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.pwa-modal-actions { display: flex; justify-content: flex-start; }
+
+.pwa-offline-pill {
+  position: fixed;
+  bottom: 14px;
+  left: 16px;
+  z-index: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(24, 18, 8, 0.94);
+  border: 1px solid rgba(240, 180, 41, 0.55);
+  color: #ffd978;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+.pwa-offline-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- Mandatory Landscape Guard ("מסך על הצד") ---------- */
+html.is-portrait-locked,
+html.is-portrait-locked body {
+  overflow: hidden !important;
+  height: 100dvh !important;
+}
+#landscape-guard {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: none;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(240, 180, 41, 0.14), transparent 60%),
+    rgba(6, 8, 13, 0.98);
+  backdrop-filter: blur(14px);
+}
+#landscape-guard.is-blocking {
+  display: grid;
+}
+@media (orientation: portrait) {
+  #landscape-guard { display: grid; }
+  html, body { overflow: hidden !important; }
+}
+.landscape-guard-card {
+  width: min(440px, 92vw);
+  padding: 30px 24px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(25, 29, 42, 0.96), rgba(14, 17, 25, 0.98));
+  border: 1px solid rgba(240, 180, 41, 0.45);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.8);
+  text-align: center;
+}
+.landscape-phone-anim {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.landscape-phone-shell {
+  width: 34px;
+  height: 56px;
+  border-radius: 8px;
+  border: 2.5px solid var(--accent);
+  background: rgba(240, 180, 41, 0.1);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 5px;
+  animation: tiltToSide 2.2s ease-in-out infinite;
+}
+.landscape-phone-dot {
+  width: 8px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.landscape-rotate-arrow {
+  font-size: 28px;
+  color: var(--accent);
+  font-weight: 700;
+}
+@keyframes tiltToSide {
+  0%, 15% { transform: rotate(0deg); }
+  55%, 85% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}
+.landscape-guard-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.landscape-guard-card h2 {
+  font-size: clamp(21px, 5vw, 26px);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+.landscape-guard-desc {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--dim);
+  margin-bottom: 22px;
+}
+.landscape-guard-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ---------- Landscape Mobile / Tablet Web-App Adaptation ---------- */
+@media (orientation: landscape) and (max-height: 600px) {
+  .nav {
+    padding: 10px max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
+  }
+  .nav-brand { font-size: clamp(14px, 2vw, 18px); }
+  .nav-credit { display: none; }
+  .pwa-nav-btn { padding: 5px 11px; font-size: 12px; }
+  .billboard {
+    height: calc(100dvh - 46px);
+    min-height: 290px;
+    max-height: 440px;
+  }
+  .billboard-content {
+    bottom: clamp(22px, 6vh, 46px);
+    right: max(20px, env(safe-area-inset-right));
+    max-width: min(560px, 76vw);
+  }
+  .billboard-kicker { margin-bottom: 6px; font-size: 11.5px; }
+  .billboard-title { font-size: clamp(26px, 4.6vw, 44px); margin-bottom: 8px; }
+  .billboard-meta { margin-bottom: 8px; font-size: 12.5px; }
+  .billboard-blurb {
+    font-size: 13.5px;
+    line-height: 1.4;
+    margin-bottom: 14px;
+    -webkit-line-clamp: 2;
+  }
+  .btn-play, .btn-info { padding: 9px 18px; font-size: 14px; }
+  .bb-arrow { bottom: 28px; width: 36px; height: 36px; font-size: 22px; }
+  .billboard-dots { bottom: 14px; }
+  .pwa-recommend-banner { padding: 12px 16px; gap: 14px; }
+  .pwa-recommend-icon { width: 44px; height: 44px; }
+  .pwa-recommend-copy h2 { font-size: 15.5px; }
+  .pwa-recommend-copy p { font-size: 12.5px; }
+  .show-card { width: clamp(240px, 34vw, 380px); }
+  .show-row-head h2 { font-size: 20px; }
+  .show-row-sub { font-size: 13.5px; }
+  .foot-inner { padding: 32px 24px 24px; gap: 22px; }
 }

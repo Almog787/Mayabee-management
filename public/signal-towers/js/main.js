@@ -6,7 +6,8 @@
 import { configureSave, hasSave, loadState, resetState } from '../../shared/js/state.js';
 import { initEngine, startRun, teardown, retryCurrentRoom, game } from '../../shared/js/engine.js';
 import { GUS } from './gus.js';
-import { setRole, getRole, saveKeyForRole, towerName } from './role.js';
+import { setRole, getRole, saveKeyForRole } from './role.js';
+import { setupSoloRelay } from '../../shared/js/solo-relay.js';
 import rooms from './rooms/index.js';
 import { bearingOf, compassPlate } from './scenekit.js';
 import { kitDefs } from '../../shared/js/scenekit.js';
@@ -99,11 +100,54 @@ function backToTitle() {
   showScreen('#title-screen');
 }
 
+const solo = setupSoloRelay({
+  slug: 'signal-towers',
+  roles: [
+    { id: 'p1', who: 'מאיה', label: 'המגדל המערבי' },
+    { id: 'p2', who: 'ברונו', label: 'המגדל המזרחי' },
+  ],
+  setRole,
+  getRole,
+  saveKeyForRole,
+  collectiblesByRoom: {
+    0: [{ role: 'p1', id: 'mark_s' }],
+    1: [{ role: 'p2', id: 'mark_a' }],
+    2: [{ role: 'p1', id: 'mark_o' }],
+    3: [{ role: 'p2', id: 'mark_h' }],
+    4: [{ role: 'p1', id: 'mark_e' }],
+    5: [{ role: 'p2', id: 'mark_r' }],
+  },
+  howSoloHtml: `
+    <p><strong>הרפתקת שחקנית יחידה למאיה שקד ולברונו!</strong> שני המגדלורים מופעלים כעת ממסך אחד בלי צורך בשותפה נוספת.</p>
+    <p><strong>דילוג מהיר בין המגדלים.</strong> בסרגל העליון תוכלי לעבור בכל רגע בלחיצה אחת בין <strong>המגדל המערבי</strong> ל<strong>מגדל המזרחי</strong>. כל קוד שמופיע בצד אחד פותח את המנעול שבצד השני.</p>
+    <p><strong>סמני המצפן ביומן.</strong> בכל חדר ממתין סמן פליז באחד המגדלים. היומן מאחד את כל ששת הסמנים מכל הצדדים עבור הקרב האחרון בראש המגדל.</p>
+    <p><strong>זקוקה לרמז?</strong> לחצי על <strong>ברונו</strong> שבפינה לשלוש רמות עזרה.</p>`,
+});
+
+if (solo.solo) {
+  CONFIG.onBeforeAdvance = solo.onBeforeAdvance;
+  CONFIG.onRoomAdvance = solo.onRoomAdvance;
+  CONFIG.journalEmpty = 'היומן עוד יבש, מאיה. כל קריאה, מפה ועמוד צופן שתבחני יועתק לכאן — יחד עם סמני המצפן מפליז שתמצאי בין שני המגדלים. דלגי בסרגל למעלה כדי להצליב בין המגדל המערבי למזרחי ולאסוף את כל השישה.';
+  CONFIG.victory.story = `מאיה שקד וברונו, שתי האלומות פוגשות את התעלה כאחת, ואור השווא של הבוזזים גווע
+    וטובע בזהב ישר דרך. על המים השחורים הספינה מרידיאן נשמעת סוף-סוף להגה, מחליקה
+    בין השוניות בדיוק היכן שסימנתם לה שהמים עמוקים, ומסתובבת אל חסות שובר הגלים. ברונו
+    מדלג באלגנטיות מקורת העץ אל המעקה המערבי, השפם הלבן שלו רטוב מרסס הים, ועיניו הירוקות
+    מנצנצות אל נמל הבית. שני אורות. מאיה וברונו. מילה אחת שנשלחה בזמן.`;
+  CONFIG.defeat.story = `מאיה, הגאות מתהפכת בזמן ששני המגדלים עדיין מחפשים את היישור הנכון בחשיכה,
+    ואור השווא מושך את המרידיאן אל השונית. ברונו מניח כפה רטובה על המסגרת ומביט בך
+    בעין ירוקה וסבלנית — הים נותן עוד הזדמנות.`;
+  CONFIG.restartConfirm = 'מאיה, לנטוש את המשמרת הזו ולהתחיל את הלילה מחדש בשני המגדלים?';
+}
+
 initEngine(rooms, {
   config: CONFIG,
   onEnd(action) {
     teardown();
     if (action === 'restart') {
+      if (solo.solo) {
+        solo.restartSolo();
+        return;
+      }
       resetState();
       startRun(false);
       showScreen('#game-screen');
@@ -115,29 +159,22 @@ initEngine(rooms, {
   },
 });
 
-$('#btn-begin').addEventListener('click', showRoleScreen);
+if (!solo.solo) {
+  $('#btn-begin').addEventListener('click', showRoleScreen);
+  $('#btn-how').addEventListener('click', () => {
+    game.dialog({
+      title: 'איך משחקות — שתי שומרות (?coop=1)',
+      html: `
+        <p><strong>מצב דו-שחקניות, מאיה.</strong> משחקים על שני מכשירים (או שתי לשוניות
+        דפדפן). אחת שומרת על <strong>המגדל המערבי</strong> (שחקנית 1); השנייה על
+        <strong>המגדל המזרחי</strong> (שחקנית 2). הישארו בשיחה או באותו חדר — תדברו בלי הפסקה.</p>
+        <p><strong>כל אחת רואה רק חצי.</strong> בכל חדר, הקוד, הכיוון או הקריאה שפותחים את
+        המנעול <em>שלך</em> מופיעים על המסך של <em>השותפה שלך</em> — ושלה על שלך.</p>`,
+      buttons: [{ label: 'חזרה', class: 'btn-ghost' }, { label: 'קבלי משמרת', class: 'btn-primary', onClick: showRoleScreen }],
+    });
+  });
+}
 $('#btn-role-back').addEventListener('click', backToTitle);
 $('#pick-west').addEventListener('click', () => enterTower('p1'));
 $('#pick-east').addEventListener('click', () => enterTower('p2'));
 
-$('#btn-how').addEventListener('click', () => {
-  game.dialog({
-    title: 'איך משחקות — שתי שומרות',
-    html: `
-      <p><strong>זהו משחק שיתופי לשניים, מאיה.</strong> משחקים על שני מכשירים (או שתי לשוניות
-      דפדפן). אחת שומרת על <strong>המגדל המערבי</strong> (שחקנית 1); השנייה על
-      <strong>המגדל המזרחי</strong> (שחקנית 2). הישארו בשיחה או באותו חדר — תדברו בלי הפסקה.</p>
-      <p><strong>כל אחת רואה רק חצי.</strong> בכל חדר, הקוד, הכיוון או הקריאה שפותחים את
-      המנעול <em>שלך</em> מופיעים על המסך של <em>השותפה שלך</em> — ושלה על שלך. תארו בקול
-      מה אתן רואות; זה כל המשחק.</p>
-      <p><strong>שעה אחת.</strong> כשהגאות מתהפכת ב-00:00 המרידיאן אבודה. שני המגדלים חייבים
-      לסיים כדי שהספינה תגיע לנמל.</p>
-      <p><strong>הסתכלי על הכול.</strong> אזורים זוהרים ניתנים לבחינה; הכול נרשם ביומן השומרת
-      (למעלה), כולל סמני המצפן מפליז — כל אחת תחזיק רק שלושה, והמילה האחרונה דורשת את ששתם.</p>
-      <p><strong>גאס.</strong> יסעור הסערות שבפינה עף בין המגדלים. שלושה רמזים בכל חדר:
-      רפרוף אזהרה (&minus;1:00), הכיוון (&minus;2:00), המסלול המלא (&minus;4:00). רמזים שכבר
-      נפתחו נשארים זמינים בחינם.</p>
-      <p><strong>ההתקדמות נשמרת אוטומטית</strong>, בנפרד לכל מגדל.</p>`,
-    buttons: [{ label: 'חזרה', class: 'btn-ghost' }, { label: 'קבלי משמרת', class: 'btn-primary', onClick: showRoleScreen }],
-  });
-});

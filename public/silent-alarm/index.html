@@ -6,20 +6,28 @@
        so it must be read as a folder: "/wild-court" -> "/wild-court/". Pages adds
        the slash itself; other hosts may not. -->
   <script>if (!/\/$|\.\w+$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);</script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>אזעקה שקטה — שוד לשני מסכים · מאיה שקד</title>
-  <meta name="description" content="שוד שיתופי לשני שחקנים בדפדפן עבור מאיה שקד. אחת מכן בתוך המוזיאון עם הידיים על המנעולים; השנייה בוואן עם התוכניות — וכל קוד שתצטרכי נמצא על המסך של השותפה." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0b10" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="מאיה וברונו" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <script>window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__deferredPWAInstall=e;});</script>
+  <title>אזעקה שקטה — שחקנית יחידה · מאיה שקד וברונו</title>
+  <meta name="description" content="הרפתקת שחקנית יחידה בדפדפן עבור מאיה שקד וברונו חתול הטוקסידו. בין אולמות המוזיאון לחדר השליטה והמצלמות — בלי צורך בשני מכשירים." />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="חדרי הבריחה של מאיה שקד" />
-  <meta property="og:title" content="אזעקה שקטה — שוד לשני מסכים" />
-  <meta property="og:description" content="שוד שיתופי לשני שחקנים בדפדפן. אחת בתוך המוזיאון; השנייה בוואן עם התוכניות — וכל קוד נמצא על המסך של השותפה." />
+  <meta property="og:site_name" content="חדרי הבריחה של מאיה שקד · Almog787" />
+  <meta property="og:title" content="אזעקה שקטה — מאיה וברונו" />
+  <meta property="og:description" content="שוד שקט של שחקנית יחידה למאיה שקד וברונו בין האולמות למצלמות האבטחה." />
   <meta property="og:url" content="https://daniel-lamb.github.io/Escape-Room/silent-alarm/" />
   <meta property="og:image" content="https://daniel-lamb.github.io/Escape-Room/silent-alarm/art/cover.webp" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="671" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="אזעקה שקטה — שוד לשני מסכים" />
-  <meta name="twitter:description" content="שוד שיתופי לשני שחקנים בדפדפן. אחת בתוך המוזיאון; השנייה בוואן עם התוכניות — וכל קוד נמצא על המסך של השותפה." />
+  <meta name="twitter:title" content="אזעקה שקטה — מאיה וברונו" />
+  <meta name="twitter:description" content="שוד שקט של שחקנית יחידה למאיה שקד וברונו." />
   <meta name="twitter:image" content="https://daniel-lamb.github.io/Escape-Room/silent-alarm/art/cover.webp" />
   <link rel="canonical" href="https://daniel-lamb.github.io/Escape-Room/silent-alarm/" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>" />
@@ -36,15 +44,15 @@
       <div id="title-bg" style="background-image:url('art/cover.webp')"></div>
       <div id="title-stars"></div>
       <div class="title-content">
-        <p class="title-kicker">שוד לשני מסכים &middot; שעה אחת עד משמרת הבוקר &middot; עבור מאיה שקד</p>
+        <p class="title-kicker">שחקנית יחידה · מאיה שקד וברונו · שעה עד משמרת הבוקר</p>
         <h1 id="game-title">אזעקה&nbsp;שקטה</h1>
-        <p class="title-sub" id="game-tagline">אחת מכן בתוך הכספת. השנייה היא העיניים היחידות שיש לה. כל קוד נמצא במסך השני — והאזעקה מאזינה.</p>
+        <p class="title-sub" id="game-tagline">מאיה וברונו פורצים למוזיאון מעמדת הידיים ומעמדת התצפית גם יחד — והאזעקה מאזינה לכל צעד.</p>
         <div class="title-buttons">
           <button class="btn btn-primary" id="btn-begin">צאי לעבודה</button>
-          <button class="btn btn-ghost" id="btn-how">איך משחקות</button>
+          <button class="btn btn-ghost" id="btn-how">איך משחקים</button>
           <a class="btn btn-ghost" href="../" style="text-decoration:none;">&#8962; לכל החדרים</a>
         </div>
-        <p class="title-foot">משחקים על שני מכשירים &middot; מדברות זו עם זו &middot; מומלץ עם סאונד</p>
+        <p class="title-foot">שחקנית יחידה &middot; מאיה שקד וברונו &middot; נבנה על ידי Almog787</p>
       </div>
     </section>
 
@@ -106,7 +114,7 @@
           <div id="hotspots"></div>
           <div id="embers" aria-hidden="true"></div>
           <div id="vignette" aria-hidden="true"></div>
-          <button id="gus-dock" aria-label="בקשי עזרה מגאס"></button>
+          <button id="gus-dock" title="ברונו, חתול הטוקסידו של מאיה — תקועה? שאלי אותו." aria-label="בקשי עזרה מברונו"></button>
         </div>
       </main>
 

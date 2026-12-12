@@ -9,6 +9,7 @@ import { getItem, getCombo } from './items.js';
 import { initGus } from './gus-core.js';
 import { touchGrowth } from './hit-area.js';
 import { noteSmallDrawing } from './phone.js';
+import { initLandscapeAndPwa } from './landscape-pwa.js';
 
 /** @typedef {import('./state.js').SaveState} SaveState */
 
@@ -81,6 +82,8 @@ import { noteSmallDrawing } from './phone.js';
  *   relative `art/…` refs (deploy-proof across Pages/Vercel/localhost).
  * @property {string | (() => string)} [ambience] audio.startAmbience() kind; a
  *   function is evaluated at start (e.g. per-role). Omit for the default 'cave'.
+ * @property {(nextIdx: number) => void} [onRoomAdvance]
+ * @property {(idx: number, proceed: () => void) => boolean} [onBeforeAdvance]
  */
 
 /**
@@ -275,21 +278,26 @@ export const game = {
   /* ---- progression ---- */
   completeRoom(opts = {}) {
     const idx = state.currentRoom;
-    state.flags[`room${idx}_done`] = true;
-    saveState();
-    audio.playSfx('unlock');
-    $('#scene-wrap').classList.add('rumble');
-    setTimeout(() => $('#scene-wrap').classList.remove('rumble'), 800);
+    const proceed = () => {
+      state.flags[`room${idx}_done`] = true;
+      saveState();
+      audio.playSfx('unlock');
+      $('#scene-wrap').classList.add('rumble');
+      setTimeout(() => $('#scene-wrap').classList.remove('rumble'), 800);
 
-    const advance = () => {
-      if (idx + 1 >= rooms.length) {
-        victory();
-      } else {
-        transitionToRoom(idx + 1);
-      }
+      const advance = () => {
+        if (idx + 1 >= rooms.length) {
+          victory();
+        } else {
+          if (cfg.onRoomAdvance) cfg.onRoomAdvance(idx + 1);
+          transitionToRoom(idx + 1);
+        }
+      };
+      if (opts.delay === 0) advance();
+      else setTimeout(advance, opts.delay ?? 1400);
     };
-    if (opts.delay === 0) advance();
-    else setTimeout(advance, opts.delay ?? 1400);
+    if (cfg.onBeforeAdvance && !cfg.onBeforeAdvance(idx, proceed)) return;
+    proceed();
   },
 
   /* ---- time ---- */
@@ -354,6 +362,10 @@ export function initEngine(roomModules, { onEnd, config }) {
   // in the scene makes every hotspot glow for a moment instead.
   $('#hotspots').addEventListener('click', (e) => {
     if (e.target === e.currentTarget && matchMedia('(hover: none)').matches) revealHotspots();
+  });
+  initLandscapeAndPwa({
+    dialog: (opts) => game.dialog(opts),
+    onOrientationChange: (portrait) => { orientationPaused = portrait; },
   });
   mountDevSkip();
 }
@@ -454,6 +466,14 @@ export function startRun(resumed = false) {
   renderInventory();
   startTimer();
   startEmbers();
+  enterRoom(state.currentRoom, true);
+}
+
+/** Reload the active room view after switching solo stations without resetting timers. */
+export function reloadActiveRoom() {
+  audio.startAmbience(ambienceKind());
+  renderInventory();
+  updateTimerDisplay();
   enterRoom(state.currentRoom, true);
 }
 
@@ -848,10 +868,13 @@ function toast(text, costLabel = '') {
    TIMER
    ============================================================ */
 
+let orientationPaused = false;
+
 function startTimer() {
   stopTimer();
   updateTimerDisplay();
   timerHandle = setInterval(() => {
+    if (orientationPaused) return;
     state.timeLeft -= 1;
     if (state.timeLeft % 15 === 0) saveState();
     updateTimerDisplay();

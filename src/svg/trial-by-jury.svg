@@ -13,11 +13,16 @@
                 <path d="M250 43 l-20 34 h40 z" fill="none" stroke="#ff9a3d" stroke-width="3"/>
                 <circle cx="200" cy="40" r="6" fill="#ff7a18"/>
               </g>
-              <!-- jurors -->
-              <g fill="#ff9a3d" opacity="0.9">
-                <circle cx="70" cy="118" r="8"/><circle cx="110" cy="126" r="7"/>
-                <circle cx="300" cy="122" r="8"/><circle cx="340" cy="128" r="7"/>
-                <circle cx="200" cy="132" r="7"/>
+              <!-- Maya & Bruno at the bench -->
+              <g fill="none" stroke="#ff9a3d" stroke-width="3" stroke-linecap="round">
+                <circle cx="105" cy="108" r="10"/><path d="M105 118 v22 M105 125 l-12 7 M105 125 l12 7"/>
+              </g>
+              <g transform="translate(295 124)">
+                <ellipse cx="0" cy="10" rx="12" ry="11" fill="#111521" stroke="#ffb765" stroke-width="1.2"/>
+                <path d="M-5 5 L0 16 L5 5 Z" fill="#f3f5fa"/>
+                <circle cx="0" cy="-6" r="9" fill="#111521" stroke="#ffb765" stroke-width="1.2"/>
+                <path d="M-7 -12 L-9 -21 L-2 -14 Z" fill="#111521"/><path d="M7 -12 L9 -21 L2 -14 Z" fill="#111521"/>
+                <circle cx="-3.2" cy="-7" r="1.7" fill="#6de38e"/><circle cx="3.2" cy="-7" r="1.7" fill="#6de38e"/>
               </g>
               <circle class="drift" cx="120" cy="44" r="3.2" fill="#ffe0b0" opacity="0.7"/>
               <circle class="drift" cx="300" cy="56" r="3" fill="#ffe0b0" opacity="0.6" style="animation-delay:-4s"/>

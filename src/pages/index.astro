@@ -6,23 +6,31 @@ import { rooms, sections } from '../data/rooms';
 import RoomShowcase from '../components/RoomShowcase.tsx';
 import Billboard from '../components/Billboard.tsx';
 import IntroSequence from '../components/IntroSequence.tsx';
+import { PWAInstallBanner, PWAInstallNavButton, OfflineIndicator } from '../components/PWAInstallPrompt.tsx';
+import { LandscapeGuard } from '../components/LandscapeGuard.tsx';
 
 const base = import.meta.env.BASE_URL;
 const year = new Date().getFullYear();
 
 const ogDescription =
-  'אוסף חדרי בריחה אינטראקטיביים בעברית עבור מאיה שקד — שחקנית יחידה, זוגות וקבוצות. בנויים בעבודת יד, הוגנים ומשחקים מתחילה ועד סוף בדפדפן.';
+  'אוסף חדרי בריחה לשחקנית יחידה בעברית עבור מאיה שקד וחתול הטוקסידו שלה ברונו — 12 הרפתקאות בעבודת יד בדפדפן, מותאמות כאפליקציית מסך על הצד. האתר נבנה על ידי Almog787.';
 ---
 
 <!doctype html>
 <html lang="he" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>חדרי הבריחה של מאיה שקד — בחרי את הדלת שלך</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>חדרי הבריחה של מאיה וברונו — מהדורת שחקנית יחידה | Almog787</title>
     <meta name="description" content={ogDescription} />
     <meta name="theme-color" content="#0a0b10" />
     <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="מאיה וברונו" />
+    <link rel="manifest" href={`${base}manifest.webmanifest`} />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
 
     <script is:inline>
       (function () {
@@ -42,19 +50,32 @@ const ogDescription =
             d.setAttribute('data-intro', 'seen');
           }
         }, 3000);
+
+        // Capture install prompt early before React mounts
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          window.__deferredPWAInstall = e;
+        });
+
+        // Register Service Worker for offline play and browser app installation
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+          });
+        }
       })();
     </script>
 
     <!-- Open Graph / social share -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="חדרי הבריחה של מאיה שקד" />
-    <meta property="og:title" content="חדרי הבריחה של מאיה שקד — בחרי את הדלת שלך" />
+    <meta property="og:site_name" content="חדרי הבריחה של מאיה שקד וברונו · Almog787" />
+    <meta property="og:title" content="חדרי הבריחה של מאיה וברונו — מהדורת שחקנית יחידה" />
     <meta property="og:description" content={ogDescription} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="חדרי הבריחה של מאיה שקד — בחרי את הדלת שלך" />
+    <meta name="twitter:title" content="חדרי הבריחה של מאיה וברונו — מהדורת שחקנית יחידה" />
     <meta name="twitter:description" content={ogDescription} />
 
-    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="icon" type="image/svg+xml" href={`${base}icon.svg`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -63,37 +84,42 @@ const ogDescription =
     />
   </head>
   <body>
+    <LandscapeGuard client:load />
     <div class="intro-mount"><IntroSequence client:only="react" /></div>
     <div class="bg"></div>
     <header class="nav">
-      <a class="nav-brand" href={base}>חדרי הבריחה של מאיה שקד</a>
+      <a class="nav-brand" href={base}>חדרי הבריחה של מאיה שקד וברונו</a>
       <nav class="nav-links">
-        <a href="#rooms">לכל החדרים</a>
+        <a href="#rooms">12 הרפתקאות שחקנית יחידה</a>
+        <PWAInstallNavButton client:load />
+        <span class="nav-credit" style="font-size: 13px; color: rgba(235, 224, 195, 0.72);">נבנה ע״י Almog787</span>
       </nav>
     </header>
     <Billboard client:load />
+    <PWAInstallBanner client:load />
     <main id="rooms" class="rows">
       <RoomShowcase client:load />
     </main>
+    <OfflineIndicator client:load />
     <footer class="site-footer">
       <div class="foot-inner">
         <div class="foot-brand">
-          <a class="foot-word" href={base}>חדרי הבריחה של מאיה שקד</a>
+          <a class="foot-word" href={base}>חדרי הבריחה של מאיה וברונו</a>
           <p class="foot-tagline">
-            חדרי בריחה באורך של שעה שרצים ישירות בדפדפן עבור מאיה שקד — יחידה,
-            זוגות וקבוצות. כל חדר בנוי בעבודת יד, הוגן ומלא באתגרים.
+            אוסף 12 חדרי בריחה מלאים בעברית עבור מאיה שקד וחתול הטוקסידו שלה ברונו — מותאמים
+            במיוחד לשחקנית יחידה בדפדפן. האתר נבנה על ידי Almog787.
           </p>
           <ul class="foot-facts">
-            <li>מהדורה פרטית למאיה שקד</li>
-            <li>ללא צורך בהרשמה</li>
-            <li>פועל ישירות בדפדפן</li>
-            <li>התקדמות נשמרת אוטומטית</li>
+            <li>מהדורת שחקנית יחידה למאיה וברונו</li>
+            <li>האתר נבנה על ידי Almog787</li>
+            <li>פועל ישירות בדפדפן ללא הרשמה</li>
+            <li>שמירה אוטומטית מלאה</li>
           </ul>
         </div>
         {
           sections.map((sec) => (
             <nav class="foot-col" aria-label={sec.title}>
-              <h3>{sec.title}</h3>
+              <h3>כל החדרים ({rooms.filter((r) => r.status === 'live').length})</h3>
               <ul>
                 {rooms
                   .filter((r) => r.mode === sec.mode && r.status === 'live')
@@ -102,18 +128,15 @@ const ogDescription =
                       <a href={r.href}>{r.title}</a>
                     </li>
                   ))}
-                {rooms.some((r) => r.mode === sec.mode && r.status === 'concept') && (
-                  <li class="foot-soon">חדרים נוספים בקרוב</li>
-                )}
               </ul>
             </nav>
           ))
         }
       </div>
       <div class="foot-bar">
-        <span>&copy; {year} המהדורה העברית של מאיה שקד</span>
+        <span>&copy; {year} המהדורה האישית של מאיה שקד וברונו</span>
         <span class="foot-sep">&middot;</span>
-        <span class="foot-note">מותאם במיוחד עבור מאיה שקד · נבנה ב-Astro</span>
+        <span class="foot-note">האתר נבנה על ידי Almog787</span>
       </div>
     </footer>
   </body>

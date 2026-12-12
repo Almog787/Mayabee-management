@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="מאיה וברונו - חדרי בריחה">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#1c2133" />
+      <stop offset="70%" stop-color="#0d0f17" />
+      <stop offset="100%" stop-color="#07080d" />
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe18c" />
+      <stop offset="50%" stop-color="#f0b429" />
+      <stop offset="100%" stop-color="#b98114" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bgGlow)" />
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="url(#goldGrad)" stroke-width="6" stroke-opacity="0.48" />
+  <!-- Crescent moon & keyhole arch -->
+  <circle cx="256" cy="236" r="144" fill="none" stroke="url(#goldGrad)" stroke-width="7" stroke-opacity="0.72" />
+  <path d="M256 92 A144 144 0 1 1 132 308 A116 116 0 1 0 256 92 Z" fill="url(#goldGrad)" opacity="0.22" />
+  <!-- Keyhole base stem -->
+  <path d="M222 332 L202 426 Q200 438 214 438 L298 438 Q312 438 310 426 L290 332 Z" fill="url(#goldGrad)" opacity="0.92" />
+  <!-- Bruno tuxedo cat silhouette -->
+  <path d="M180 282 L176 176 L216 206 Q256 194 296 206 L336 176 L332 282 Q334 342 256 350 Q178 342 180 282 Z" fill="#0d0f17" stroke="url(#goldGrad)" stroke-width="6" />
+  <!-- White tuxedo bib -->
+  <path d="M234 292 L256 346 L278 292 Q256 302 234 292 Z" fill="#f7f4ec" />
+  <!-- White tuxedo whiskers / muzzle -->
+  <ellipse cx="256" cy="276" rx="28" ry="18" fill="#f7f4ec" />
+  <path d="M248 273 L264 273 L256 282 Z" fill="#d98880" />
+  <!-- Luminous amber eyes -->
+  <ellipse cx="226" cy="248" rx="13" ry="11" fill="#ffd464" />
+  <ellipse cx="286" cy="248" rx="13" ry="11" fill="#ffd464" />
+  <ellipse cx="226" cy="248" rx="4.5" ry="9" fill="#0a0b10" />
+  <ellipse cx="286" cy="248" rx="4.5" ry="9" fill="#0a0b10" />
+  <!-- Golden collar & bell -->
+  <path d="M208 308 Q256 326 304 308" fill="none" stroke="url(#goldGrad)" stroke-width="8" stroke-linecap="round" />
+  <circle cx="256" cy="322" r="11" fill="#ffe18c" stroke="#8a5f0c" stroke-width="2.5" />
+</svg>

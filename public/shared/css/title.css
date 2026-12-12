@@ -126,3 +126,49 @@
 @media (prefers-reduced-motion: reduce) {
   #title-bg { animation: none; }
 }
+
+#title-screen .btn-install-rec {
+  background: linear-gradient(180deg, rgba(240, 180, 41, 0.26), rgba(240, 180, 41, 0.11));
+  border: 1px solid rgba(240, 180, 41, 0.65);
+  color: #ffe29a;
+}
+#title-screen .btn-install-rec:hover {
+  background: linear-gradient(180deg, rgba(240, 180, 41, 0.38), rgba(240, 180, 41, 0.18));
+  border-color: #f0b429;
+  color: #fff;
+}
+#title-screen .btn-install-rec.hidden {
+  display: none;
+}
+
+@media (orientation: landscape) and (max-height: 580px) {
+  #title-screen > .title-content {
+    padding-block: 10px;
+  }
+  .title-kicker {
+    margin-bottom: 8px;
+    font-size: 11px;
+  }
+  #title-screen #game-title {
+    font-size: clamp(30px, 6.2vw, 54px);
+  }
+  .title-sub {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+  #title-screen .title-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  #title-screen .btn {
+    padding: 9px 18px;
+    font-size: 14px;
+  }
+  .title-foot {
+    margin-top: 14px;
+    font-size: 11.5px;
+  }
+}

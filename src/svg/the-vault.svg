@@ -11,12 +11,16 @@
                 <path d="M200 38 v14 M200 104 v14 M160 78 h14 M226 78 h14 M172 50 l10 10 M228 106 l-10 -10 M228 50 l-10 10 M172 106 l10 -10" stroke="#ff9a3d" stroke-width="4" stroke-linecap="round"/>
               </g>
               <circle cx="200" cy="78" r="12" fill="#ff7a18"/>
-              <!-- four figures around it -->
-              <g fill="none" stroke="#ff9a3d" stroke-width="3.5" stroke-linecap="round">
-                <circle cx="70" cy="86" r="12"/><path d="M70 98 v22 M70 106 l-13 8 M70 106 l13 8"/>
-                <circle cx="120" cy="122" r="10"/><path d="M120 132 v16"/>
-                <circle cx="330" cy="86" r="12"/><path d="M330 98 v22 M330 106 l-13 8 M330 106 l13 8"/>
-                <circle cx="280" cy="122" r="10"/><path d="M280 132 v16"/>
+              <!-- Maya & Bruno inspecting the vault stations -->
+              <g fill="none" stroke="#ff9a3d" stroke-width="3.2" stroke-linecap="round">
+                <circle cx="110" cy="96" r="11"/><path d="M110 107 v24 M110 115 l-14 8 M110 115 l14 8"/>
+              </g>
+              <g transform="translate(290 124)">
+                <ellipse cx="0" cy="10" rx="12" ry="11" fill="#111521" stroke="#ffb765" stroke-width="1.2"/>
+                <path d="M-5 5 L0 16 L5 5 Z" fill="#f3f5fa"/>
+                <circle cx="0" cy="-6" r="9" fill="#111521" stroke="#ffb765" stroke-width="1.2"/>
+                <path d="M-7 -12 L-9 -21 L-2 -14 Z" fill="#111521"/><path d="M7 -12 L9 -21 L2 -14 Z" fill="#111521"/>
+                <circle cx="-3.2" cy="-7" r="1.7" fill="#6de38e"/><circle cx="3.2" cy="-7" r="1.7" fill="#6de38e"/>
               </g>
               <circle class="drift" cx="150" cy="40" r="3.5" fill="#ffe0b0" opacity="0.7"/>
               <circle class="drift" cx="260" cy="52" r="3" fill="#ffe0b0" opacity="0.6" style="animation-delay:-3s"/>

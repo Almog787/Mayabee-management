@@ -6,7 +6,8 @@
 import { configureSave, hasSave, loadState, resetState } from '../../shared/js/state.js';
 import { initEngine, startRun, teardown, retryCurrentRoom, game } from '../../shared/js/engine.js';
 import { GUS } from './gus.js';
-import { setRole, saveKeyForRole } from './role.js';
+import { setRole, getRole, saveKeyForRole } from './role.js';
+import { setupSoloRelay } from '../../shared/js/solo-relay.js';
 import rooms from './rooms/index.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -99,11 +100,52 @@ function backToTitle() {
   showScreen('#title-screen');
 }
 
+const solo = setupSoloRelay({
+  slug: 'looking-glass',
+  roles: [
+    { id: 'p1', who: 'מאיה', label: 'צד הערות (האחוזה)' },
+    { id: 'p2', who: 'ברונו', label: 'צד המראה (הפוך)' },
+  ],
+  setRole,
+  getRole,
+  saveKeyForRole,
+  collectiblesByRoom: {
+    0: [{ role: 'p1', id: 'shard_r' }],
+    1: [{ role: 'p2', id: 'shard_e' }],
+    2: [{ role: 'p1', id: 'shard_v' }],
+    3: [{ role: 'p2', id: 'shard_l' }],
+    4: [{ role: 'p1', id: 'shard_i' }],
+    5: [{ role: 'p2', id: 'shard_s' }],
+  },
+  howSoloHtml: `
+    <p><strong>הרפתקת שחקנית יחידה למאיה שקד ולברונו!</strong> תוכלי לחקור את שני צדי האחוזה לבד, בלי שני מכשירים.</p>
+    <p><strong>מעבר מראה חכם.</strong> בסרגל העליון עברי בכל רגע בין <strong>צד הערות</strong> (שבו מאיה נמצאת) ל<strong>צד המראה</strong> (שם ברונו מזנק בין ההשתקפויות ההפוכות). פתק בצד אחד הוא המפתח לצד השני.</p>
+    <p><strong>שברי המראה.</strong> אספי שישה שברים משני הצדדים — הם מצטרפים ליומן אחד, ובסוף הופכים את המילה שנקלטה במראה.</p>
+    <p><strong>ברונו תמיד איתך.</strong> לחצי על הדמות בפינה לשלושה רמזים בכל חדר.</p>`,
+});
+
+if (solo.solo) {
+  CONFIG.onBeforeAdvance = solo.onBeforeAdvance;
+  CONFIG.onRoomAdvance = solo.onRoomAdvance;
+  CONFIG.journalEmpty = 'עדיין לא נרשם דבר, מאיה. כל פתק, צופן וקריאה שתבחני מצד הערות או מצד המראה יישמרו כאן — יחד עם ששת רסיסי המראה שתאספי עם ברונו לפני עלות השחר.';
+  CONFIG.victory.story = `מאיה שקד, מסגרת המראה הופכת קרה ואז חמימה, והכסף הופך למים שקופים. בין
+    החדר האמיתי להשתקפות שבתוך הזכוכית, ברונו חוזר ופוסע ישר אל זרועותייך עם זנב מורם
+    וכפפות לבנות יבשות לגמרי, כאילו חצייה של מראות היא דבר שבשגרה בשבילו. השחר מאיר מראה
+    רגילה באחוזה. ברונו כבר מסתלסל בריבוע שמש חם על השטיח.`;
+  CONFIG.defeat.story = `מאיה, האור האפור הראשון נוגע במראה והזכוכית נסדקת — אבל ברונו כבר מצמיד כפה
+    לבנה לזכוכית ושומר על המעבר פתוח לעוד ניסיון. עברי שוב על שני הצדדים מהר יותר.`;
+  CONFIG.restartConfirm = 'מאיה, לנטוש את הלילה הזה ולהתחיל מחדש משני צדי המראה?';
+}
+
 initEngine(rooms, {
   config: CONFIG,
   onEnd(action) {
     teardown();
     if (action === 'restart') {
+      if (solo.solo) {
+        solo.restartSolo();
+        return;
+      }
       resetState();
       startRun(false);
       showScreen('#game-screen');
@@ -115,29 +157,18 @@ initEngine(rooms, {
   },
 });
 
-$('#btn-begin').addEventListener('click', showRoleScreen);
+if (!solo.solo) {
+  $('#btn-begin').addEventListener('click', showRoleScreen);
+  $('#btn-how').addEventListener('click', () => {
+    game.dialog({
+      title: 'איך משחקות — שתי השתקפויות (?coop=1)',
+      html: `
+        <p><strong>משחק שיתופי לשניים, מאיה.</strong> משחקים על שני מכשירים בין צד הערות לצד המראה.</p>`,
+      buttons: [{ label: 'חזרה', class: 'btn-ghost' }, { label: 'גשי אל המראה', class: 'btn-primary', onClick: showRoleScreen }],
+    });
+  });
+}
 $('#btn-role-back').addEventListener('click', backToTitle);
 $('#pick-waking').addEventListener('click', () => enterSide('p1'));
 $('#pick-glass').addEventListener('click', () => enterSide('p2'));
 
-$('#btn-how').addEventListener('click', () => {
-  game.dialog({
-    title: 'איך משחקות — שתי השתקפויות',
-    html: `
-      <p><strong>משחק שיתופי לשניים, מאיה.</strong> משחקים על שני מכשירים. אחת שומרת על
-      <strong>צד הערות</strong> (שחקנית 1, האחוזה האמיתית); השנייה נמצאת ב<strong>צד המראה</strong>
-      (שחקנית 2, בתוך המראה, שם הכול מופיע הפוך). הישארו בשיחה — תדברו לאורך כל המשחק.</p>
-      <p><strong>כל אחת רואה רק חצי.</strong> בכל חדר, המילה, המספר או הקריאה שפותחים את
-      המנעול <em>שלך</em> מופיעים על המסך של <em>השותפה שלך</em>. המראה מציגה דברים לאחור,
-      אז קראו בזהירות ותארו במדויק מה אתן רואות.</p>
-      <p><strong>שעה אחת.</strong> עם שחר הזכוכית נשברת ומי שבפנים אבודה. שני הצדדים חייבים
-      לסיים כדי שההשתקפות תחזור הביתה.</p>
-      <p><strong>הסתכלי על הכול.</strong> אזורים זוהרים ניתנים לבחינה; הכול נרשם בהשתקפויות
-      (למעלה), כולל רסיסי המראה — כל אחת תחזיק רק שלושה, והמילה האחרונה דורשת את ששתם.</p>
-      <p><strong>גאס.</strong> החתול השחור שבפינה עובר דרך מראות כמו דרך דלתות. שלושה רמזים
-      בכל חדר: מצמוץ איטי (&minus;1:00), ריח השביל (&minus;2:00), כל הדרך החוצה (&minus;4:00).
-      רמזים שכבר נפתחו נשארים זמינים בחינם.</p>
-      <p><strong>ההתקדמות נשמרת אוטומטית</strong>, בנפרד לכל צד.</p>`,
-    buttons: [{ label: 'חזרה', class: 'btn-ghost' }, { label: 'גשי אל המראה', class: 'btn-primary', onClick: showRoleScreen }],
-  });
-});

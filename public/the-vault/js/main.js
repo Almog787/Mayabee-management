@@ -7,7 +7,8 @@
 import { configureSave, hasSave, loadState, resetState } from '../../shared/js/state.js';
 import { initEngine, startRun, teardown, retryCurrentRoom, game } from '../../shared/js/engine.js';
 import { GUS } from './gus.js';
-import { setRole, saveKeyForRole, ROLES } from './role.js';
+import { setRole, getRole, saveKeyForRole, ROLES } from './role.js';
+import { setupSoloRelay } from '../../shared/js/solo-relay.js';
 import { chipCard } from './crewkit.js';
 import rooms from './rooms/index.js';
 
@@ -85,11 +86,45 @@ function backToTitle() {
   showScreen('#title-screen');
 }
 
+const solo = setupSoloRelay({
+  slug: 'the-vault',
+  roles: [
+    { id: 'p1', who: 'מאיה', label: 'הפורצת (דלת הכספת)' },
+    { id: 'p2', who: 'ברונו', label: 'ארון האבטחה' },
+    { id: 'p3', who: 'מאיה', label: 'קומת המנהל' },
+    { id: 'p4', who: 'ברונו', label: 'הוואן מעבר לרחוב' },
+  ],
+  setRole,
+  getRole,
+  saveKeyForRole,
+  collectiblesByRoom: {},
+  howSoloHtml: `
+    <p><strong>מבצע כספת לשחקנית יחידה למאיה שקד ולברונו!</strong> המבצע שבמקור דרש ארבע שחקניות מונגש כעת כולו ממסך אחד.</p>
+    <p><strong>שליטה מלאה בארבע העמדות.</strong> בסרגל העליון עברי בכל רגע בין <strong>דלת הכספת</strong>, <strong>ארון האבטחה</strong>, <strong>קומת המנהל</strong> ו<strong>הוואן</strong>. בכל זירה העמדה הבאה במעגל מחזיקה את הקוד לעמדה הנוכחית.</p>
+    <p><strong>התקדמות משותפת.</strong> כל מנעול שתפתחי וכל אסימון שתאספי נשמרים אוטומטית בתיק אחד משותף.</p>`,
+});
+
+if (solo.solo) {
+  CONFIG.onBeforeAdvance = solo.onBeforeAdvance;
+  CONFIG.onRoomAdvance = solo.onRoomAdvance;
+  CONFIG.journalEmpty = 'התיק עוד דק, מאיה. כל קוד שתקראי, ארון שתפרצי ואסימון בוכנה שתאספי מארבע העמדות יירשמו כאן יחד למען הפריצה הסופית.';
+  CONFIG.victory.story = `מאיה שקד, שש בוכנות צונחות כאחת והגלגל מסתובב חלק וחופשי. הכספת נפתחת
+    על שלל שקט בזמן שכל מצלמות הבניין עדיין מקרינות מסדרון ריק. מאיה וברונו חומקים
+    בזריזות מתוך תשתית הכספת החוצה אל הסמטה — פעולה אחת מדויקת, נקייה וחרישית.`;
+  CONFIG.defeat.story = `מאיה, מנעול הזמן נדרך לפני שהארבעה התאחדו — אבל ברונו כבר מכין את הכלים מחדש
+    ומחכה לעוד ריצה חלקה.`;
+  CONFIG.restartConfirm = 'מאיה, ללכת ולתכנן את כל מבצע הכספת מחדש בכל העמדות?';
+}
+
 initEngine(rooms, {
   config: CONFIG,
   onEnd(action) {
     teardown();
     if (action === 'restart') {
+      if (solo.solo) {
+        solo.restartSolo();
+        return;
+      }
       resetState();
       startRun(false);
       showScreen('#game-screen');
@@ -101,32 +136,19 @@ initEngine(rooms, {
   },
 });
 
-$('#btn-begin').addEventListener('click', showRoleScreen);
+if (!solo.solo) {
+  $('#btn-begin').addEventListener('click', showRoleScreen);
+  $('#btn-how').addEventListener('click', () => {
+    game.dialog({
+      title: 'איך משחקות — ארבע ידיים (?coop=1)',
+      html: `<p><strong>מצב קבוצתי שמור, מאיה.</strong> ארבע עמדות על מכשירים נפרדים: הפורצת, אשת החוטים, אשת הפנים והנהגת.</p>`,
+      buttons: [{ label: 'חזרה', class: 'btn-ghost' }, { label: 'בחרי עמדה', class: 'btn-primary', onClick: showRoleScreen }],
+    });
+  });
+}
 $('#btn-role-back').addEventListener('click', backToTitle);
 Object.keys(ROLES).forEach(role => {
   const btn = document.querySelector(`#pick-${role}`);
   if (btn) btn.addEventListener('click', () => enterStation(role));
 });
 
-$('#btn-how').addEventListener('click', () => {
-  game.dialog({
-    title: 'איך משחקות — ארבע ידיים',
-    html: `
-      <p><strong>זהו שוד שיתופי לצוות, מאיה.</strong> משחקים על מכשירים נפרדים (או בלשוניות
-      נפרדות בדפדפן) ונשארים בשיחה או באותו חדר — תדברו כל הזמן. ארבע עמדות:
-      <strong>הפורצת</strong>, <strong>אשת החוטים</strong>, <strong>אשת הפנים</strong>
-      ו<strong>הנהגת</strong>. בארבע שחקניות — אחת לכל עמדה; בשלוש — שחקנית אחת מפעילה שתי
-      עמדות; בחמש או שש — הצטרפו כעזרה לעמדות העמוסות. כל עמדה חייבת להיות מאוישת.</p>
-      <p><strong>כל אחת רואה רק חצי.</strong> בכל זירה יש לך מנעול משלך &mdash; והקוד שפותח
-      אותו <em>אינו</em> על המסך שלך. הוא נמצא על המסך של החברה שלפנייך במעגל. הקריאי את
-      הקוד שעל המסך שלך לחברה שהוא שייך לה, וכווני את החוגות שלך לפי מה שהצוות מקריא לך.</p>
-      <p><strong>אספו את אסימוני הפליז.</strong> שישה אסימוני בוכנה מפוזרים במשימה, וכל אחד
-      מוחתם במקום (1&ndash;6) ובספרה. הם מתחלקים ביניכן &mdash; בכספת מאחדים את כל השישה,
-      לפי הסדר, עבור קומבינציית המאסטר.</p>
-      <p><strong>שעה אחת</strong>, ואז מנעול הזמן של הכספת נדרך מחדש והלילה נגמר.</p>
-      <p><strong>גאס</strong> הוא החמוס של הצוות, בפינה. שלושה רמזים בכל זירה: ציוץ קל
-      (&minus;1:00), ההלשנה (&minus;2:00), כל הקופה (&minus;4:00).</p>
-      <p><strong>ההתקדמות נשמרת אוטומטית</strong>, בנפרד לכל עמדה.</p>`,
-    buttons: [{ label: 'חזרה', class: 'btn-ghost' }, { label: 'בחרי עמדה', class: 'btn-primary', onClick: showRoleScreen }],
-  });
-});

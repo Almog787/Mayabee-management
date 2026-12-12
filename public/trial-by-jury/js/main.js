@@ -7,7 +7,8 @@
 import { configureSave, hasSave, loadState, resetState } from '../../shared/js/state.js';
 import { initEngine, startRun, teardown, retryCurrentRoom, game } from '../../shared/js/engine.js';
 import { GUS } from './gus.js';
-import { setRole, saveKeyForRole, ROLES } from './role.js';
+import { setRole, getRole, saveKeyForRole, ROLES } from './role.js';
+import { setupSoloRelay } from '../../shared/js/solo-relay.js';
 import { evidenceCard } from './jurykit.js';
 import rooms from './rooms/index.js';
 
@@ -86,11 +87,45 @@ function backToTitle() {
   showScreen('#title-screen');
 }
 
+const solo = setupSoloRelay({
+  slug: 'trial-by-jury',
+  roles: [
+    { id: 'p1', who: 'עדות 1', label: 'האנפה' },
+    { id: 'p2', who: 'עדות 2', label: 'השממית' },
+    { id: 'p3', who: 'עדות 3', label: 'חזיר הבר' },
+    { id: 'p4', who: 'עדות 4', label: 'התוכי' },
+  ],
+  setRole,
+  getRole,
+  saveKeyForRole,
+  collectiblesByRoom: {},
+  howSoloHtml: `
+    <p><strong>חקירת בלשות לשחקנית יחידה למאיה שקד ולברונו!</strong> תוכלי לתשאל לבד את ארבעת העדים ולתפוס מי משקר.</p>
+    <p><strong>הצלבת עדויות למעלה.</strong> בסרגל העליון עברי בלחיצה אחת בין עדויות <strong>האנפה</strong>, <strong>השממית</strong>, <strong>חזיר הבר</strong> ו<strong>התוכי</strong>. הפרט החסר בעדות אחת מופיע בעדות שקדמה לה.</p>
+    <p><strong>גזר הדין.</strong> השווי בין הגרסאות לפרוטוקול הראיות, זהי את השקרן היחיד וחשפי את שם הגנב האמיתי.</p>`,
+});
+
+if (solo.solo) {
+  CONFIG.onBeforeAdvance = solo.onBeforeAdvance;
+  CONFIG.onRoomAdvance = solo.onRoomAdvance;
+  CONFIG.journalEmpty = 'הפרוטוקול עדיין ריק, מאיה. כל פרט וראיה שתאמתו בעדויות יירשמו כאן יחד עם המוצגים החרוטים לחשיפת הגנב בגזר הדין.';
+  CONFIG.victory.story = `מאיה שקד וברונו, בית המשפט של הפרא קם כאחד! העצלן הזקן מזוכה ומוחזר אל אור
+    השמש, סתירת השממית נחשפת בבוץ, והעורב — הגנב האמיתי — מוקע בפני כל היער. הצלבת
+    ארבע העדויות בעין חדה עם ברונו לצדך הביאה לצדק מלא ולשמירת השלום ביער.`;
+  CONFIG.defeat.story = `מאיה, האור דועך מעל חופת העצים והמשפט נעצר — אבל ברונו כבר אוסף את קצוות החוט
+    ומחכה שתפתחי מחדש את ספר העדויות.`;
+  CONFIG.restartConfirm = 'מאיה, לנעול את הישיבה ולהתחיל את החקירה מחדש לכל ארבעת העדים?';
+}
+
 initEngine(rooms, {
   config: CONFIG,
   onEnd(action) {
     teardown();
     if (action === 'restart') {
+      if (solo.solo) {
+        solo.restartSolo();
+        return;
+      }
       resetState();
       startRun(false);
       showScreen('#game-screen');
@@ -102,35 +137,19 @@ initEngine(rooms, {
   },
 });
 
-$('#btn-begin').addEventListener('click', showRoleScreen);
+if (!solo.solo) {
+  $('#btn-begin').addEventListener('click', showRoleScreen);
+  $('#btn-how').addEventListener('click', () => {
+    game.dialog({
+      title: 'איך משחקות — חבר המושבעים (?coop=1)',
+      html: `<p><strong>מצב קבוצתי שמור, מאיה.</strong> ארבעה עדים: האנפה, השממית, חזיר הבר והתוכי.</p>`,
+      buttons: [{ label: 'חזרה', class: 'btn-ghost' }, { label: 'עלי לדוכן העדים', class: 'btn-primary', onClick: showRoleScreen }],
+    });
+  });
+}
 $('#btn-role-back').addEventListener('click', backToTitle);
 Object.keys(ROLES).forEach(role => {
   const btn = document.querySelector(`#pick-${role}`);
   if (btn) btn.addEventListener('click', () => takeStand(role));
 });
 
-$('#btn-how').addEventListener('click', () => {
-  game.dialog({
-    title: 'איך משחקות — חבר המושבעים',
-    html: `
-      <p><strong>זהו משחק הסקה חברתית למושבעים, מאיה.</strong> משחקים על מכשירים נפרדים
-      (או בלשוניות נפרדות בדפדפן) ונשארים בשיחה או באותו חדר &mdash; תדברו כל הזמן. ארבעה
-      עדים: <strong>האנפה</strong>, <strong>השממית</strong>, <strong>חזיר הבר</strong>
-      ו<strong>התוכי</strong>. בארבע שחקניות — אחת לכל עד; בשלוש — אחת מדברת בשם שניים;
-      ביותר מכן — הושיבו מושבעות נוספות לצד כל עד. כסו את כל הארבעה.</p>
-      <p><strong>כל אחת ראתה רק את הלילה שלה.</strong> בכל זירה חסר בתיאור שלך נתון אחד
-      &mdash; והנתון הזה <em>אינו</em> על המסך שלך. הוא על המסך של העד שדיבר לפנייך. הקריאי
-      את הנתון שעל המסך שלך לעד שהוא שייך לו, והשבעי את העדות שלך לפי מה שבית המשפט מקריא
-      חזרה.</p>
-      <p><strong>תפסו את השקרן.</strong> אחד מארבעת העדים משקר לכס השיפוט. ככל שהעדויות
-      נערמות, השקר מפסיק להסתדר. שימו לב לראיות ולסיפור שסותר אותן.</p>
-      <p><strong>הגישו את המוצגים.</strong> ארבע תגיות עץ תאנה חרוטות נמצאות לאורך המשפט,
-      כל אחת מסומנת במקום (1&ndash;4) ובאות. לפי הסדר הן מאייתות את הגנב האמיתי &mdash;
-      הביאו לפסק הדין גם את השקרן וגם את השם.</p>
-      <p><strong>שעה אחת</strong>, ואז בית המשפט נאלץ לנעול את הישיבה כשהשאלה פתוחה.</p>
-      <p><strong>גאס</strong> הוא הטמרין רשם בית המשפט, בפינה. שלושה רמזים בכל זירה:
-      נקישת פעמון (&minus;1:00), נקודת הסדר (&minus;2:00), הממצא הגלוי (&minus;4:00).</p>
-      <p><strong>ההתקדמות נשמרת אוטומטית</strong>, בנפרד לכל עד.</p>`,
-    buttons: [{ label: 'חזרה', class: 'btn-ghost' }, { label: 'עלי לדוכן העדים', class: 'btn-primary', onClick: showRoleScreen }],
-  });
-});

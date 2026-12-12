@@ -101,7 +101,7 @@ export default function Billboard() {
           className={`billboard-content${i === idx ? " is-active" : ""}`}
           aria-hidden={i !== idx}
         >
-          <p className="billboard-kicker">מומלץ למאיה שקד &middot; {r.kicker}</p>
+          <p className="billboard-kicker">מאיה שקד וברונו &middot; {r.kicker} &middot; Almog787</p>
           <h1 className="billboard-title">{r.title}</h1>
           <div className="billboard-meta">
             <span className="badge-live">&#9679; זמין למשחק</span>

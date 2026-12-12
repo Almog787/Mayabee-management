@@ -7,7 +7,8 @@
 import { configureSave, hasSave, loadState, resetState } from '../../shared/js/state.js';
 import { initEngine, startRun, teardown, retryCurrentRoom, game } from '../../shared/js/engine.js';
 import { GUS } from './gus.js';
-import { setRole, saveKeyForRole, isDiver } from './role.js';
+import { setRole, getRole, saveKeyForRole, isDiver } from './role.js';
+import { setupSoloRelay } from '../../shared/js/solo-relay.js';
 import rooms from './rooms/index.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -107,11 +108,51 @@ function backToTitle() {
   showScreen('#title-screen');
 }
 
+const solo = setupSoloRelay({
+  slug: 'deep-six',
+  roles: [
+    { id: 'p1', who: 'מאיה', label: 'הצוללת (על השבר)' },
+    { id: 'p2', who: 'ברונו', label: 'הסירה (למעלה)' },
+  ],
+  setRole,
+  getRole,
+  saveKeyForRole,
+  collectiblesByRoom: {
+    0: [{ role: 'p1', id: 'mark_a' }],
+    1: [{ role: 'p2', id: 'mark_s' }],
+    2: [{ role: 'p1', id: 'mark_c' }],
+    3: [{ role: 'p2', id: 'mark_e' }],
+    4: [{ role: 'p1', id: 'mark_n' }],
+    5: [{ role: 'p2', id: 'mark_d' }],
+  },
+  howSoloHtml: `
+    <p><strong>הרפתקת צלילה לשחקנית יחידה למאיה שקד ולברונו!</strong> מאיה חוקרת את שבר האונייה במצולות, וברונו משגיח על הציוד והמפות מעל הגלים.</p>
+    <p><strong>דילוג מהיר על החבל.</strong> לחצי בסרגל העליון כדי לעבור בכל רגע בין <strong>הצוללת</strong> במעמקים ל<strong>סירה</strong> שעל פני המים — מה שמוצאים למעלה פותח את מה שממתין למטה.</p>
+    <p><strong>תגי העומק.</strong> אספי את ששת תגי הפליז משתי העמדות ללוח הצלילה כדי לעלות בבטחה בפרק הסיום.</p>`,
+});
+
+if (solo.solo) {
+  CONFIG.onBeforeAdvance = solo.onBeforeAdvance;
+  CONFIG.onRoomAdvance = solo.onRoomAdvance;
+  CONFIG.journalEmpty = 'לוח הצלילה עוד נקי, מאיה. כל קריאה, מפה ועמוד צופן שתבחני בין שבר האונייה לסיפון ההצלה יישמרו כאן — יחד עם ששת תגי העומק מפליז.';
+  CONFIG.victory.story = `מאיה שקד, מכלי האיזון פולטים שאגת כסף, מילת העלייה משחררת את השסתומים
+    בכל תחנה, והמים השחורים מחווירים לאפור, לירוק ולקרני השמש. את פורצת אל פני המים
+    וצמוד לדופן הסירה יושב ברונו עם זנב זקוף ועיניים ירוקות מנצנצות — ואיתך עולה
+    פעמון הברונזה של הקורמורן אל האור. משימת מאיה וברונו הושלמה.`;
+  CONFIG.defeat.story = `מאיה, האוויר דועך בזמן שהמצולות מסתירות את סימני ההצלה — אבל למעלה על הסיפון
+    ברונו מושך בחבל היטב וממתין לעלייה הבאה שלך.`;
+  CONFIG.restartConfirm = 'מאיה, לנטוש את הצלילה הזו ולהתחיל מחדש מראש החבל?';
+}
+
 initEngine(rooms, {
   config: CONFIG,
   onEnd(action) {
     teardown();
     if (action === 'restart') {
+      if (solo.solo) {
+        solo.restartSolo();
+        return;
+      }
       resetState();
       startRun(false);
       showScreen('#game-screen');
@@ -123,30 +164,17 @@ initEngine(rooms, {
   },
 });
 
-$('#btn-begin').addEventListener('click', showRoleScreen);
+if (!solo.solo) {
+  $('#btn-begin').addEventListener('click', showRoleScreen);
+  $('#btn-how').addEventListener('click', () => {
+    game.dialog({
+      title: 'איך משחקות — שני אנשי צוות (?coop=1)',
+      html: `<p><strong>מצב דו-שחקניות, מאיה.</strong> צוללת על שבר האונייה ושומרת קו על הסירה.</p>`,
+      buttons: [{ label: 'חזרה', class: 'btn-ghost' }, { label: 'לבשי חליפה', class: 'btn-primary', onClick: showRoleScreen }],
+    });
+  });
+}
 $('#btn-role-back').addEventListener('click', backToTitle);
 $('#pick-diver').addEventListener('click', () => enterRole('p1'));
 $('#pick-tender').addEventListener('click', () => enterRole('p2'));
 
-$('#btn-how').addEventListener('click', () => {
-  game.dialog({
-    title: 'איך משחקות — שני אנשי צוות',
-    html: `
-      <p><strong>זהו משחק שיתופי לשניים, מאיה.</strong> משחקים על שני מכשירים (או שתי לשוניות
-      דפדפן). אחת מכן היא <strong>הצוללת</strong> (שחקנית 1), למטה על שבר האונייה; השנייה
-      היא <strong>שומרת הקו</strong> (שחקנית 2), למעלה על הסירה. הישארו בשיחה או באותו חדר —
-      תדברו כל הזמן.</p>
-      <p><strong>כל אחת רואה רק חצי.</strong> בכל זירה, הקוד, הכיוון או הקריאה שפותחים את
-      המנעול <em>שלך</em> מופיעים על המסך של <em>השותפה שלך</em> — ושלה על שלך. תארו בקול
-      מה אתן רואות; זה כל המשחק.</p>
-      <p><strong>שעה אחת של אוויר.</strong> כשהשעון מגיע ל-00:00 הצלילה אבודה. שני הצדדים
-      חייבים לסיים כדי שתעלו יחד לפני המים.</p>
-      <p><strong>הסתכלי על הכול.</strong> אזורים זוהרים ניתנים לבחינה; הכול נרשם בלוח הצלילה
-      (למעלה), כולל תגי העומק מפליז — כל אחת תחזיק רק שלושה, ומילת העלייה דורשת את ששתם.</p>
-      <p><strong>גאס.</strong> כלב הים שבפינה שוחה לאורך החבל שביניכן. שלושה רמזים בכל זירה:
-      דחיפה קלה מהחבל (&minus;1:00), הכיוון (&minus;2:00), המסלול המלא (&minus;4:00). רמזים
-      שכבר נפתחו נשארים זמינים בחינם.</p>
-      <p><strong>ההתקדמות נשמרת אוטומטית</strong>, בנפרד לכל קצה של החבל.</p>`,
-    buttons: [{ label: 'חזרה', class: 'btn-ghost' }, { label: 'לבשי חליפה', class: 'btn-primary', onClick: showRoleScreen }],
-  });
-});

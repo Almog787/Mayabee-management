@@ -6,20 +6,28 @@
        so it must be read as a folder: "/wild-court" -> "/wild-court/". Pages adds
        the slash itself; other hosts may not. -->
   <script>if (!/\/$|\.\w+$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);</script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>משפט המושבעים — בריחה והסקה חברתית · מאיה שקד</title>
-  <meta name="description" content="חדר בריחה שיתופי של הסקה חברתית בדפדפן ל-4 עד 8 שחקנים עבור מאיה שקד. ארבע חיות עדות, שקרן אחד, גנב אחד — חקרו שתי וערב, תפסו את השקר ונקבו בשם האשם לפני שבית המשפט ננעל." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0b10" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="מאיה וברונו" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <script>window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__deferredPWAInstall=e;});</script>
+  <title>משפט המושבעים — שחקנית יחידה · מאיה שקד וברונו</title>
+  <meta name="description" content="חקירת בלשות בשחקנית יחידה עבור מאיה שקד וברונו חתול הטוקסידו. ארבע עדויות, סתירה אחת — מאיה וברונו חוקרים את כל העדים וחושפים את האמת." />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="חדרי הבריחה של מאיה שקד" />
-  <meta property="og:title" content="משפט המושבעים — בריחה והסקה חברתית" />
-  <meta property="og:description" content="חדר בריחה שיתופי של הסקה חברתית בדפדפן ל-4 עד 8 שחקנים. ארבע חיות עדות, שקרן אחד, גנב אחד — חקרו שתי וערב, תפסו את השקר ונקבו בשם האשם." />
+  <meta property="og:site_name" content="חדרי הבריחה של מאיה שקד · Almog787" />
+  <meta property="og:title" content="משפט המושבעים — מאיה וברונו" />
+  <meta property="og:description" content="חקירה בלשית לשחקנית יחידה — מאיה שקד וברונו חוקרים ארבעה עדים ומוצאים את השקר." />
   <meta property="og:url" content="https://daniel-lamb.github.io/Escape-Room/trial-by-jury/" />
   <meta property="og:image" content="https://daniel-lamb.github.io/Escape-Room/trial-by-jury/art/cover.webp" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="671" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="משפט המושבעים — בריחה והסקה חברתית" />
-  <meta name="twitter:description" content="חדר בריחה שיתופי של הסקה חברתית בדפדפן ל-4 עד 8 שחקנים. ארבע חיות עדות, שקרן אחד, גנב אחד — חקרו שתי וערב, תפסו את השקר ונקבו בשם האשם." />
+  <meta name="twitter:title" content="משפט המושבעים — מאיה וברונו" />
+  <meta name="twitter:description" content="חקירת בלשות בשחקנית יחידה — מאיה וברונו." />
   <meta name="twitter:image" content="https://daniel-lamb.github.io/Escape-Room/trial-by-jury/art/cover.webp" />
   <link rel="canonical" href="https://daniel-lamb.github.io/Escape-Room/trial-by-jury/" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>" />
@@ -36,15 +44,15 @@
       <div id="title-bg" style="background-image:url('art/cover.webp')"></div>
       <div id="title-stars"></div>
       <div class="title-content">
-        <p class="title-kicker">שיתוף פעולה והסקה חברתית &middot; 4 עד 8 מושבעים &middot; שקר אחד לחשוף &middot; עבור מאיה שקד</p>
+        <p class="title-kicker">שחקנית יחידה · מאיה שקד וברונו · 4 עדויות · שקר אחד</p>
         <h1 id="game-title">משפט&nbsp;המושבעים</h1>
-        <p class="title-sub" id="game-tagline">ארבעה עדים, שקרן אחד, גנב אחד. כל אחת מכן ראתה רק את הלילה שלה — חברו אותם יחד ותפסו את השקר.</p>
+        <p class="title-sub" id="game-tagline">ארבעה עדים מספרים את גרסתם ללילה, ואחד משקר. מאיה וברונו עוברים בין העדויות וחושפים את האשם.</p>
         <div class="title-buttons">
-          <button class="btn btn-primary" id="btn-begin">עלי לדוכן העדים</button>
-          <button class="btn btn-ghost" id="btn-how">איך משחקות</button>
+          <button class="btn btn-primary" id="btn-begin">פתחי בחקירה</button>
+          <button class="btn btn-ghost" id="btn-how">איך משחקים</button>
           <a class="btn btn-ghost" href="../" style="text-decoration:none;">&#8962; לכל החדרים</a>
         </div>
-        <p class="title-foot">משחקים על מכשירים נפרדים &middot; מדברות זו עם זו &middot; מומלץ עם סאונד</p>
+        <p class="title-foot">שחקנית יחידה &middot; מאיה שקד וברונו &middot; נבנה על ידי Almog787</p>
       </div>
     </section>
 
@@ -120,7 +128,7 @@
           <div id="hotspots"></div>
           <div id="embers" aria-hidden="true"></div>
           <div id="vignette" aria-hidden="true"></div>
-          <button id="gus-dock" aria-label="בקשי עזרה מגאס"></button>
+          <button id="gus-dock" title="ברונו, חתול הטוקסידו של מאיה — תקועה? שאלי אותו." aria-label="בקשי עזרה מברונו"></button>
         </div>
       </main>
 

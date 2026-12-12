@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="מאיה וברונו - אייקון מותאם">
+  <defs>
+    <radialGradient id="bgGlowM" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#1d2236" />
+      <stop offset="100%" stop-color="#090a10" />
+    </radialGradient>
+    <linearGradient id="goldGradM" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe18c" />
+      <stop offset="50%" stop-color="#f0b429" />
+      <stop offset="100%" stop-color="#b98114" />
+    </linearGradient>
+  </defs>
+  <!-- Full-bleed solid background for maskable safe-zone compliance -->
+  <rect width="512" height="512" fill="url(#bgGlowM)" />
+  <g transform="translate(82 76) scale(0.68)">
+    <circle cx="256" cy="236" r="154" fill="none" stroke="url(#goldGradM)" stroke-width="9" stroke-opacity="0.82" />
+    <path d="M220 336 L198 432 Q196 446 212 446 L300 446 Q316 446 314 432 L292 336 Z" fill="url(#goldGradM)" />
+    <path d="M178 282 L174 174 L216 206 Q256 194 296 206 L338 174 L334 282 Q336 344 256 352 Q176 344 178 282 Z" fill="#0c0e16" stroke="url(#goldGradM)" stroke-width="7" />
+    <path d="M234 294 L256 348 L278 294 Q256 304 234 294 Z" fill="#f7f4ec" />
+    <ellipse cx="256" cy="276" rx="28" ry="18" fill="#f7f4ec" />
+    <path d="M248 273 L264 273 L256 282 Z" fill="#d98880" />
+    <ellipse cx="226" cy="248" rx="14" ry="11.5" fill="#ffd464" />
+    <ellipse cx="286" cy="248" rx="14" ry="11.5" fill="#ffd464" />
+    <ellipse cx="226" cy="248" rx="5" ry="9" fill="#0a0b10" />
+    <ellipse cx="286" cy="248" rx="5" ry="9" fill="#0a0b10" />
+    <path d="M206 310 Q256 328 306 310" fill="none" stroke="url(#goldGradM)" stroke-width="9" stroke-linecap="round" />
+    <circle cx="256" cy="324" r="12" fill="#ffe18c" stroke="#8a5f0c" stroke-width="3" />
+  </g>
+</svg>

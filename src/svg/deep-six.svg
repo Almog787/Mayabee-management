@@ -49,14 +49,14 @@
   <!-- the seam between deck and deep -->
   <line x1="200" y1="0" x2="200" y2="160" stroke="#7cf0be" stroke-width="1" opacity="0.4" stroke-dasharray="3 5"/>
 
-  <!-- Gus the harbor seal on the seam -->
-  <g class="bob">
-    <ellipse cx="200" cy="118" rx="18" ry="15" fill="#5f6d7d" stroke="#2b3644" stroke-width="1.4"/>
-    <ellipse cx="200" cy="106" rx="13" ry="12" fill="#6f7d8c" stroke="#2b3644" stroke-width="1.2"/>
-    <ellipse cx="200" cy="112" rx="7" ry="5" fill="#9aa7b4"/>
-    <circle cx="195" cy="104" r="3.2" fill="#141b22"/><circle cx="205" cy="104" r="3.2" fill="#141b22"/>
-    <circle cx="196" cy="103" r="1" fill="#dff2f2"/><circle cx="206" cy="103" r="1" fill="#dff2f2"/>
-    <g stroke="#c7d2da" stroke-width="0.7" opacity="0.7"><line x1="194" y1="112" x2="182" y2="110"/><line x1="206" y1="112" x2="218" y2="110"/></g>
+  <!-- Bruno the Tuxedo Cat keeping watch at the line seam -->
+  <g class="bob" transform="translate(200 120)">
+    <path d="M10 14 Q24 8 22 -6" fill="none" stroke="#111521" stroke-width="3.6" stroke-linecap="round"/>
+    <ellipse cx="0" cy="6" rx="13" ry="12" fill="#111521" stroke="#7cf0be" stroke-width="1"/>
+    <path d="M-5 2 L0 14 L5 2 Z" fill="#f3f5fa"/>
+    <circle cx="0" cy="-10" r="9" fill="#111521" stroke="#7cf0be" stroke-width="1"/>
+    <path d="M-8 -16 L-10 -26 L-2 -18 Z" fill="#111521"/><path d="M8 -16 L10 -26 L2 -18 Z" fill="#111521"/>
+    <circle cx="-3.5" cy="-11" r="1.8" fill="#6de38e"/><circle cx="3.5" cy="-11" r="1.8" fill="#6de38e"/>
   </g>
 
   <!-- rising bubbles -->

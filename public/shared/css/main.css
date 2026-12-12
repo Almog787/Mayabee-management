@@ -1073,22 +1073,16 @@ button { font-family: inherit; cursor: pointer; }
   #gus-dock { width: min(74px, 11.5%); height: auto; aspect-ratio: 74 / 86; left: min(14px, 1%); top: min(14px, 2%); }
 }
 
-/* A phone held upright: the 16:9 room is as wide as the screen and can't grow,
-   so say where a bigger room is, in the empty space under it (not over the art). */
-@media (orientation: portrait) and (max-width: 560px) {
-  #stage { align-content: center; gap: 14px; }
-  #stage::after {
-    content: "\21BB  סובבי את הטלפון לרוחב לחדר גדול יותר";
-    direction: rtl;
-    font-size: 12.5px; letter-spacing: 0.02em; color: var(--text-dim); opacity: 0.85; text-align: center;
-  }
+/* Portrait orientation is blocked everywhere by #landscape-guard so Maya plays sideways. */
+@media (orientation: portrait) {
+  #landscape-guard { display: grid; }
+  html, body { overflow: hidden !important; }
 }
 
-/* A phone on its side is short: the full-height bars (HUD 60, narration 74,
-   satchel 84) left the room a 208x117 strip at 812x375. Slim the HUD and set
-   the narration and the satchel side by side in one row under the scene. The
-   narration still sits below the art, never over it. */
-@media (orientation: landscape) and (max-height: 500px) {
+/* A phone on its side is short: slim the HUD and set the narration and the
+   satchel side by side in one row under the scene, accounting for #solo-relay-bar
+   when present so 2P/4P solo-adapted games also fit cleanly sideways. */
+@media (orientation: landscape) and (max-height: 600px) {
   :root { --hud-h: 42px; --narr-h: 62px; }
   #game-screen {
     display: grid;
@@ -1096,11 +1090,21 @@ button { font-family: inherit; cursor: pointer; }
     grid-template-rows: var(--hud-h) minmax(0, 1fr) var(--narr-h);
     grid-template-areas: "hud hud" "stage stage" "narr inv";
   }
-  #hud { grid-area: hud; padding: 0 12px; }
+  #game-screen:has(#solo-relay-bar) {
+    grid-template-rows: var(--hud-h) auto minmax(0, 1fr) var(--narr-h);
+    grid-template-areas: "hud hud" "relay relay" "stage stage" "narr inv";
+  }
+  #hud { grid-area: hud; padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
+  #solo-relay-bar { grid-area: relay; padding: 4px 10px; gap: 6px; }
+  .solo-bar-lbl { display: none; }
+  .solo-tab { font-size: 11.5px; padding: 3px 9px; }
   #stage { grid-area: stage; padding: 6px 12px; }
   #scene-wrap {
-    max-width: calc((100vh - var(--hud-h) - var(--narr-h) - 12px) * 16 / 9);
-    max-width: calc((100dvh - var(--hud-h) - var(--narr-h) - 12px) * 16 / 9);
+    max-width: calc((100vh - var(--hud-h) - var(--narr-h) - 16px) * 16 / 9);
+    max-width: calc((100dvh - var(--hud-h) - var(--narr-h) - 16px) * 16 / 9);
+  }
+  #game-screen:has(#solo-relay-bar) #scene-wrap {
+    max-width: calc((100dvh - var(--hud-h) - var(--narr-h) - 44px) * 16 / 9);
   }
   #narration-bar { grid-area: narr; height: auto; padding: 5px 8px 5px 12px; }
   #message-card { padding: 5px 12px 5px 30px; }
@@ -1110,6 +1114,8 @@ button { font-family: inherit; cursor: pointer; }
   #inv-slots { gap: 8px; }
   .inv-item { width: 46px; height: 46px; }
   .inv-item svg { width: 30px; height: 30px; }
+  .modal-card { max-height: 92dvh; }
+  .modal-body { max-height: calc(92dvh - 120px); overflow-y: auto; }
 }
 
 /* ============ DEV ROOM-JUMPER (inspection tool, all games) ============ */
@@ -1136,3 +1142,184 @@ button { font-family: inherit; cursor: pointer; }
   border-radius: 5px; cursor: pointer;
 }
 @media (max-width: 860px) { #dev-skip select { max-width: 110px; } }
+
+/* ============ SOLO RELAY SWITCHER (preserved co-op rooms in 1P mode) ============ */
+#solo-relay-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 14px;
+  background: linear-gradient(180deg, rgba(16, 18, 28, 0.94), rgba(11, 13, 21, 0.96));
+  border-bottom: 1px solid rgba(201, 162, 39, 0.16);
+  direction: rtl;
+  z-index: 30;
+}
+.solo-bar-lbl {
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.03em;
+  margin-inline-end: 4px;
+}
+.solo-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.solo-tab {
+  appearance: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+}
+.solo-tab:hover {
+  color: var(--parchment);
+  background: rgba(201, 162, 39, 0.1);
+  border-color: rgba(201, 162, 39, 0.35);
+}
+.solo-tab.active {
+  color: var(--parchment);
+  background: linear-gradient(180deg, rgba(201, 162, 39, 0.24), rgba(201, 162, 39, 0.1));
+  border-color: rgba(201, 162, 39, 0.72);
+  box-shadow: 0 0 12px rgba(201, 162, 39, 0.18);
+}
+.solo-tab.has-alert::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 6px var(--gold-bright);
+}
+@media (max-width: 560px) {
+  #solo-relay-bar { padding: 5px 8px; gap: 6px; }
+  .solo-bar-lbl { display: none; }
+  .solo-tab { font-size: 12px; padding: 4px 9px; }
+}
+
+/* ============ MANDATORY LANDSCAPE GUARD & PWA BADGE (all 12 rooms) ============ */
+html.is-portrait-locked,
+html.is-portrait-locked body {
+  overflow: hidden !important;
+  height: 100dvh !important;
+}
+#landscape-guard {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: none;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(201, 162, 39, 0.16), transparent 60%),
+    rgba(6, 8, 13, 0.98);
+  backdrop-filter: blur(14px);
+}
+#landscape-guard.is-blocking {
+  display: grid;
+}
+.landscape-guard-card {
+  width: min(440px, 92vw);
+  padding: 28px 22px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(24, 28, 40, 0.96), rgba(12, 15, 22, 0.98));
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.8);
+  text-align: center;
+  direction: rtl;
+}
+.landscape-phone-anim {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.landscape-phone-shell {
+  width: 34px;
+  height: 56px;
+  border-radius: 8px;
+  border: 2.5px solid var(--gold);
+  background: rgba(201, 162, 39, 0.1);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 5px;
+  animation: tiltPhoneSideways 2.2s ease-in-out infinite;
+}
+.landscape-phone-dot {
+  width: 8px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--gold);
+}
+.landscape-rotate-arrow {
+  font-size: 28px;
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+@keyframes tiltPhoneSideways {
+  0%, 15% { transform: rotate(0deg); }
+  55%, 85% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}
+.landscape-guard-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.landscape-guard-card h2 {
+  font-size: clamp(20px, 5vw, 25px);
+  font-weight: 800;
+  color: var(--parchment);
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+.landscape-guard-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+}
+.landscape-guard-btn {
+  width: 100%;
+  justify-content: center;
+}
+.pwa-offline-pill {
+  position: fixed;
+  bottom: 14px;
+  left: 16px;
+  z-index: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  background: rgba(24, 18, 8, 0.94);
+  border: 1px solid rgba(201, 162, 39, 0.55);
+  color: #ffd978;
+  font-size: 12px;
+  font-weight: 700;
+}
+.pwa-offline-pill.hidden { display: none; }
+.pwa-offline-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+}
+
+
