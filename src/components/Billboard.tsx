@@ -104,7 +104,11 @@ export default function Billboard() {
           <p className="billboard-kicker">מאיה שקד וברונו &middot; {r.kicker} &middot; Almog787</p>
           <h1 className="billboard-title">{r.title}</h1>
           <div className="billboard-meta">
-            <span className="badge-live">&#9679; זמין למשחק</span>
+            {r.id === "maya-and-bruno" ? (
+              <span className="badge-flagship">&#9733; סיפור הדגל · בפיתוח עצמי</span>
+            ) : (
+              <span className="badge-live">&#9679; זמין למשחק</span>
+            )}
             {r.chips.map((c, ci) => (
               <Fragment key={ci}>
                 <span className="dot">&middot;</span>

@@ -46,11 +46,13 @@ function artDataUrl(art: string): string {
 function Placard({ room, clone }: { room: Room; clone?: boolean }) {
   const url = coverUrl(room.art) ?? artDataUrl(room.art)
   const concept = room.status === "concept"
+  const isFlagship = room.id === "maya-and-bruno"
 
   const inner = (
     <>
       <img className="show-card-img" src={url} alt="" draggable={false} loading="lazy" />
       <div className="show-card-grad" />
+      {isFlagship ? <span className="show-card-flagship">סיפור הדגל · פיתוח עצמי</span> : null}
       <div className="show-card-meta" dir="rtl">
         <span className="show-card-kicker">{room.kicker}</span>
         <h3 className="show-card-title">{room.title}</h3>
@@ -71,7 +73,12 @@ function Placard({ room, clone }: { room: Room; clone?: boolean }) {
       {inner}
     </div>
   ) : (
-    <a className="show-card" href={room.href} aria-label={clone ? undefined : `היכנסי אל ${room.title}`} {...hidden}>
+    <a
+      className={`show-card${isFlagship ? " is-flagship" : ""}`}
+      href={room.href}
+      aria-label={clone ? undefined : `היכנסי אל ${room.title}`}
+      {...hidden}
+    >
       {inner}
     </a>
   )

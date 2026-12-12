@@ -1,20 +1,20 @@
 // ROOM 3 — The Clock & Milk Cellar (מרתף השעונים).
-// Step 1: Use the Brass Cellar Key from Room 2 on the iron wall cabinet to get
-// the clockmaker's bottle order note ("read clockwise from 12:00").
-// Step 2: Read the 4 milk bottles on the wooden shelf by their clock hours:
-//   12:00 -> M, 03:00 -> I, 06:00 -> L, 09:00 -> K  =>  MILK.
-// Reward: Collar tag #4 (Lantern sign, E, 4 bells).
+// Features swinging animated brass pendulum grandfather clock, flickering sconces,
+// and interactive chiming milk bottles inside the inspection dialog.
+// Step 1: Use Brass Cellar Key from Room 2 on iron wall cabinet -> Grandmother Ella's rule ("read clockwise from 12:00").
+// Step 2: Inspect/chime 4 milk bottles: 12:00 -> M, 03:00 -> I, 06:00 -> L, 09:00 -> K => MILK.
+// Reward: Silver Collar Seal #4 (Lantern sign, E, 4 bells).
 
-import { kitDefs, panel, plateHero } from '../../../shared/js/scenekit.js';
+import { kitDefs, panel, shadow, plateHero } from '../../../shared/js/scenekit.js';
 
 const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const WORD = 'MILK';
 
 const BOTTLES = [
-  { label: '06:00', letter: 'L', angle: 180 },
-  { label: '12:00', letter: 'M', angle: 0 },
-  { label: '03:00', letter: 'I', angle: 90 },
-  { label: '09:00', letter: 'K', angle: 270 },
+  { label: '06:00', letter: 'L', angle: 180, freq: 523.25 },
+  { label: '12:00', letter: 'M', angle: 0,   freq: 587.33 },
+  { label: '03:00', letter: 'I', angle: 90,  freq: 659.25 },
+  { label: '09:00', letter: 'K', angle: 270, freq: 783.99 },
 ];
 
 function cabinetOpen(state) { return !!state.flags.cellar_cabinetOpen; }
@@ -24,7 +24,8 @@ const SHELF = { x: 240, y: 170, w: 280, h: 350 };
 const CABINET = { x: 730, y: 270, w: 210, h: 210 };
 const CHEST = { x: 470, y: 560, w: 290, h: 230 };
 const NICHE = { x: 860, y: 580, w: 130, h: 140 };
-const EXIT = { x: 1110, y: 310, w: 220, h: 330 };
+const EXIT = { x: 1080, y: 310, w: 220, h: 330 };
+const CLOCK = { x: 1350, y: 220, w: 140, h: 340 };
 
 function miniClock(angle, letter, label, x, y) {
   const rad = ((angle - 90) * Math.PI) / 180;
@@ -43,7 +44,7 @@ export default {
   id: 'cellar',
   solution: WORD,
   title: 'מרתף השעונים',
-  intro: 'אור נר חמים מרצד במרתף הלבנים שמתחת לבית, מאיה. על המדף משמאל ניצבים ארבעה בקבוקי חלב עתיקים חתומים בשעות ובאותיות, על הקיר תלוי ארון ברזל נעול, ועל הרצפה מחכה תיבת עץ עם מנעול של ארבע אותיות. ברונו מכווץ שפם אל עבר הארון שעל הקיר.',
+  intro: 'מדרגות האבן יורדות אל מרתף השעונים שמתחת למטבח, מאיה. מטוטלת נחושת מתנדנדת בקצב עקשן, ארבעה בקבוקי חלב מזכוכית מצלצלים קלות על המדף משמאל, וארון ברזל נעול ממתין על הקיר. ברונו מניח כפה על לחיו בדרמטיות: "אני יודע שהמילה האחרונה אצל סבתא שלך תמיד קשורה לארוחת לילה."',
   lintStates: [
     { label: 'cabinet', flags: { cellar_cabinetOpen: true } },
     { label: 'open', flags: { cellar_cabinetOpen: true, cellar_open: true } },
@@ -70,6 +71,20 @@ export default {
         <g transform="translate(260 120)">
           ${BOTTLES.map((b, i) => miniClock(b.angle, b.letter, b.label, 38 + i * 68, 72)).join('')}
         </g>` })}
+
+      <!-- Animated Grandfather Pendulum Clock -->
+      <g data-mount="floor">
+        ${shadow(CLOCK.x + 70, CLOCK.y + 332, 62, 12)}
+        <rect x="${CLOCK.x + 12}" y="${CLOCK.y + 18}" width="116" height="312" rx="10" fill="url(#sk_darkwood)" stroke="#d9b150" stroke-width="2.4"/>
+        <circle cx="${CLOCK.x + 70}" cy="${CLOCK.y + 82}" r="36" fill="#101628" stroke="#f7de8a" stroke-width="2.4"/>
+        <line x1="${CLOCK.x + 70}" y1="${CLOCK.y + 82}" x2="${CLOCK.x + 70}" y2="${CLOCK.y + 58}" stroke="#f7de8a" stroke-width="3" stroke-linecap="round"/>
+        <line x1="${CLOCK.x + 70}" y1="${CLOCK.y + 82}" x2="${CLOCK.x + 88}" y2="${CLOCK.y + 82}" stroke="#5ea3d9" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="${CLOCK.x + 34}" y="${CLOCK.y + 132}" width="72" height="170" rx="6" fill="#070a14" stroke="#6e531a" stroke-width="1.8"/>
+        <g class="mb-pendulum" transform="translate(${CLOCK.x + 70} ${CLOCK.y + 140})">
+          <line x1="0" y1="0" x2="0" y2="112" stroke="#d9b65a" stroke-width="3.5"/>
+          <circle cx="0" cy="122" r="16" fill="url(#sk_brass)" stroke="#2a1d05" stroke-width="2"/>
+        </g>
+      </g>
 
       ${cab
         ? panel({ ...CABINET, material: 'parchment', mount: 'nails', rx: 4, body: `
@@ -108,18 +123,38 @@ export default {
     const open = isOpen(state);
 
     spots.push({
-      id: 'bottles', ...SHELF, label: 'בקבוקי החלב והשעונים',
+      id: 'bottles', ...SHELF, label: 'בקבוקי החלב המצלצלים',
       onInteract(game) {
-        const html = `<p>ארבעה בקבוקים עומדים על מדף העץ, ועל כל אחד תווית של שעון אנלוגי ואות לטינית:</p>
-          <div style="display:flex;justify-content:center;gap:18px;margin:14px 0;direction:ltr;">
-            ${BOTTLES.map(b => `<div style="text-align:center;background:#101628;padding:10px 14px;border-radius:8px;border:1px solid #d9b150;">
-              <div style="font-size:24px;color:#f7de8a;font-weight:bold;">${b.letter}</div>
-              <div style="font-size:14px;color:#9aa7c4;">${b.label}</div>
-            </div>`).join('')}
+        const html = `<p>ארבעה בקבוקים מזכוכית עומדים על מדף העץ, ועל כל אחד תווית של שעון ואות. <strong>לחצי על כל בקבוק כדי להקשיב לצלצול הפליז שלו:</strong></p>
+          <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin:14px 0;direction:ltr;">
+            ${BOTTLES.map(b => `<button type="button" class="mb-bottle-card" data-freq="${b.freq}" data-letter="${b.letter}" data-label="${b.label}">
+              <div style="font-size:26px;color:#f7de8a;font-weight:bold;font-family:Georgia,serif;">${b.letter}</div>
+              <div style="font-size:14px;color:#9aa7c4;margin-top:4px;">${b.label}</div>
+              <div style="font-size:12px;color:#7cf0be;margin-top:4px;">הקשיבי לצליל</div>
+            </button>`).join('')}
           </div>
-          <p style="color:var(--text-dim);">הסדר שבו הם עומדים על המדף מעורבב — בדקי את הפתק שבארון הברזל כדי לדעת איך לסדר אותם.</p>`;
-        game.journal.add('note_cl_bottles', { title: 'תוויות הבקבוקים (מרתף)', category: 'note', html });
-        game.dialog({ title: 'בקבוקי המרתף', html });
+          <p id="mb-bottle-msg" style="color:var(--text-dim); text-align:center;">הסדר על המדף מעורבב — בדקי את הפתק שבארון הברזל כדי לדעת באיזו שעה מתחילים.</p>`;
+        game.journal.add('note_cl_bottles', { title: 'תוויות הבקבוקים (מרתף)', category: 'note', html: '<p>ארבעת בקבוקי המרתף: 06:00 (L), 12:00 (M), 03:00 (I), 09:00 (K).</p>' });
+        const modal = game.dialog({ title: 'בקבוקי החלב המצלצלים', wide: true, html });
+        const msgEl = modal?.body?.querySelector?.('#mb-bottle-msg');
+        modal?.body?.querySelectorAll?.('.mb-bottle-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            game.playBell(Number(btn.dataset.freq));
+            modal.body.querySelectorAll('.mb-bottle-card').forEach(x => x.classList.remove('chiming'));
+            btn.classList.add('chiming');
+            if (msgEl) {
+              msgEl.textContent = `צליל זכוכית צלול לשעה ${btn.dataset.label} (${btn.dataset.letter}). ברונו מטה אוזן: "אם היה שם באמת חלב ולא רק תיאוריה מוזיקלית, כבר הייתי מסודר."`;
+            }
+          });
+        });
+      },
+    });
+
+    spots.push({
+      id: 'pendulum_clock', ...CLOCK, label: 'שעון האורלוגין המתנדנד',
+      onInteract(game) {
+        game.playBell(392);
+        game.say('דינג עמוק משעון האורלוגין. ברונו מפהק באלגנטיות: "הבית הזה מכבד את הזמן כאילו הוא מנהל משרד. תזכירי לי לקחת הפסקת שינה של ארבע-עשרה שעות כשנסיים."');
       },
     });
 
@@ -128,31 +163,28 @@ export default {
         id: 'cabinet', ...CABINET, label: 'ארון הברזל הנעול',
         onInteract(game) {
           if (game.selectedItem === 'cellar_key' || game.hasItem('cellar_key')) {
-            if (game.selectedItem === 'cellar_key') {
-              game.useSelected();
-            } else {
-              game.removeItem('cellar_key');
-            }
+            if (game.selectedItem === 'cellar_key') game.useSelected();
+            else game.removeItem('cellar_key');
             game.setFlag('cellar_cabinetOpen');
             game.playSfx('unlock');
             game.journal.add('note_cl_rule', {
               title: 'פתק המרתף (הוראת השעון)', category: 'note',
-              html: '<p>"קראי את תוויות הבקבוקים לפי כיוון מחוגי השעון: התחילי ב-12:00 ונעי עם כיוון השעון (12 &larr; 3 &larr; 6 &larr; 9)."</p>',
+              html: '<div class="parchment-note"><span class="mb-memo-stamp">סבתא אלה · ארון המרתף</span><p>"קראי את תוויות הבקבוקים לפי כיוון מחוגי השעון: התחילי ב-12:00 ונעי קדימה (12 &larr; 3 &larr; 6 &larr; 9). מי שמכבד את השעה יקבל את סוד התיבה."</p></div>',
             });
-            game.say('השתמשת במפתח המרתף! בתוך ארון הברזל מצאת פתק: "קראי את תוויות הבקבוקים לפי כיוון השעון, החל משעה 12:00."');
+            game.say('מפתח הפליז מסתובב בנקישה מספקת! בפנים מונחת צוואת החממה והמרתף של סבתא אלה: "התחילי ב-12:00 ונעי עם כיוון השעון."');
             game.refreshScene();
           } else {
-            game.say('ארון הברזל נעול. אולי הבאת מפתח קטן מהחממה בתיק שלך, מאיה?');
+            game.say('ארון הברזל נעול בחותם קשיח. אולי הבאת מפתח קטן מהחממה בתיק שלך, מאיה?');
           }
         },
       });
     } else {
       spots.push({
-        id: 'cabinet_note', ...CABINET, label: 'פתק המרתף בארון',
+        id: 'cabinet_note', ...CABINET, label: 'צוואת המרתף בארון',
         onInteract(game) {
-          const html = '<p>"קראי את תוויות הבקבוקים לפי כיוון מחוגי השעון: התחילי בשעה <strong>12:00</strong> ונעי קדימה (12 &rarr; 3 &rarr; 6 &rarr; 9)."</p>';
+          const html = '<div class="parchment-note"><span class="mb-memo-stamp">סבתא אלה · ארון המרתף</span><p>"קראי את תוויות הבקבוקים לפי כיוון מחוגי השעון: התחילי בשעה <strong>12:00</strong> ונעי קדימה (12 &rarr; 3 &rarr; 6 &rarr; 9)."</p></div><p style="color:var(--text-dim);margin-top:8px;">ברונו מביט בצוואה בעין חשדנית: <em>"שימי לב שהכל פה מסודר סביב האותיות של התזונה שלי, אבל בלי קערה אחת לרפואה."</em></p>';
           game.journal.add('note_cl_rule', { title: 'פתק המרתף (הוראת השעון)', category: 'note', html });
-          game.dialog({ title: 'הוראת השעון', html });
+          game.dialog({ title: 'הוראת השעון של סבתא אלה', html });
         },
       });
     }
@@ -165,10 +197,10 @@ export default {
     } else {
       if (!(state.journal || []).some(e => e.id === 'tag_cellar')) {
         spots.push({
-          id: 'tag', x: NICHE.x - 4, y: NICHE.y - 4, w: NICHE.w + 8, h: NICHE.h + 8, label: 'תג קולר מכסף מהתיבה',
+          id: 'tag', x: NICHE.x - 4, y: NICHE.y - 4, w: NICHE.w + 8, h: NICHE.h + 8, label: 'חותם כסף מהתיבה',
           onInteract(game) {
-            game.journal.add('tag_cellar', { title: 'תג קולר — פנס', category: 'sun', sign: 'פנס', sun: { rays: 4, letter: 'E' } });
-            game.say('ברונו מגרגר בהתלהבות ליד התיבה הפתוחה! תג כסף רביעי: סמל פנס, ארבעה פעמונים, והאות E.');
+            game.journal.add('tag_cellar', { title: 'חותם קולר — פנס', category: 'sun', sign: 'פנס', sun: { rays: 4, letter: 'E' } });
+            game.say('ברונו רושם לעצמו עוד ניצחון מוסרי! חותם רביעי: סמל פנס, ארבעה פעמונים, והאות E.');
             game.refreshScene();
           },
         });
@@ -177,9 +209,9 @@ export default {
         id: 'exit', ...EXIT, label: 'מדרגות הגג',
         onInteract(game) {
           if (!game.journal.has('tag_cellar')) {
-            game.journal.add('tag_cellar', { title: 'תג קולר — פנס', category: 'sun', sign: 'פנס', sun: { rays: 4, letter: 'E' } });
+            game.journal.add('tag_cellar', { title: 'חותם קולר — פנס', category: 'sun', sign: 'פנס', sun: { rays: 4, letter: 'E' } });
           }
-          game.say('עם תג הפנס בכיס את מטפסת אחרי ברונו במדרגות הלולייניות אל גג הרעפים שמתחת לכוכבים.');
+          game.say('עם חותם הפנס בכיס את מטפסת אחרי ברונו במדרגות הלולייניות אל גג הרעפים שמתחת לכוכבים.');
           game.completeRoom({ delay: 1600 });
         },
       });
@@ -235,7 +267,7 @@ function openChest(game) {
         if (w === WORD) {
           game.setFlag('cellar_open');
           game.playSfx('unlock');
-          api.solved({ message: 'MILK — כמובן, מה שעושה חתול טוקסידו מאושר! מכסה התיבה נפתח וחושף את תג הפנס ואת הדלת למדרגות הגג.' });
+          api.solved({ message: 'MILK — כמובן! ברונו מביט בתיבה באישור שקט: "לסבתא אלה לפחות יש טעם בקוד סודי. קחי את התג, ממשיכים לגג."' });
           game.refreshScene();
         } else {
           api.fail('הטבעות תקועות, מאיה. בדקי שוב את השעות על ארבעת הבקבוקים בכיוון השעון מ-12:00.');
