@@ -1,8 +1,12 @@
-node_modules/
-build/
-dist/
-coverage/
 .DS_Store
-*.log
-.env*
-!.env.example
+Thumbs.db
+desktop.ini
+
+.vercel
+
+# Astro
+node_modules/
+dist/
+.astro/
+.env
+.env.production

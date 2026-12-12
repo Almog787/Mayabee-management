@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <!-- This page loads its own files by relative path (skin.css, js/main.js, art/),
+       so it must be read as a folder: "/wild-court" -> "/wild-court/". Pages adds
+       the slash itself; other hosts may not. -->
+  <script>if (!/\/$|\.\w+$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>אזעקה שקטה — שוד לשני מסכים · מאיה שקד</title>
+  <meta name="description" content="שוד שיתופי לשני שחקנים בדפדפן עבור מאיה שקד. אחת מכן בתוך המוזיאון עם הידיים על המנעולים; השנייה בוואן עם התוכניות — וכל קוד שתצטרכי נמצא על המסך של השותפה." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="חדרי הבריחה של מאיה שקד" />
+  <meta property="og:title" content="אזעקה שקטה — שוד לשני מסכים" />
+  <meta property="og:description" content="שוד שיתופי לשני שחקנים בדפדפן. אחת בתוך המוזיאון; השנייה בוואן עם התוכניות — וכל קוד נמצא על המסך של השותפה." />
+  <meta property="og:url" content="https://daniel-lamb.github.io/Escape-Room/silent-alarm/" />
+  <meta property="og:image" content="https://daniel-lamb.github.io/Escape-Room/silent-alarm/art/cover.webp" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="671" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="אזעקה שקטה — שוד לשני מסכים" />
+  <meta name="twitter:description" content="שוד שיתופי לשני שחקנים בדפדפן. אחת בתוך המוזיאון; השנייה בוואן עם התוכניות — וכל קוד נמצא על המסך של השותפה." />
+  <meta name="twitter:image" content="https://daniel-lamb.github.io/Escape-Room/silent-alarm/art/cover.webp" />
+  <link rel="canonical" href="https://daniel-lamb.github.io/Escape-Room/silent-alarm/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>" />
+  <link rel="stylesheet" href="../shared/css/main.css" />
+  <link rel="stylesheet" href="../shared/css/animations.css" />
+  <link rel="stylesheet" href="skin.css" />
+  <link rel="stylesheet" href="../shared/css/title.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ============ TITLE SCREEN ============ -->
+    <section id="title-screen" class="screen">
+      <div id="title-bg" style="background-image:url('art/cover.webp')"></div>
+      <div id="title-stars"></div>
+      <div class="title-content">
+        <p class="title-kicker">שוד לשני מסכים &middot; שעה אחת עד משמרת הבוקר &middot; עבור מאיה שקד</p>
+        <h1 id="game-title">אזעקה&nbsp;שקטה</h1>
+        <p class="title-sub" id="game-tagline">אחת מכן בתוך הכספת. השנייה היא העיניים היחידות שיש לה. כל קוד נמצא במסך השני — והאזעקה מאזינה.</p>
+        <div class="title-buttons">
+          <button class="btn btn-primary" id="btn-begin">צאי לעבודה</button>
+          <button class="btn btn-ghost" id="btn-how">איך משחקות</button>
+          <a class="btn btn-ghost" href="../" style="text-decoration:none;">&#8962; לכל החדרים</a>
+        </div>
+        <p class="title-foot">משחקים על שני מכשירים &middot; מדברות זו עם זו &middot; מומלץ עם סאונד</p>
+      </div>
+    </section>
+
+    <!-- ============ ROLE SELECT SCREEN ============ -->
+    <section id="role-screen" class="screen hidden">
+      <div id="title-bg" style="background-image:url('art/cover.webp')"></div>
+      <div class="role-content">
+        <h2 class="role-heading">באיזה צד של הקו את, מאיה?</h2>
+        <p class="role-note">
+          זהו משחק ל<strong>שני שחקנים על שני מסכים</strong>. אחת נכנסת פנימה; השנייה נשארת
+          בוואן. לאורך כל השעה, הקוד שפותח את המנעול <em>שלך</em> מופיע על המסך של
+          <em>השותפה שלך</em> — אז דברו כל הזמן והקריאו זו לזו מה אתן רואות.
+        </p>
+        <div class="role-cards">
+          <button class="role-card" id="pick-hand">
+            <div class="role-card-badge">שחקנית 1</div>
+            <div class="role-card-art">🧤💎</div>
+            <div class="role-card-name">היד</div>
+            <div class="role-card-sub">בתוך המוזיאון</div>
+            <div class="role-card-resume hidden" data-resume="hand">עבודה פעילה — המשך</div>
+          </button>
+          <button class="role-card" id="pick-eye">
+            <div class="role-card-badge">שחקנית 2</div>
+            <div class="role-card-art">🖥️🚐</div>
+            <div class="role-card-name">העין</div>
+            <div class="role-card-sub">תצפית מתוך הוואן</div>
+            <div class="role-card-resume hidden" data-resume="eye">עבודה פעילה — המשך</div>
+          </button>
+        </div>
+        <button class="btn btn-ghost" id="btn-role-back">&#8594; חזרה</button>
+      </div>
+    </section>
+
+    <!-- ============ GAME SCREEN ============ -->
+    <section id="game-screen" class="screen hidden">
+      <header id="hud">
+        <div class="hud-left">
+          <span id="room-badge"></span>
+          <h2 id="room-title"></h2>
+        </div>
+        <div class="hud-center">
+          <div id="timer" title="הזמן עד משמרת הבוקר">60:00</div>
+        </div>
+        <div class="hud-right">
+          <button class="hud-btn" id="btn-journal" title="תיק המבצע — כל מה שרשמת">
+            <span class="hud-btn-icon">&#9998;</span> תיק המבצע
+          </button>
+          <button class="hud-btn" id="btn-sound" title="הפעלת/כיבוי שמע">
+            <span class="hud-btn-icon" id="sound-icon">&#9834;</span>
+          </button>
+          <button class="hud-btn" id="btn-restart" title="התחילי את המשימה מחדש">&#8635;</button>
+          <a class="hud-btn" href="../" title="חזרה לבחירת חדרים" style="text-decoration:none;">&#8962;</a>
+        </div>
+      </header>
+
+      <main id="stage">
+        <div id="scene-wrap">
+          <div id="scene" aria-label="זירת השוד"></div>
+          <div id="hotspots"></div>
+          <div id="embers" aria-hidden="true"></div>
+          <div id="vignette" aria-hidden="true"></div>
+          <button id="gus-dock" aria-label="בקשי עזרה מגאס"></button>
+        </div>
+      </main>
+
+      <div id="narration-bar">
+        <div id="message-card" class="hidden">
+          <p id="message-text"></p>
+          <span id="message-more" aria-hidden="true">&#9660;</span>
+        </div>
+      </div>
+
+      <footer id="inventory">
+        <span id="inv-label">ערכה</span>
+        <div id="inv-slots"></div>
+      </footer>
+    </section>
+
+    <!-- ============ OVERLAYS ============ -->
+    <div id="modal-root"></div>
+    <div id="fader"></div>
+    <div id="fly-layer" aria-hidden="true"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

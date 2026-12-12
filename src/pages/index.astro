@@ -1,0 +1,120 @@
+---
+import '../styles/global.css';
+import '../styles/dashboard.css';
+import '../styles/intro.css';
+import { rooms, sections } from '../data/rooms';
+import RoomShowcase from '../components/RoomShowcase.tsx';
+import Billboard from '../components/Billboard.tsx';
+import IntroSequence from '../components/IntroSequence.tsx';
+
+const base = import.meta.env.BASE_URL;
+const year = new Date().getFullYear();
+
+const ogDescription =
+  'אוסף חדרי בריחה אינטראקטיביים בעברית עבור מאיה שקד — שחקנית יחידה, זוגות וקבוצות. בנויים בעבודת יד, הוגנים ומשחקים מתחילה ועד סוף בדפדפן.';
+---
+
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>חדרי הבריחה של מאיה שקד — בחרי את הדלת שלך</title>
+    <meta name="description" content={ogDescription} />
+    <meta name="theme-color" content="#0a0b10" />
+    <meta name="color-scheme" content="dark" />
+
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        var seen;
+        try {
+          seen = sessionStorage.getItem('escape-intro-seen') === '1';
+        } catch (e) {
+          seen = false;
+        }
+        d.setAttribute('data-intro', seen ? 'seen' : 'play');
+        if (!seen) {
+          try { history.scrollRestoration = 'manual'; } catch (e2) {}
+        }
+        setTimeout(function () {
+          if (d.getAttribute('data-intro') === 'play' && !window.__introMounted) {
+            d.setAttribute('data-intro', 'seen');
+          }
+        }, 3000);
+      })();
+    </script>
+
+    <!-- Open Graph / social share -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="חדרי הבריחה של מאיה שקד" />
+    <meta property="og:title" content="חדרי הבריחה של מאיה שקד — בחרי את הדלת שלך" />
+    <meta property="og:description" content={ogDescription} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="חדרי הבריחה של מאיה שקד — בחרי את הדלת שלך" />
+    <meta name="twitter:description" content={ogDescription} />
+
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="intro-mount"><IntroSequence client:only="react" /></div>
+    <div class="bg"></div>
+    <header class="nav">
+      <a class="nav-brand" href={base}>חדרי הבריחה של מאיה שקד</a>
+      <nav class="nav-links">
+        <a href="#rooms">לכל החדרים</a>
+      </nav>
+    </header>
+    <Billboard client:load />
+    <main id="rooms" class="rows">
+      <RoomShowcase client:load />
+    </main>
+    <footer class="site-footer">
+      <div class="foot-inner">
+        <div class="foot-brand">
+          <a class="foot-word" href={base}>חדרי הבריחה של מאיה שקד</a>
+          <p class="foot-tagline">
+            חדרי בריחה באורך של שעה שרצים ישירות בדפדפן עבור מאיה שקד — יחידה,
+            זוגות וקבוצות. כל חדר בנוי בעבודת יד, הוגן ומלא באתגרים.
+          </p>
+          <ul class="foot-facts">
+            <li>מהדורה פרטית למאיה שקד</li>
+            <li>ללא צורך בהרשמה</li>
+            <li>פועל ישירות בדפדפן</li>
+            <li>התקדמות נשמרת אוטומטית</li>
+          </ul>
+        </div>
+        {
+          sections.map((sec) => (
+            <nav class="foot-col" aria-label={sec.title}>
+              <h3>{sec.title}</h3>
+              <ul>
+                {rooms
+                  .filter((r) => r.mode === sec.mode && r.status === 'live')
+                  .map((r) => (
+                    <li>
+                      <a href={r.href}>{r.title}</a>
+                    </li>
+                  ))}
+                {rooms.some((r) => r.mode === sec.mode && r.status === 'concept') && (
+                  <li class="foot-soon">חדרים נוספים בקרוב</li>
+                )}
+              </ul>
+            </nav>
+          ))
+        }
+      </div>
+      <div class="foot-bar">
+        <span>&copy; {year} המהדורה העברית של מאיה שקד</span>
+        <span class="foot-sep">&middot;</span>
+        <span class="foot-note">מותאם במיוחד עבור מאיה שקד · נבנה ב-Astro</span>
+      </div>
+    </footer>
+  </body>
+</html>

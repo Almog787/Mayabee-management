@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <!-- This page loads its own files by relative path (skin.css, js/main.js, art/),
+       so it must be read as a folder: "/wild-court" -> "/wild-court/". Pages adds
+       the slash itself; other hosts may not. -->
+  <script>if (!/\/$|\.\w+$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>הכספת — שוד לארבע ידיים · מאיה שקד</title>
+  <meta name="description" content="שוד קבוצתי בדפדפן ל-3 עד 6 שחקנים עבור מאיה שקד. ארבע עמדות, כספת אחת נעולה בזמן — והקוד למנעול שלך תמיד נמצא על המסך של חברה לצוות." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="חדרי הבריחה של מאיה שקד" />
+  <meta property="og:title" content="הכספת — שוד לארבע ידיים" />
+  <meta property="og:description" content="שוד קבוצתי בדפדפן ל-3 עד 6 שחקנים. ארבע עמדות, כספת אחת נעולה בזמן — והקוד למנעול שלך תמיד נמצא על המסך של חברה לצוות." />
+  <meta property="og:url" content="https://daniel-lamb.github.io/Escape-Room/the-vault/" />
+  <meta property="og:image" content="https://daniel-lamb.github.io/Escape-Room/the-vault/art/cover.webp" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="671" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="הכספת — שוד לארבע ידיים" />
+  <meta name="twitter:description" content="שוד קבוצתי בדפדפן ל-3 עד 6 שחקנים. ארבע עמדות, כספת אחת נעולה בזמן — והקוד למנעול שלך תמיד נמצא על המסך של חברה לצוות." />
+  <meta name="twitter:image" content="https://daniel-lamb.github.io/Escape-Room/the-vault/art/cover.webp" />
+  <link rel="canonical" href="https://daniel-lamb.github.io/Escape-Room/the-vault/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏦</text></svg>" />
+  <link rel="stylesheet" href="../shared/css/main.css" />
+  <link rel="stylesheet" href="../shared/css/animations.css" />
+  <link rel="stylesheet" href="skin.css" />
+  <link rel="stylesheet" href="../shared/css/title.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ============ TITLE SCREEN ============ -->
+    <section id="title-screen" class="screen">
+      <div id="title-bg" style="background-image:url('art/cover.webp')"></div>
+      <div id="title-stars"></div>
+      <div class="title-content">
+        <p class="title-kicker">שוד קבוצתי &middot; 3 עד 6 שותפות &middot; שעה אחת על מנעול הזמן &middot; עבור מאיה שקד</p>
+        <h1 id="game-title">הכספת</h1>
+        <p class="title-sub" id="game-tagline">כספת אחת נעולה בזמן. ארבע עמדות. הקוד למנעול שלך נמצא תמיד על המסך של חברה אחרת בצוות.</p>
+        <div class="title-buttons">
+          <button class="btn btn-primary" id="btn-begin">בחרי עמדה</button>
+          <button class="btn btn-ghost" id="btn-how">איך משחקות</button>
+          <a class="btn btn-ghost" href="../" style="text-decoration:none;">&#8962; לכל החדרים</a>
+        </div>
+        <p class="title-foot">משחקים על מכשירים נפרדים &middot; מדברות זו עם זו &middot; מומלץ עם סאונד</p>
+      </div>
+    </section>
+
+    <!-- ============ ROLE SELECT SCREEN ============ -->
+    <section id="role-screen" class="screen hidden">
+      <div id="title-bg" style="background-image:url('art/cover.webp')"></div>
+      <div class="role-content">
+        <h2 class="role-heading">איזו עמדה תתפסי, מאיה?</h2>
+        <p class="role-note">
+          זהו משחק ל<strong>צוות על מסכים נפרדים</strong>. כל אחת בוחרת עמדה אחת. לאורך כל
+          הלילה, הקוד למנעול <em>שלך</em> מופיע על המסך של החברה שלפנייך במעגל — אז דברו כל
+          הזמן והקריאו זו לזו את הקודים. כסו את כל ארבע העמדות (הכפילו עמדה אם אתן שלוש).
+        </p>
+        <div class="role-cards role-cards-4">
+          <button class="role-card" id="pick-p1">
+            <div class="role-card-badge">שחקנית 1</div>
+            <div class="role-card-art">🧰</div>
+            <div class="role-card-name">הפורצת</div>
+            <div class="role-card-sub">בדלת הכספת</div>
+            <div class="role-card-resume hidden" data-resume="p1">משימה פעילה — המשך</div>
+          </button>
+          <button class="role-card" id="pick-p2">
+            <div class="role-card-badge">שחקנית 2</div>
+            <div class="role-card-art">🔌</div>
+            <div class="role-card-name">אשת החוטים</div>
+            <div class="role-card-sub">בארון האבטחה</div>
+            <div class="role-card-resume hidden" data-resume="p2">משימה פעילה — המשך</div>
+          </button>
+          <button class="role-card" id="pick-p3">
+            <div class="role-card-badge">שחקנית 3</div>
+            <div class="role-card-art">🎩</div>
+            <div class="role-card-name">אשת הפנים</div>
+            <div class="role-card-sub">בקומת המנהל</div>
+            <div class="role-card-resume hidden" data-resume="p3">משימה פעילה — המשך</div>
+          </button>
+          <button class="role-card" id="pick-p4">
+            <div class="role-card-badge">שחקנית 4</div>
+            <div class="role-card-art">🚐</div>
+            <div class="role-card-name">הנהגת</div>
+            <div class="role-card-sub">בוואן, מעבר לרחוב</div>
+            <div class="role-card-resume hidden" data-resume="p4">משימה פעילה — המשך</div>
+          </button>
+        </div>
+        <button class="btn btn-ghost" id="btn-role-back">&#8594; חזרה</button>
+      </div>
+    </section>
+
+    <!-- ============ GAME SCREEN ============ -->
+    <section id="game-screen" class="screen hidden">
+      <header id="hud">
+        <div class="hud-left">
+          <span id="room-badge"></span>
+          <h2 id="room-title"></h2>
+        </div>
+        <div class="hud-center">
+          <div id="timer" title="זמן עד שמנעול הזמן של הכספת נדרך מחדש">60:00</div>
+        </div>
+        <div class="hud-right">
+          <button class="hud-btn" id="btn-journal" title="תיק המבצע — כל מה שרשמת">
+            <span class="hud-btn-icon">&#9998;</span> תיק המבצע
+          </button>
+          <button class="hud-btn" id="btn-sound" title="הפעלת/כיבוי שמע">
+            <span class="hud-btn-icon" id="sound-icon">&#9834;</span>
+          </button>
+          <button class="hud-btn" id="btn-restart" title="בחני את המשימה מההתחלה">&#8635;</button>
+          <a class="hud-btn" href="../" title="חזרה לבחירת חדרים" style="text-decoration:none;">&#8962;</a>
+        </div>
+      </header>
+
+      <main id="stage">
+        <div id="scene-wrap">
+          <div id="scene" aria-label="זירת השוד"></div>
+          <div id="hotspots"></div>
+          <div id="embers" aria-hidden="true"></div>
+          <div id="vignette" aria-hidden="true"></div>
+          <button id="gus-dock" aria-label="בקשי עזרה מגאס"></button>
+        </div>
+      </main>
+
+      <div id="narration-bar">
+        <div id="message-card" class="hidden">
+          <p id="message-text"></p>
+          <span id="message-more" aria-hidden="true">&#9660;</span>
+        </div>
+      </div>
+
+      <footer id="inventory">
+        <span id="inv-label">ערכה</span>
+        <div id="inv-slots"></div>
+      </footer>
+    </section>
+
+    <!-- ============ OVERLAYS ============ -->
+    <div id="modal-root"></div>
+    <div id="fader"></div>
+    <div id="fly-layer" aria-hidden="true"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
