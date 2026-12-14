@@ -65,12 +65,28 @@ export default {
         </radialGradient>
       </defs>
       <image href="art/cellar.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
-      <ellipse cx="995" cy="540" rx="160" ry="130" fill="url(#mb_cl_lamp)" class="glow" data-fx="glow"/>
+      <ellipse cx="995" cy="540" rx="170" ry="138" fill="url(#mb_cl_lamp)" class="glow" data-fx="glow"/>
+      <ellipse cx="620" cy="240" rx="135" ry="110" fill="url(#mb_cl_lamp)" class="flicker" data-fx="glow"/>
 
       ${panel({ x: 250, y: 120, w: 300, h: 136, material: 'darkwood', mount: 'bracket', rx: 6, body: `
         <g transform="translate(260 120)">
           ${BOTTLES.map((b, i) => miniClock(b.angle, b.letter, b.label, 38 + i * 68, 72)).join('')}
         </g>` })}
+
+      <!-- Physical Glass Milk Bottles standing on wooden cellar shelf -->
+      <g data-mount="floor">
+        <rect x="250" y="458" width="276" height="18" rx="4" fill="url(#sk_darkwood)" stroke="#2a1d05" stroke-width="2"/>
+        ${BOTTLES.map((b, i) => {
+          const bx = 288 + i * 66;
+          return `<g transform="translate(${bx} 388)">
+            <rect x="-15" y="18" width="30" height="52" rx="6" fill="rgba(180,220,255,0.22)" stroke="#9fc3e6" stroke-width="1.8"/>
+            <rect x="-12" y="34" width="24" height="32" rx="3" fill="rgba(244,240,224,0.88)"/>
+            <rect x="-9" y="8" width="18" height="12" rx="3" fill="rgba(180,220,255,0.28)" stroke="#9fc3e6" stroke-width="1.6"/>
+            <rect x="-10" y="3" width="20" height="7" rx="2" fill="#d9b150"/>
+            <text x="0" y="56" text-anchor="middle" font-size="16" fill="#18213a" font-family="Georgia, serif" font-weight="bold">${b.letter}</text>
+          </g>`;
+        }).join('')}
+      </g>
 
       <!-- Animated Grandfather Pendulum Clock -->
       <g data-mount="floor">
@@ -79,6 +95,10 @@ export default {
         <circle cx="${CLOCK.x + 70}" cy="${CLOCK.y + 82}" r="36" fill="#101628" stroke="#f7de8a" stroke-width="2.4"/>
         <line x1="${CLOCK.x + 70}" y1="${CLOCK.y + 82}" x2="${CLOCK.x + 70}" y2="${CLOCK.y + 58}" stroke="#f7de8a" stroke-width="3" stroke-linecap="round"/>
         <line x1="${CLOCK.x + 70}" y1="${CLOCK.y + 82}" x2="${CLOCK.x + 88}" y2="${CLOCK.y + 82}" stroke="#5ea3d9" stroke-width="2.4" stroke-linecap="round"/>
+        <g class="mb-clock-sec">
+          <line x1="${CLOCK.x + 70}" y1="${CLOCK.y + 82}" x2="${CLOCK.x + 70}" y2="${CLOCK.y + 52}" stroke="#ffbe5c" stroke-width="1.4" stroke-linecap="round"/>
+        </g>
+        <circle cx="${CLOCK.x + 70}" cy="${CLOCK.y + 82}" r="3.5" fill="#f7de8a"/>
         <rect x="${CLOCK.x + 34}" y="${CLOCK.y + 132}" width="72" height="170" rx="6" fill="#070a14" stroke="#6e531a" stroke-width="1.8"/>
         <g class="mb-pendulum" transform="translate(${CLOCK.x + 70} ${CLOCK.y + 140})">
           <line x1="0" y1="0" x2="0" y2="112" stroke="#d9b65a" stroke-width="3.5"/>
@@ -128,9 +148,15 @@ export default {
         const html = `<p>ארבעה בקבוקים מזכוכית עומדים על מדף העץ, ועל כל אחד תווית של שעון ואות. <strong>לחצי על כל בקבוק כדי להקשיב לצלצול הפליז שלו:</strong></p>
           <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin:14px 0;direction:ltr;">
             ${BOTTLES.map(b => `<button type="button" class="mb-bottle-card" data-freq="${b.freq}" data-letter="${b.letter}" data-label="${b.label}">
-              <div style="font-size:26px;color:#f7de8a;font-weight:bold;font-family:Georgia,serif;">${b.letter}</div>
-              <div style="font-size:14px;color:#9aa7c4;margin-top:4px;">${b.label}</div>
-              <div style="font-size:12px;color:#7cf0be;margin-top:4px;">הקשיבי לצליל</div>
+              <svg viewBox="0 0 40 58" width="36" height="50" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="13" y="4" width="14" height="6" rx="2" fill="#d9b150"/>
+                <rect x="14" y="10" width="12" height="10" rx="2" fill="rgba(160,210,255,0.28)" stroke="#9fc3e6" stroke-width="1.4"/>
+                <rect x="9" y="20" width="22" height="34" rx="5" fill="rgba(160,210,255,0.22)" stroke="#9fc3e6" stroke-width="1.6"/>
+                <rect x="11" y="32" width="18" height="19" rx="3" fill="rgba(244,240,224,0.9)"/>
+              </svg>
+              <div style="font-size:24px;color:#f7de8a;font-weight:bold;font-family:Georgia,serif;">${b.letter}</div>
+              <div style="font-size:13.5px;color:#9aa7c4;">${b.label}</div>
+              <div style="font-size:12px;color:#7cf0be;">הקשיבי לצליל</div>
             </button>`).join('')}
           </div>
           <p id="mb-bottle-msg" style="color:var(--text-dim); text-align:center;">הסדר על המדף מעורבב — בדקי את הפתק שבארון הברזל כדי לדעת באיזו שעה מתחילים.</p>`;
@@ -171,7 +197,7 @@ export default {
               title: 'פתק המרתף (הוראת השעון)', category: 'note',
               html: '<div class="parchment-note"><span class="mb-memo-stamp">סבתא אלה · ארון המרתף</span><p>"קראי את תוויות הבקבוקים לפי כיוון מחוגי השעון: התחילי ב-12:00 ונעי קדימה (12 &larr; 3 &larr; 6 &larr; 9). מי שמכבד את השעה יקבל את סוד התיבה."</p></div>',
             });
-            game.say('מפתח הפליז מסתובב בנקישה מספקת! בפנים מונחת צוואת החממה והמרתף של סבתא אלה: "התחילי ב-12:00 ונעי עם כיוון השעון."');
+            game.say('מפתח הפליז מסתובב בנקישה מספקת! בפנים מונח פתק החממה והמרתף של סבתא אלה: "התחילי ב-12:00 ונעי עם כיוון השעון."');
             game.refreshScene();
           } else {
             game.say('ארון הברזל נעול בחותם קשיח. אולי הבאת מפתח קטן מהחממה בתיק שלך, מאיה?');
@@ -180,9 +206,9 @@ export default {
       });
     } else {
       spots.push({
-        id: 'cabinet_note', ...CABINET, label: 'צוואת המרתף בארון',
+        id: 'cabinet_note', ...CABINET, label: 'הוראת המרתף בארון',
         onInteract(game) {
-          const html = '<div class="parchment-note"><span class="mb-memo-stamp">סבתא אלה · ארון המרתף</span><p>"קראי את תוויות הבקבוקים לפי כיוון מחוגי השעון: התחילי בשעה <strong>12:00</strong> ונעי קדימה (12 &rarr; 3 &rarr; 6 &rarr; 9)."</p></div><p style="color:var(--text-dim);margin-top:8px;">ברונו מביט בצוואה בעין חשדנית: <em>"שימי לב שהכל פה מסודר סביב האותיות של התזונה שלי, אבל בלי קערה אחת לרפואה."</em></p>';
+          const html = '<div class="parchment-note"><span class="mb-memo-stamp">סבתא אלה · ארון המרתף</span><p>"קראי את תוויות הבקבוקים לפי כיוון מחוגי השעון: התחילי בשעה <strong>12:00</strong> ונעי קדימה (12 &rarr; 3 &rarr; 6 &rarr; 9)."</p></div><p style="color:var(--text-dim);margin-top:8px;">ברונו מביט בפתק בעין חשדנית: <em>"שימי לב שהכל פה מסודר סביב האותיות של התזונה שלי, אבל בלי קערה אחת לרפואה."</em></p>';
           game.journal.add('note_cl_rule', { title: 'פתק המרתף (הוראת השעון)', category: 'note', html });
           game.dialog({ title: 'הוראת השעון של סבתא אלה', html });
         },

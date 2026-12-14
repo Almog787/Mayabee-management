@@ -691,15 +691,17 @@ function flyToInventory(itemId, from) {
   const wrap = $('#scene-wrap').getBoundingClientRect();
   const startX = wrap.left + (from.x / 1600) * wrap.width;
   const startY = wrap.top + (from.y / 900) * wrap.height;
+  const slots = $('#inv-slots');
+  const lastSlot = slots.lastElementChild?.getBoundingClientRect();
   const inv = $('#inventory').getBoundingClientRect();
-  const endX = inv.left + 120;
-  const endY = inv.top + inv.height / 2;
+  const endX = lastSlot ? lastSlot.left + lastSlot.width / 2 : inv.right - 100;
+  const endY = lastSlot ? lastSlot.top + lastSlot.height / 2 : inv.top + inv.height / 2;
 
   const el = document.createElement('div');
   el.className = 'fly-item';
   el.innerHTML = getItem(itemId).icon;
-  el.style.left = `${startX}px`;
-  el.style.top = `${startY}px`;
+  el.style.left = `${startX - 23}px`;
+  el.style.top = `${startY - 23}px`;
   $('#fly-layer').appendChild(el);
 
   el.animate([

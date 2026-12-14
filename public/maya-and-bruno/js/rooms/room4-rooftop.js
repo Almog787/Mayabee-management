@@ -63,12 +63,22 @@ export default {
         </radialGradient>
       </defs>
       <image href="art/rooftop.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
-      <ellipse cx="1115" cy="170" rx="150" ry="118" fill="url(#mb_rt_moon)" class="glow" data-fx="glow"/>
+      <ellipse cx="1115" cy="170" rx="165" ry="125" fill="url(#mb_rt_moon)" class="mb-moonbeam" data-fx="glow"/>
+      <g data-fx="stars">
+        <circle cx="290" cy="84" r="2.6" fill="#fff7d6" class="mb-star"/>
+        <circle cx="440" cy="60" r="2.2" fill="#cfe0ff" class="mb-star d1"/>
+        <circle cx="965" cy="64" r="2.6" fill="#fff7d6" class="mb-star d2"/>
+        <circle cx="1390" cy="90" r="2.2" fill="#cfe0ff" class="mb-star d3"/>
+        <circle cx="1485" cy="52" r="2.8" fill="#fff7d6" class="mb-star d1"/>
+      </g>
 
       <!-- Drifting moonlit clouds -->
       <g data-fx="clouds" class="mb-cloud">
-        <ellipse cx="480" cy="110" rx="140" ry="28" fill="rgba(190,210,245,0.16)"/>
-        <ellipse cx="1220" cy="130" rx="170" ry="30" fill="rgba(190,210,245,0.14)"/>
+        <ellipse cx="480" cy="110" rx="145" ry="28" fill="rgba(190,210,245,0.16)"/>
+        <ellipse cx="1220" cy="130" rx="175" ry="30" fill="rgba(190,210,245,0.14)"/>
+      </g>
+      <g data-fx="clouds" class="mb-cloud slow">
+        <ellipse cx="780" cy="82" rx="160" ry="24" fill="rgba(190,210,245,0.11)"/>
       </g>
 
       ${panel({ ...SLATE, material: 'slate', mount: 'chains', anchorY: 0, rx: 6, body: `
@@ -218,13 +228,18 @@ function openHatch(game) {
         const dial = document.createElement('div');
         dial.className = 'dial';
         dial.innerHTML = `
-          <svg viewBox="0 0 56 56" width="52" height="52" style="margin-bottom:4px;" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <svg viewBox="0 0 56 56" width="54" height="54" style="margin-bottom:4px;" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <circle cx="28" cy="28" r="24" fill="#101628" stroke="#d9b150" stroke-width="1.8"/>
-            <text x="28" y="13" text-anchor="middle" font-size="9" fill="#9aa7c4" font-family="Consolas, monospace">N</text>
+            <circle cx="28" cy="28" r="20" fill="none" stroke="rgba(217,177,80,0.28)" stroke-width="1" stroke-dasharray="2 4"/>
+            <text x="28" y="13" text-anchor="middle" font-size="8.5" fill="#9aa7c4" font-family="Consolas, monospace">N</text>
+            <text x="45" y="31" text-anchor="middle" font-size="7.5" fill="#6f7c99" font-family="Consolas, monospace">E</text>
+            <text x="28" y="49" text-anchor="middle" font-size="7.5" fill="#6f7c99" font-family="Consolas, monospace">S</text>
+            <text x="11" y="31" text-anchor="middle" font-size="7.5" fill="#6f7c99" font-family="Consolas, monospace">W</text>
             <g class="mb-compass-needle" style="transform: rotate(${DEG[dir]}deg);">
               <polygon points="28,11 32,29 28,26 24,29" fill="#f7de8a"/>
               <polygon points="28,45 31,29 28,32 25,29" fill="#5ea3d9"/>
             </g>
+            <circle cx="28" cy="28" r="2.5" fill="#d9b150"/>
           </svg>
           <button class="dial-btn" data-d="1" aria-label="למעלה">&#9650;</button>
           <div class="dial-face">${dir}</div>

@@ -10,7 +10,7 @@ import path from 'node:path';
 
 const PUB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public');
 const { touchGrowth, grown, SMALL, GUS_ZONE } = await import(pathToFileURL(path.join(PUB, 'shared/js/hit-area.js')).href);
-const GAMES = { 'pilgrims-road': null, 'starfall-station': null, 'wild-court': null, 'gate-of-life': null, 'tomb-of-the-scarab': null,
+const GAMES = { 'maya-and-bruno': null, 'pilgrims-road': null, 'starfall-station': null, 'wild-court': null, 'gate-of-life': null, 'tomb-of-the-scarab': null,
   'signal-towers': ['signal-towers-role', 2], 'looking-glass': ['looking-glass-role', 2], 'silent-alarm': ['silent-alarm-role', 2],
   'deep-six': ['deep-six-role', 2], 'the-vault': ['the-vault-role', 4], 'trial-by-jury': ['trial-by-jury-role', 4] };
 const store = new Map();

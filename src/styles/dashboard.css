@@ -98,11 +98,6 @@ a { color: inherit; }
   padding: 3px 10px; border-radius: 6px;
   background: rgba(240, 180, 41, 0.2); border: 1px solid rgba(240, 180, 41, 0.55);
 }
-.badge-flagship {
-  color: #ffe29a; font-weight: 800; font-size: 13px; letter-spacing: 0.03em;
-  padding: 3px 10px; border-radius: 6px;
-  background: rgba(240, 180, 41, 0.2); border: 1px solid rgba(240, 180, 41, 0.55);
-}
 .billboard-blurb {
   color: #e5e5e5; font-size: clamp(15px, 1.5vw, 18px); line-height: 1.55; margin-bottom: 26px;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
@@ -293,17 +288,6 @@ a { color: inherit; }
 .show-card-soon {
   display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em;
   color: var(--dim); border: 1px solid var(--hairline); padding: 3px 11px; border-radius: 5px;
-}
-.show-card.is-flagship {
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 0 1.5px rgba(240, 180, 41, 0.45);
-}
-.show-card-flagship {
-  position: absolute; top: 14px; right: 16px; z-index: 3;
-  font-size: 11.5px; font-weight: 800; letter-spacing: 0.03em;
-  color: #ffe29a; background: rgba(14, 17, 25, 0.85);
-  border: 1px solid rgba(240, 180, 41, 0.6);
-  padding: 4px 10px; border-radius: 6px;
-  backdrop-filter: blur(4px);
 }
 .show-card.is-flagship {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 0 1.5px rgba(240, 180, 41, 0.45);
@@ -602,10 +586,6 @@ html.is-portrait-locked body {
 #landscape-guard.is-blocking {
   display: grid;
 }
-@media (orientation: portrait) {
-  #landscape-guard { display: grid; }
-  html, body { overflow: hidden !important; }
-}
 .landscape-guard-card {
   width: min(440px, 92vw);
   padding: 30px 24px;
@@ -712,4 +692,25 @@ html.is-portrait-locked body {
   .show-row-head h2 { font-size: 20px; }
   .show-row-sub { font-size: 13.5px; }
   .foot-inner { padding: 32px 24px 24px; gap: 22px; }
+}
+
+/* ---------- Portrait / Narrow Phone Dashboard Adaptation ---------- */
+@media (max-width: 720px) {
+  .nav { padding: 12px 16px; gap: 8px; }
+  .nav-credit { display: none; }
+  .nav-links { gap: 10px; }
+  .nav-links a[href="#rooms"] { display: none; }
+  .pwa-recommend-banner {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: right;
+    gap: 14px;
+    padding: 16px;
+  }
+  .pwa-recommend-cta { width: 100%; }
+  .pwa-banner-btn { width: 100%; justify-content: center; }
+  .show-card { width: clamp(275px, 80vw, 390px); margin-right: 12px; }
+  .billboard-content { max-width: 90vw; }
+  .billboard-actions { gap: 9px; }
+  .btn-play, .btn-info { padding: 10px 18px; font-size: 14.5px; }
 }

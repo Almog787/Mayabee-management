@@ -93,7 +93,7 @@ export default {
   id: 'courtyard',
   solution: ANSWER,
   title: 'חצר הירח — שער בית מס׳ 13',
-  intro: 'בשעה 23:45 בדיוק נטרקה מאחוריכם דלת הכניסה של בית מס׳ 13, והצוואה של סבתא אלה הפעילה את מנגנון הלילה שלה: ארבעת חותמות הכסף של קולרו של ברונו התפזרו ברחבי האחוזה. ברונו מביט בשער החשוך בקרירות תהומית — בלי אור בפנס הקיר, אפילו החתול שלך מסרב לנחש מי מהפסלים ער.',
+  intro: 'בשעה 23:45 בדיוק נטרקה מאחוריכם דלת הכניסה של בית מס׳ 13, ומשחק הלילה של סבתא אלה הפעיל את מנגנון השער: ארבעת חותמות הכסף של קולרו של ברונו התפזרו ברחבי האחוזה. ברונו מביט בשער החשוך בקרירות תהומית — בלי אור בפנס הקיר, אפילו החתול שלך מסרב לנחש מי מהפסלים ער.',
   lintStates: [
     { label: 'lit', flags: { courtyard_lit: true } },
     { label: 'open', flags: { courtyard_lit: true, courtyard_open: true } },
@@ -118,8 +118,16 @@ export default {
         </radialGradient>
       </defs>
       <image href="art/courtyard.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
-      <ellipse cx="800" cy="140" rx="440" ry="180" fill="url(#mb_ct_moon)" data-fx="glow"/>
-      ${lit ? `<ellipse cx="1080" cy="360" rx="190" ry="155" fill="url(#mb_ct_lamp)" class="glow" data-fx="glow"/>` : ''}
+      <ellipse cx="800" cy="140" rx="460" ry="180" fill="url(#mb_ct_moon)" class="mb-moonbeam" data-fx="glow"/>
+      <g data-fx="stars">
+        <circle cx="310" cy="64" r="2.6" fill="#fff7d6" class="mb-star"/>
+        <circle cx="408" cy="48" r="2" fill="#cfe0ff" class="mb-star d1"/>
+        <circle cx="1360" cy="72" r="2.8" fill="#fff7d6" class="mb-star d2"/>
+        <circle cx="1445" cy="112" r="2" fill="#cfe0ff" class="mb-star d3"/>
+        <circle cx="1490" cy="54" r="2.4" fill="#fff7d6" class="mb-star d1"/>
+      </g>
+      ${lit ? `<ellipse cx="1080" cy="360" rx="215" ry="175" fill="url(#mb_ct_lamp)" class="glow" data-fx="glow"/>
+        <ellipse cx="880" cy="122" rx="440" ry="64" fill="rgba(255,205,112,0.16)" class="glow" data-fx="glow"/>` : ''}
 
       <!-- Frieze above the courtyard arch -->
       ${panel({ ...FRIEZE, material: 'slate', mount: 'inset', rx: 6, body: `
@@ -225,7 +233,7 @@ export default {
       onInteract(game) {
         if (!game.getFlag('ct_lighter_taken')) {
           game.setFlag('ct_lighter_taken');
-          game.addItem('flint_lighter');
+          game.addItem('flint_lighter', { from: { x: PLANTER.x + 104, y: PLANTER.y + 52 } });
           game.say('מאחורי העלים בעציץ האבן מבצבץ מצת הפליז של סבתא אלה! ברונו ממצמץ: "ברור, כי מקום הגיוני למצת זה ליד שיח רטוב."');
           game.refreshScene();
         } else {

@@ -57,19 +57,25 @@ export default {
           <stop offset="0" stop-color="rgba(255,190,92,0.42)"/><stop offset="1" stop-color="rgba(255,190,92,0)"/>
         </radialGradient>
         <radialGradient id="mb_gh_spore" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stop-color="rgba(124,240,190,0.85)"/><stop offset="1" stop-color="rgba(124,240,190,0)"/>
+          <stop offset="0" stop-color="rgba(124,240,190,0.88)"/><stop offset="1" stop-color="rgba(124,240,190,0)"/>
         </radialGradient>
+        <linearGradient id="mb_gh_shaft" x1="0" y1="0" x2="0.2" y2="1">
+          <stop offset="0" stop-color="rgba(166,214,255,0.18)"/><stop offset="1" stop-color="rgba(166,214,255,0)"/>
+        </linearGradient>
       </defs>
       <image href="art/greenhouse.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
-      <ellipse cx="770" cy="240" rx="180" ry="130" fill="url(#mb_gh_glow)" class="glow" data-fx="glow"/>
+      <polygon points="480,0 740,0 910,740 520,740" fill="url(#mb_gh_shaft)" class="mb-moonbeam" data-fx="moonbeam"/>
+      <polygon points="880,0 1090,0 1290,740 970,740" fill="url(#mb_gh_shaft)" class="mb-moonbeam" data-fx="moonbeam"/>
+      <ellipse cx="770" cy="240" rx="190" ry="135" fill="url(#mb_gh_glow)" class="glow" data-fx="glow"/>
 
       <!-- Drifting conservatory fireflies -->
       <g data-fx="fireflies">
         <circle cx="330" cy="270" r="14" fill="url(#mb_gh_spore)" class="mb-firefly"/>
         <circle cx="940" cy="210" r="11" fill="url(#mb_gh_spore)" class="mb-firefly slow"/>
-        <circle cx="1140" cy="390" r="15" fill="url(#mb_gh_spore)" class="mb-firefly fast"/>
-        <circle cx="490" cy="430" r="10" fill="url(#mb_gh_spore)" class="mb-firefly slow"/>
-        <circle cx="840" cy="520" r="12" fill="url(#mb_gh_spore)" class="mb-firefly"/>
+        <circle cx="1140" cy="390" r="16" fill="url(#mb_gh_spore)" class="mb-firefly fast"/>
+        <circle cx="490" cy="430" r="11" fill="url(#mb_gh_spore)" class="mb-firefly slow"/>
+        <circle cx="840" cy="520" r="13" fill="url(#mb_gh_spore)" class="mb-firefly"/>
+        <circle cx="1320" cy="240" r="12" fill="url(#mb_gh_spore)" class="mb-firefly fast"/>
       </g>
 
       ${pedestal({ cx: S.cx, topY: S.topY, floorY: S.floorY, w: 160, material: 'darkwood' })}
@@ -110,9 +116,13 @@ export default {
       <g data-mount="floor">
         ${shadow(ORCHID.x + 92, ORCHID.y + 218, 66, 12)}
         <path d="M${ORCHID.x + 48} ${ORCHID.y + 144} L${ORCHID.x + 136} ${ORCHID.y + 144} L${ORCHID.x + 124} ${ORCHID.y + 216} L${ORCHID.x + 60} ${ORCHID.y + 216} Z" fill="url(#sk_wood)" stroke="#22160b" stroke-width="2.2"/>
-        <path d="M${ORCHID.x + 92} ${ORCHID.y + 144} Q${ORCHID.x + 76} ${ORCHID.y + 92} ${ORCHID.x + 104} ${ORCHID.y + 48}" fill="none" stroke="#4f8c5c" stroke-width="5" stroke-linecap="round"/>
-        <ellipse cx="${ORCHID.x + 104}" cy="${ORCHID.y + 44}" rx="28" ry="22" fill="#462b63" stroke="#cfa9ff" stroke-width="2"/>
-        <circle cx="${ORCHID.x + 104}" cy="${ORCHID.y + 44}" r="9" fill="#ffbe5c" class="glow"/>
+        <g class="mb-orchid-sway">
+          <path d="M${ORCHID.x + 92} ${ORCHID.y + 144} Q${ORCHID.x + 76} ${ORCHID.y + 92} ${ORCHID.x + 104} ${ORCHID.y + 48}" fill="none" stroke="#4f8c5c" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="${ORCHID.x + 78}" cy="${ORCHID.y + 106}" rx="18" ry="8" transform="rotate(-24 ${ORCHID.x + 78} ${ORCHID.y + 106})" fill="#3b7248"/>
+          <ellipse cx="${ORCHID.x + 104}" cy="${ORCHID.y + 44}" rx="30" ry="23" fill="#462b63" stroke="#cfa9ff" stroke-width="2"/>
+          <ellipse cx="${ORCHID.x + 104}" cy="${ORCHID.y + 44}" rx="18" ry="29" fill="rgba(116,74,168,0.65)" stroke="#d9baff" stroke-width="1.4"/>
+          <circle cx="${ORCHID.x + 104}" cy="${ORCHID.y + 44}" r="9.5" fill="#ffbe5c" class="glow"/>
+        </g>
         <text x="${ORCHID.x + 92}" y="${ORCHID.y + 188}" text-anchor="middle" direction="rtl" font-size="14" fill="#f7de8a" font-family="Heebo, Georgia, serif">סחלב החצות</text>
       </g>
 
@@ -184,7 +194,7 @@ export default {
           id: 'cellar_key', x: SCALE.cx + 12, y: SCALE.topY + 56, w: 76, h: 92, label: 'מפתח פליז למרתף',
           onInteract(game) {
             game.setFlag('gh_key_taken');
-            game.addItem('cellar_key');
+            game.addItem('cellar_key', { from: { x: SCALE.cx + 38, y: SCALE.topY + 100 } });
             game.say('ברונו דוחף בעדינות החוצה מפתח פליז ישן מתחת למאזניים. "לשם שינוי, חפץ שנראה באמת כמו מפתח."');
             game.refreshScene();
           },

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useOnlineStatus, usePWAInstall } from "../hooks/usePWAInstall";
 
 function DownloadIcon() {
@@ -16,10 +16,12 @@ function DownloadIcon() {
 function InstallGuideModal({
   isIOS,
   inIframe,
+  pageUrl,
   onClose,
 }: {
   isIOS: boolean;
   inIframe: boolean;
+  pageUrl: string;
   onClose: () => void;
 }) {
   return (
@@ -47,7 +49,7 @@ function InstallGuideModal({
             {inIframe ? (
               <li>
                 פתחי תחילה את האתר בלשונית דפדפן עצמאית (מחוץ למסגרת תצוגה) כדי לאפשר התקנה ישירה:{" "}
-                <a className="pwa-open-tab" href={typeof window !== "undefined" ? window.location.href : "/"} target="_blank" rel="noopener noreferrer">
+                <a className="pwa-open-tab" href={pageUrl} target="_blank" rel="noopener noreferrer">
                   פתיחה בחלון מלא &larr;
                 </a>
               </li>
@@ -70,10 +72,15 @@ function InstallGuideModal({
 export const PWAInstallNavButton: React.FC = () => {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showGuide, setShowGuide] = useState(false);
+  const [inIframe, setInIframe] = useState(false);
+  const [pageUrl, setPageUrl] = useState("/");
+
+  useEffect(() => {
+    setInIframe(window.self !== window.top);
+    setPageUrl(window.location.href);
+  }, []);
 
   if (isInstalled) return null;
-
-  const inIframe = typeof window !== "undefined" && window.self !== window.top;
 
   const handleClick = async () => {
     if (isInstallable) {
@@ -95,7 +102,7 @@ export const PWAInstallNavButton: React.FC = () => {
         <span>הורידי אפליקציה · מומלץ</span>
       </button>
       {showGuide && (
-        <InstallGuideModal isIOS={isIOS} inIframe={inIframe} onClose={() => setShowGuide(false)} />
+        <InstallGuideModal isIOS={isIOS} inIframe={inIframe} pageUrl={pageUrl} onClose={() => setShowGuide(false)} />
       )}
     </>
   );
@@ -104,10 +111,15 @@ export const PWAInstallNavButton: React.FC = () => {
 export const PWAInstallBanner: React.FC = () => {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showGuide, setShowGuide] = useState(false);
+  const [inIframe, setInIframe] = useState(false);
+  const [pageUrl, setPageUrl] = useState("/");
+
+  useEffect(() => {
+    setInIframe(window.self !== window.top);
+    setPageUrl(window.location.href);
+  }, []);
 
   if (isInstalled) return null;
-
-  const inIframe = typeof window !== "undefined" && window.self !== window.top;
 
   const handleClick = async () => {
     if (isInstallable) {
@@ -143,7 +155,7 @@ export const PWAInstallBanner: React.FC = () => {
         </div>
       </section>
       {showGuide && (
-        <InstallGuideModal isIOS={isIOS} inIframe={inIframe} onClose={() => setShowGuide(false)} />
+        <InstallGuideModal isIOS={isIOS} inIframe={inIframe} pageUrl={pageUrl} onClose={() => setShowGuide(false)} />
       )}
     </>
   );

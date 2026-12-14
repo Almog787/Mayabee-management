@@ -1,7 +1,10 @@
 // Service Worker for Maya & Bruno Escape Rooms PWA (Almog787)
-const CACHE_NAME = 'maya-bruno-escape-v1';
-const SHELL_URLS = [
-  '/',
+const CACHE_NAME = 'maya-bruno-escape-v3';
+const IS_DEV_HOST =
+  /^(localhost|127\.0\.0\.1)$/.test(self.location.hostname) ||
+  self.location.hostname.startsWith('ais-dev-');
+
+const STATIC_SHELL_URLS = [
   '/manifest.webmanifest',
   '/icon.svg',
   '/pwa-192x192.png',
@@ -18,6 +21,24 @@ const SHELL_URLS = [
   '/shared/js/landscape-pwa.js',
 ];
 
+const SHELL_URLS = IS_DEV_HOST ? STATIC_SHELL_URLS : ['/', ...STATIC_SHELL_URLS];
+
+function isDevBundlerRequest(url) {
+  const p = url.pathname;
+  return (
+    p.startsWith('/node_modules/') ||
+    p.startsWith('/src/') ||
+    p.startsWith('/.astro/') ||
+    p.startsWith('/@') ||
+    url.searchParams.has('astro-retry') ||
+    url.searchParams.has('v') ||
+    url.searchParams.has('t') ||
+    url.searchParams.has('direct') ||
+    url.searchParams.has('html-proxy') ||
+    url.searchParams.has('import')
+  );
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_URLS)).catch(() => undefined)
@@ -27,11 +48,11 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
@@ -40,8 +61,12 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navigation requests: network-first, fallback to cache
+  // Never intercept Vite/Astro dev module fetches or hot-reoptimized deps
+  if (isDevBundlerRequest(url)) return;
+
+  // Navigation requests: network-only on dev hosts to avoid stale Vite dep hashes; network-first in production
   if (request.mode === 'navigate') {
+    if (IS_DEV_HOST) return;
     event.respondWith(
       fetch(request)
         .then((res) => {
@@ -56,7 +81,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static assets & room scripts: stale-while-revalidate
+  // In dev mode, don't serve stale cached assets over live dev files
+  if (IS_DEV_HOST) return;
+
+  // Static game assets & shared engine: stale-while-revalidate in production
   event.respondWith(
     caches.match(request).then((cached) => {
       const fetchPromise = fetch(request)

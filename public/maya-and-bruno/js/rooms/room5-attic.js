@@ -81,7 +81,7 @@ export default {
       <!-- Golden constellation threads above the home doorway -->
       <g data-mount="inset">
         <polyline points="${slotX(0)},${LINTEL.y + 32} ${slotX(1)},${HOLLOW_Y} ${slotX(2)},${LINTEL.y + 32} ${slotX(3)},${HOLLOW_Y}"
-          fill="none" stroke="rgba(247,222,138,0.45)" stroke-width="1.8" class="mb-constellation-line"/>
+          fill="none" stroke="rgba(247,222,138,0.48)" stroke-width="2" class="mb-constellation-line${slotted.every(Boolean) ? ' lit' : ''}"/>
       </g>
 
       ${panel({ ...LINTEL, material: 'darkwood', mount: 'bolts', rx: 8, body: `
@@ -112,7 +112,28 @@ export default {
       <g data-mount="floor">
         ${shadow(CUSHION.x + CUSHION.w / 2, CUSHION.y + CUSHION.h - 14, CUSHION.w * 0.45, 16)}
         <ellipse cx="${CUSHION.x + CUSHION.w / 2}" cy="${CUSHION.y + 82}" rx="86" ry="30" fill="#253352" stroke="#d9b150" stroke-width="2.5"/>
-        <text x="${CUSHION.x + CUSHION.w / 2}" y="${CUSHION.y + 88}" text-anchor="middle" direction="rtl" font-size="15" fill="#f7de8a" font-family="Heebo, Georgia, serif">הכרית של ברונו</text>
+        <!-- Bruno lounging contentedly on his velvet cushion -->
+        <g transform="translate(${CUSHION.x + CUSHION.w / 2} ${CUSHION.y + 62})">
+          <g class="mb-tail">
+            <path d="M26 10 Q48 2 46 -14 Q44 -24 36 -20" fill="none" stroke="#11141c" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="36" cy="-20" r="3.5" fill="#f3f5fa"/>
+          </g>
+          <ellipse cx="0" cy="8" rx="30" ry="18" fill="#141822" stroke="#2f3646" stroke-width="1.8"/>
+          <ellipse cx="-24" cy="14" rx="9" ry="5" fill="#f3f5fa"/>
+          <ellipse cx="14" cy="15" rx="9" ry="5" fill="#f3f5fa"/>
+          <circle cx="-20" cy="-12" r="18" fill="#141822" stroke="#2f3646" stroke-width="1.8"/>
+          <path d="M-34 -22 L-38 -39 L-22 -28 M-6 -22 L-2 -39 L-16 -28" fill="#141822" stroke="#2f3646" stroke-width="1.8"/>
+          <path d="M-20 -12 L-24 -3 Q-31 0 -31 5 Q-20 11 -9 5 Q-9 0 -16 -3 Z" fill="#f3f5fa"/>
+          <g class="mb-blink">
+            <circle cx="-27" cy="-12" r="3.8" fill="#6de38e"/>
+            <circle cx="-13" cy="-12" r="3.8" fill="#6de38e"/>
+            <circle cx="-27" cy="-12" r="1.4" fill="#090b0f"/>
+            <circle cx="-13" cy="-12" r="1.4" fill="#090b0f"/>
+          </g>
+          <path d="M-32 -2 Q-20 4 -8 -2" fill="none" stroke="#4f83b8" stroke-width="2.5"/>
+          <circle cx="-20" cy="2" r="3.5" fill="#f7de8a"/>
+        </g>
+        <text x="${CUSHION.x + CUSHION.w / 2}" y="${CUSHION.y + 104}" text-anchor="middle" direction="rtl" font-size="14" fill="#f7de8a" font-family="Heebo, Georgia, serif">הכרית של ברונו</text>
       </g>
     </svg>`;
   },
@@ -125,12 +146,17 @@ export default {
           const html = `
             <p>מבעד לעדשת הפליז של סבתא אלה משתקפות כל ארבע התחנות של בית מס׳ 13 כקבוצת כוכבים אחת:</p>
             <svg viewBox="0 0 460 130" style="width:100%;height:auto;background:#0a0f1f;border-radius:10px;border:1px solid rgba(217,177,80,0.4);margin:10px 0;" xmlns="http://www.w3.org/2000/svg">
-              <polyline points="60,82 165,42 285,78 400,38" fill="none" stroke="#d9b150" stroke-width="2" stroke-dasharray="5 4"/>
+              <circle cx="32" cy="24" r="1.5" fill="#fff" class="mb-star"/>
+              <circle cx="110" cy="96" r="1.5" fill="#cfe0ff" class="mb-star d1"/>
+              <circle cx="220" cy="22" r="1.8" fill="#fff7d6" class="mb-star d2"/>
+              <circle cx="348" cy="108" r="1.5" fill="#cfe0ff" class="mb-star d3"/>
+              <circle cx="430" cy="84" r="1.8" fill="#fff" class="mb-star d1"/>
+              <polyline points="60,82 165,42 285,78 400,38" fill="none" stroke="#d9b150" stroke-width="2" stroke-dasharray="5 4" class="mb-constellation-line"/>
               <g font-family="Heebo, Georgia, serif" font-size="12" fill="#e6ebf5" text-anchor="middle">
-                <circle cx="60" cy="82" r="8" fill="#5ea3d9"/><text x="60" y="108">חממה (1 · ירח)</text>
-                <circle cx="165" cy="42" r="8" fill="#ffbe5c"/><text x="165" y="24">גג (2 · שפם)</text>
-                <circle cx="285" cy="78" r="8" fill="#7cf0be"/><text x="285" y="106">חצר (3 · מפתח)</text>
-                <circle cx="400" cy="38" r="8" fill="#f7de8a"/><text x="400" y="20">מרתף (4 · פנס)</text>
+                <circle cx="60" cy="82" r="9" fill="#5ea3d9" class="mb-star"/><text x="60" y="108">חממה (1 · ירח)</text>
+                <circle cx="165" cy="42" r="9" fill="#ffbe5c" class="mb-star d1"/><text x="165" y="24">גג (2 · שפם)</text>
+                <circle cx="285" cy="78" r="9" fill="#7cf0be" class="mb-star d2"/><text x="285" y="106">חצר (3 · מפתח)</text>
+                <circle cx="400" cy="38" r="9" fill="#f7de8a" class="mb-star d3"/><text x="400" y="20">מרתף (4 · פנס)</text>
               </g>
             </svg>
             <div class="parchment-note">

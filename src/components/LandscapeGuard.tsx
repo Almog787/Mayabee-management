@@ -26,8 +26,32 @@ export async function requestLandscapeExperience() {
 export const LandscapeGuard: React.FC = () => {
   const [isPortrait, setIsPortrait] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+
+  const handleDismiss = () => {
+    setDismissed(true);
+    try {
+      sessionStorage.setItem("escape-portrait-ok", "1");
+    } catch {
+      /* ignore storage errors */
+    }
+  };
 
   useEffect(() => {
+    let initialDismissed = false;
+    try {
+      initialDismissed = sessionStorage.getItem("escape-portrait-ok") === "1";
+    } catch {
+      initialDismissed = false;
+    }
+    if (initialDismissed) {
+      setDismissed(true);
+    }
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
     const evaluate = () => {
       const portrait =
         window.innerHeight > window.innerWidth ||
@@ -47,9 +71,9 @@ export const LandscapeGuard: React.FC = () => {
       screen.orientation?.removeEventListener?.("change", evaluate);
       document.documentElement.classList.remove("is-portrait-locked");
     };
-  }, [dismissed]);
+  }, [dismissed, hydrated]);
 
-  const showModal = isPortrait && !dismissed;
+  const showModal = hydrated && isPortrait && !dismissed;
 
   return (
     <div
@@ -71,7 +95,7 @@ export const LandscapeGuard: React.FC = () => {
         <p className="landscape-guard-kicker">חוויית מסך על הצד · מומלץ</p>
         <h2 id="landscape-guard-title">המלצה: כדאי לסובב את המכשיר לרוחב לחוויה מיטבית</h2>
         <p className="landscape-guard-desc">
-          ניתן לשחק במצב אונך או לאוזן, אך סיבוב המכשיר למצב רוחב (או מעבר למסך מלא) מעניק תצוגה גדולה ומדויקת יותר לחידות של מאיה וברונו.
+          ניתן לשחק במצב אנכי או מאוזן, אך סיבוב המכשיר למצב רוחב (או מעבר למסך מלא) מעניק תצוגה גדולה ומדויקת יותר לחידות של מאיה וברונו.
         </p>
         <div style={{ display: "flex", gap: "10px", flexDirection: "column" }}>
           <button
@@ -85,7 +109,7 @@ export const LandscapeGuard: React.FC = () => {
             type="button"
             className="btn-info"
             style={{ width: "100%", justifyContent: "center", padding: "10px" }}
-            onClick={() => setDismissed(true)}
+            onClick={handleDismiss}
           >
             שחקי במצב אנכי בכל זאת
           </button>

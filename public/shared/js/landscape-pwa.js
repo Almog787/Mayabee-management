@@ -72,7 +72,12 @@ export function initLandscapeAndPwa({ dialog, onOrientationChange }) {
     updateInstallBtnVisibility();
   });
 
-  // 3. Mandatory Landscape Guard overlay
+  // 3. Landscape Recommendation overlay (supports both portrait & landscape; recommends landscape)
+  let portraitDismissed = false;
+  try {
+    portraitDismissed = sessionStorage.getItem('escape-portrait-ok') === '1';
+  } catch { /* ignore */ }
+
   let guard = document.getElementById('landscape-guard');
   if (!guard) {
     guard = document.createElement('div');
@@ -87,31 +92,43 @@ export function initLandscapeAndPwa({ dialog, onOrientationChange }) {
           <div class="landscape-phone-shell"><span class="landscape-phone-dot"></span></div>
           <span class="landscape-rotate-arrow">&#8635;</span>
         </div>
-        <p class="landscape-guard-kicker">חוויית מסך על הצד · מאיה וברונו</p>
-        <h2 id="landscape-guard-title">חובה לסובב את המסך לרוחב כדי לשחק</h2>
-        <p class="landscape-guard-desc">כדי לראות את כל החידות בבירור, לשלוט בחפצים בנוחות ולהפיק את המקסימום מהמשחק של מאיה שקד וברונו — יש לשחק במסך על הצד (או להרחיב את החלון אופקית). השעון נעצר אוטומטית עד שתסובבי.</p>
-        <button type="button" class="btn btn-primary landscape-guard-btn" id="btn-force-landscape">עברי למסך מלא לרוחב &#8635;</button>
+        <p class="landscape-guard-kicker">חוויית מסך על הצד · מומלץ</p>
+        <h2 id="landscape-guard-title">מומלץ לסובב את המסך לרוחב לחוויה מיטבית</h2>
+        <p class="landscape-guard-desc">אפשר לשחק גם במצב אנכי וגם במצב מאוזן, אך סיבוב המכשיר למסך על הצד מגדיל את הסצנה ומשפר את השליטה בחידות של מאיה וברונו. השעון ממתין עד שתחליטי.</p>
+        <div class="landscape-guard-actions">
+          <button type="button" class="btn btn-primary landscape-guard-btn" id="btn-force-landscape">עברי למסך מלא לרוחב &#8635;</button>
+          <button type="button" class="btn btn-ghost landscape-guard-btn" id="btn-play-portrait">שחקי במצב אנכי בכל זאת</button>
+        </div>
       </div>`;
     document.body.appendChild(guard);
     const forceBtn = guard.querySelector('#btn-force-landscape');
     if (forceBtn) {
       forceBtn.addEventListener('click', () => { void requestLandscapeFullscreen(); });
     }
+    const dismissBtn = guard.querySelector('#btn-play-portrait');
+    if (dismissBtn) {
+      dismissBtn.addEventListener('click', () => {
+        portraitDismissed = true;
+        try { sessionStorage.setItem('escape-portrait-ok', '1'); } catch { /* ignore */ }
+        checkOrientation();
+      });
+    }
   }
 
-  let wasPortrait = false;
+  let wasBlocked = false;
   const checkOrientation = () => {
     const portrait =
       window.innerHeight > window.innerWidth ||
       window.matchMedia('(orientation: portrait)').matches;
+    const blocked = portrait && !portraitDismissed;
     if (guard) {
-      guard.classList.toggle('is-blocking', portrait);
-      guard.setAttribute('aria-hidden', portrait ? 'false' : 'true');
+      guard.classList.toggle('is-blocking', blocked);
+      guard.setAttribute('aria-hidden', blocked ? 'false' : 'true');
     }
-    document.documentElement.classList.toggle('is-portrait-locked', portrait);
-    if (portrait !== wasPortrait) {
-      wasPortrait = portrait;
-      if (onOrientationChange) onOrientationChange(portrait);
+    document.documentElement.classList.toggle('is-portrait-locked', blocked);
+    if (blocked !== wasBlocked) {
+      wasBlocked = blocked;
+      if (onOrientationChange) onOrientationChange(blocked);
     }
   };
   checkOrientation();
