@@ -60,11 +60,11 @@ export default {
       </g>
 
       ${panel({ ...PLAQUE, material: 'sandstone', mount: 'inset', rx: 4, body: `
-        <g font-family="Heebo, 'Frank Ruhl Libre', var(--serif, Georgia, serif)" fill="#2e2210" direction="rtl" text-anchor="end">
-          <text x="${PLAQUE.x + PLAQUE.w - 18}" y="${PLAQUE.y + 36}" font-size="19">"אמרי את סימן החיים, והדלת</text>
-          <text x="${PLAQUE.x + PLAQUE.w - 18}" y="${PLAQUE.y + 64}" font-size="19">תיזכר שהיא דלת.</text>
-          <text x="${PLAQUE.x + PLAQUE.w - 18}" y="${PLAQUE.y + 104}" font-size="17" fill="#5c3a08">ינח כל קמע בגומחה הנושאת</text>
-          <text x="${PLAQUE.x + PLAQUE.w - 18}" y="${PLAQUE.y + 130}" font-size="17" fill="#5c3a08">את סימנו, וקראי."</text>
+        <g font-family="Heebo, 'Frank Ruhl Libre', var(--serif, Georgia, serif)" fill="#2e2210" direction="rtl" text-anchor="middle">
+          <text x="${PLAQUE.x + PLAQUE.w / 2}" y="${PLAQUE.y + 36}" font-size="18">"אמרי את סימן החיים, והדלת</text>
+          <text x="${PLAQUE.x + PLAQUE.w / 2}" y="${PLAQUE.y + 64}" font-size="18">תיזכר שהיא דלת.</text>
+          <text x="${PLAQUE.x + PLAQUE.w / 2}" y="${PLAQUE.y + 104}" font-size="16.5" fill="#5c3a08">ינח כל קמע בגומחה הנושאת</text>
+          <text x="${PLAQUE.x + PLAQUE.w / 2}" y="${PLAQUE.y + 130}" font-size="16.5" fill="#5c3a08">את סימנו, וקראי."</text>
         </g>` })}
 
       <g data-mount="floor">

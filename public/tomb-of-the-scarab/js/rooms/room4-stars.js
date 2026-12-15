@@ -66,14 +66,14 @@ export default {
         <path d="M${D.cx} ${D.cy - D.R - 22} l-18 -30 l36 0 z" fill="#f2d774"/>
         ${Array.from({ length: SLOTS }, (_, i) => starAt(i, r, D.R, D.cx, D.cy)).join('')}
         <circle cx="${D.cx}" cy="${D.cy}" r="16" fill="#8a6a15"/>
-        ${amuletHere ? `<g class="beckon" transform="translate(${D.cx} ${D.cy})"><ellipse cx="0" cy="0" rx="20" ry="26" fill="#2f6fb0" stroke="#f2d774" stroke-width="3"/><circle cx="0" cy="-30" r="8" fill="#f2d774"/></g>` : ''}
+        ${amuletHere ? `<g transform="translate(${D.cx} ${D.cy})"><g class="beckon"><ellipse cx="0" cy="0" rx="20" ry="26" fill="#2f6fb0" stroke="#f2d774" stroke-width="3"/><circle cx="0" cy="-30" r="8" fill="#f2d774"/></g></g>` : ''}
       </g>
 
       ${panel({ ...CARVE, material: 'sandstone', mount: 'inset', rx: 4, body: `
-        <g font-family="Heebo, 'Frank Ruhl Libre', var(--serif, Georgia, serif)" fill="#2e2210" font-size="18" direction="rtl" text-anchor="end">
-          <text x="${CARVE.x + CARVE.w - 16}" y="${CARVE.y + 32}">"סופדת עולה אחרי סאח, השלושה</text>
-          <text x="${CARVE.x + CARVE.w - 16}" y="${CARVE.y + 60}">שצועדים יחד. כאשר תעמוד תחת</text>
-          <text x="${CARVE.x + CARVE.w - 16}" y="${CARVE.y + 88}">סימן המזרח, תיפתח הדרך."</text>
+        <g font-family="Heebo, 'Frank Ruhl Libre', var(--serif, Georgia, serif)" fill="#2e2210" font-size="17.5" direction="rtl" text-anchor="middle">
+          <text x="${CARVE.x + CARVE.w / 2}" y="${CARVE.y + 32}">"סופדת עולה אחרי סאח, השלושה</text>
+          <text x="${CARVE.x + CARVE.w / 2}" y="${CARVE.y + 60}">שצועדים יחד. כאשר תעמוד תחת</text>
+          <text x="${CARVE.x + CARVE.w / 2}" y="${CARVE.y + 88}">סימן המזרח, תיפתח הדרך."</text>
         </g>` })}
 
       ${wallDoor({ ...DOOR, material: 'stone', open: done })}

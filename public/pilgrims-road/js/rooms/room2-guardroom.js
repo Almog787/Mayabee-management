@@ -139,7 +139,7 @@ export default {
       ${crowHere ? `
       <g data-mount="floor">
         ${shadow(404, 792, 40, 8)}
-        <image href="art/gr-crow.webp" x="372" y="612" width="60" height="180" preserveAspectRatio="xMidYMid meet" transform="rotate(9 402 792)" class="beckon"/>
+        <g class="beckon"><image href="art/gr-crow.webp" x="372" y="612" width="60" height="180" preserveAspectRatio="xMidYMid meet" transform="rotate(9 402 792)"/></g>
       </g>` : ''}
 
       <g data-mount="table">

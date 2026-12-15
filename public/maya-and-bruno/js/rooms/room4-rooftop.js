@@ -82,11 +82,11 @@ export default {
       </g>
 
       ${panel({ ...SLATE, material: 'slate', mount: 'chains', anchorY: 0, rx: 6, body: `
-        <g font-family="Heebo, Georgia, serif" fill="#e6ebf5" direction="rtl" text-anchor="end">
-          <text x="${SLATE.x + SLATE.w - 18}" y="${SLATE.y + 38}" font-size="16" fill="#f7de8a" font-weight="bold">לוחית הרוח שעל הגג:</text>
-          <text x="${SLATE.x + SLATE.w - 18}" y="${SLATE.y + 72}" font-size="16">"צוהר הירח נפתח רק מול</text>
-          <text x="${SLATE.x + SLATE.w - 18}" y="${SLATE.y + 102}" font-size="16">הרוח הנגדית: כוונו כל חוגה</text>
-          <text x="${SLATE.x + SLATE.w - 18}" y="${SLATE.y + 130}" font-size="16">הפוך מכיוון השבשבת שעל הארובה."</text>
+        <g font-family="Heebo, Georgia, serif" fill="#e6ebf5" direction="rtl" text-anchor="middle">
+          <text x="${SLATE.x + SLATE.w / 2}" y="${SLATE.y + 38}" font-size="16" fill="#f7de8a" font-weight="bold">לוחית הרוח שעל הגג:</text>
+          <text x="${SLATE.x + SLATE.w / 2}" y="${SLATE.y + 72}" font-size="15.5">"צוהר הירח נפתח רק מול</text>
+          <text x="${SLATE.x + SLATE.w / 2}" y="${SLATE.y + 102}" font-size="15.5">הרוח הנגדית: כוונו כל חוגה</text>
+          <text x="${SLATE.x + SLATE.w / 2}" y="${SLATE.y + 130}" font-size="15">הפוך מכיוון השבשבת שעל הארובה."</text>
         </g>` })}
 
       ${panel({ x: CHIM_L.x, y: CHIM_L.y + 20, w: 200, h: 170, material: 'brass', mount: 'bolts', rx: 6, body: `
@@ -120,10 +120,10 @@ export default {
 
       ${open ? `<g data-mount="floor">
         <rect x="${NICHE.x}" y="${NICHE.y}" width="${NICHE.w}" height="${NICHE.h}" rx="8" fill="#0a0e1c" stroke="#f7de8a" stroke-width="2.5"/>
-        ${tagHere ? `<g class="beckon" transform="translate(${NICHE.x + NICHE.w / 2} ${NICHE.y + 70})">
+        ${tagHere ? `<g transform="translate(${NICHE.x + NICHE.w / 2} ${NICHE.y + 70})"><g class="beckon">
           <circle cx="0" cy="0" r="28" fill="#18213a" stroke="#f7de8a" stroke-width="3"/>
           <text x="0" y="9" text-anchor="middle" font-size="24" fill="#f7de8a" font-family="Georgia, serif" font-weight="bold">O</text>
-        </g>` : ''}
+        </g></g>` : ''}
       </g>` : ''}
     </svg>`;
   },

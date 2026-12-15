@@ -74,13 +74,13 @@ export default {
         ${friezeFigures(FRIEZE.x + 42, FRIEZE.y + 50, 58)}` })}
 
       ${panel({ ...CAPTION, material: 'sandstone', mount: 'inset', rx: 4, body: `
-        <g font-family="Heebo, 'Frank Ruhl Libre', var(--serif, Georgia, serif)" fill="#2e2210" font-size="17" direction="rtl" text-anchor="end">
-          <text x="${CAPTION.x + CAPTION.w - 18}" y="${CAPTION.y + 34}">"התן מוביל את המתים אל</text>
-          <text x="${CAPTION.x + CAPTION.w - 18}" y="${CAPTION.y + 58}">הדלת. מנו את ההולכים</text>
-          <text x="${CAPTION.x + CAPTION.w - 18}" y="${CAPTION.y + 82}">מאחוריו —</text>
-          <text x="${CAPTION.x + CAPTION.w - 18}" y="${CAPTION.y + 112}">החרפושיות, אז הפרחים,</text>
-          <text x="${CAPTION.x + CAPTION.w - 18}" y="${CAPTION.y + 136}">אז ציפורי המגלן:</text>
-          <text x="${CAPTION.x + CAPTION.w - 18}" y="${CAPTION.y + 166}">כך מדברת הדלת."</text>
+        <g font-family="Heebo, 'Frank Ruhl Libre', var(--serif, Georgia, serif)" fill="#2e2210" font-size="16" direction="rtl" text-anchor="middle">
+          <text x="${CAPTION.x + CAPTION.w / 2}" y="${CAPTION.y + 34}">"התן מוביל את המתים אל</text>
+          <text x="${CAPTION.x + CAPTION.w / 2}" y="${CAPTION.y + 58}">הדלת. מנו את ההולכים</text>
+          <text x="${CAPTION.x + CAPTION.w / 2}" y="${CAPTION.y + 82}">מאחוריו —</text>
+          <text x="${CAPTION.x + CAPTION.w / 2}" y="${CAPTION.y + 112}">החרפושיות, אז הפרחים,</text>
+          <text x="${CAPTION.x + CAPTION.w / 2}" y="${CAPTION.y + 136}">אז ציפורי המגלן:</text>
+          <text x="${CAPTION.x + CAPTION.w / 2}" y="${CAPTION.y + 166}">כך מדברת הדלת."</text>
         </g>` })}
 
       <g data-mount="bolts">
@@ -98,7 +98,7 @@ export default {
       ${open ? `<g data-mount="inset">
         <rect x="${NICHE.x - 6}" y="${NICHE.y - 6}" width="${NICHE.w + 12}" height="${NICHE.h + 12}" rx="8" fill="#000" opacity="0.5"/>
         <rect x="${NICHE.x}" y="${NICHE.y}" width="${NICHE.w}" height="${NICHE.h}" rx="6" fill="#0a0703" stroke="#d4a72a" stroke-width="2"/>
-        ${amuletHere ? `<g class="beckon" transform="translate(${NICHE.x + NICHE.w / 2} ${NICHE.y + 74})"><ellipse cx="0" cy="0" rx="22" ry="28" fill="#2f6fb0" stroke="#f2d774" stroke-width="3"/><line x1="0" y1="-26" x2="0" y2="26" stroke="#f2d774" stroke-width="2"/><circle cx="0" cy="-32" r="9" fill="#f2d774"/></g>` : ''}
+        ${amuletHere ? `<g transform="translate(${NICHE.x + NICHE.w / 2} ${NICHE.y + 74})"><g class="beckon"><ellipse cx="0" cy="0" rx="22" ry="28" fill="#2f6fb0" stroke="#f2d774" stroke-width="3"/><line x1="0" y1="-26" x2="0" y2="26" stroke="#f2d774" stroke-width="2"/><circle cx="0" cy="-32" r="9" fill="#f2d774"/></g></g>` : ''}
       </g>` : ''}
 
       <path d="M0 900 L0 850 Q800 890 1600 850 L1600 900 Z" fill="#050301"/>

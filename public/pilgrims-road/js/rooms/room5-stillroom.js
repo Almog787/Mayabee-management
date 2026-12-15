@@ -152,8 +152,8 @@ export default {
           <text x="${R.chart.x + R.chart.w / 2}" y="${R.chart.y + 38}" font-size="18" text-anchor="middle" font-weight="bold">HORTUS SICCUS</text>
           ${['Papaver — פרח החלומות', 'Valeriana — שורש, כמגפיים ישנים', 'Mel — זהב הדבורים',
              'Cicuta — רוש ארסי. מוות.', 'Artemisia — לענה מרה', 'Urtica — סרפד', 'Mandragora — דודאים צורחים']
-            .map((t, i) => `<text x="${R.chart.x + R.chart.w - 18}" y="${R.chart.y + 68 + i * 26}" font-size="12.5" text-anchor="end">${t}</text>`).join('')}
-          <text x="${R.chart.x + R.chart.w - 18}" y="${R.chart.y + R.chart.h - 18}" font-size="12" text-anchor="end">נגד כיוון השמש: נגד השעון.</text>
+            .map((t, i) => `<text x="${R.chart.x + R.chart.w / 2}" y="${R.chart.y + 68 + i * 26}" font-size="12.5" direction="rtl" text-anchor="middle">${t}</text>`).join('')}
+          <text x="${R.chart.x + R.chart.w / 2}" y="${R.chart.y + R.chart.h - 18}" font-size="12" direction="rtl" text-anchor="middle">נגד כיוון השמש: נגד השעון.</text>
         </g>` })}
 
       <g data-mount="bracket">

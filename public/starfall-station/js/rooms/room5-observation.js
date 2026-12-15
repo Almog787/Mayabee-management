@@ -74,11 +74,11 @@ export default {
 
       <g class="sway slow">
         <rect x="360" y="580" width="120" height="90" rx="6" fill="#d7e8ff" transform="rotate(4 420 625)"/>
-        <g font-family="Heebo, Consolas, monospace" font-size="13" fill="#1d3a63" transform="rotate(4 420 625)">
-          <text x="376" y="602">▲=1  •=2</text>
-          <text x="376" y="622">◆=8  ◇=4</text>
-          <text x="376" y="642">○=0</text>
-          <text x="470" y="662" text-anchor="end" direction="rtl" font-size="11.5" fill="#5d7080">כיול — לא לאבד שוב</text>
+        <g font-family="Heebo, Consolas, monospace" font-size="13" fill="#1d3a63" transform="rotate(4 420 625)" text-anchor="middle">
+          <text x="420" y="602" direction="ltr">▲=1  •=2</text>
+          <text x="420" y="622" direction="ltr">◆=8  ◇=4</text>
+          <text x="420" y="642" direction="ltr">○=0</text>
+          <text x="420" y="662" direction="rtl" font-size="11.5" fill="#5d7080">כיול — לא לאבד שוב</text>
         </g>
       </g>
 

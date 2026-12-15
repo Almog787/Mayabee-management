@@ -102,11 +102,11 @@ export default {
       </g>
 
       ${panel({ ...PLAQUE, material: 'parchment', mount: 'nails', rx: 6, body: `
-        <g font-family="Heebo, 'Frank Ruhl Libre', Georgia, serif" fill="#2e2210" direction="rtl" text-anchor="end">
-          <text x="${PLAQUE.x + PLAQUE.w - 18}" y="${PLAQUE.y + 38}" font-size="18" font-weight="bold">"ארבעת חותמות הכסף הביתה:</text>
-          <text x="${PLAQUE.x + PLAQUE.w - 18}" y="${PLAQUE.y + 72}" font-size="16">שבצי כל תג בגומחה הנושאת את סמלו</text>
-          <text x="${PLAQUE.x + PLAQUE.w - 18}" y="${PLAQUE.y + 102}" font-size="16">(או לפי הפעמונים, מ-1 עד 4)</text>
-          <text x="${PLAQUE.x + PLAQUE.w - 18}" y="${PLAQUE.y + 136}" font-size="16" fill="#6b4f22">וקראי את המילה הפותחת את הדלת."</text>
+        <g font-family="Heebo, 'Frank Ruhl Libre', Georgia, serif" fill="#2e2210" direction="rtl" text-anchor="middle">
+          <text x="${PLAQUE.x + PLAQUE.w / 2}" y="${PLAQUE.y + 38}" font-size="17" font-weight="bold">"ארבעת חותמות הכסף הביתה:</text>
+          <text x="${PLAQUE.x + PLAQUE.w / 2}" y="${PLAQUE.y + 72}" font-size="15.5">שבצי כל תג בגומחה הנושאת את סמלו</text>
+          <text x="${PLAQUE.x + PLAQUE.w / 2}" y="${PLAQUE.y + 102}" font-size="15.5">(או לפי הפעמונים, מ-1 עד 4)</text>
+          <text x="${PLAQUE.x + PLAQUE.w / 2}" y="${PLAQUE.y + 136}" font-size="15.5" fill="#6b4f22">וקראי את המילה הפותחת את הדלת."</text>
         </g>` })}
 
       <g data-mount="floor">

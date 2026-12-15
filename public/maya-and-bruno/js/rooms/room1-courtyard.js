@@ -37,7 +37,7 @@ const ANSWER = [
   FRIEZE_ITEMS.filter(k => k === 'moon').length,        // 2
 ];
 
-const FRIEZE = { x: 460, y: 74, w: 840, h: 98 };
+const FRIEZE = { x: 460, y: 74, w: 840, h: 104 };
 const CAPTION = { x: 260, y: 270, w: 320, h: 196 };
 const BELL = { x: 590, y: 310, w: 92, h: 120 };
 const MAILBOX = { x: 250, y: 510, w: 155, h: 220 };
@@ -131,18 +131,18 @@ export default {
 
       <!-- Frieze above the courtyard arch -->
       ${panel({ ...FRIEZE, material: 'slate', mount: 'inset', rx: 6, body: `
-        <line x1="${FRIEZE.x + 18}" y1="${FRIEZE.y + 78}" x2="${FRIEZE.x + FRIEZE.w - 18}" y2="${FRIEZE.y + 78}" stroke="#525d78" stroke-width="2"/>
-        ${drawFrieze(FRIEZE.x + 48, FRIEZE.y + 46, 68, lit)}
-        ${!lit ? `<text x="${FRIEZE.x + FRIEZE.w / 2}" y="${FRIEZE.y + 92}" text-anchor="middle" direction="rtl" font-size="14" fill="#9aa7c4" font-family="Heebo, Georgia, serif">האפריז שרוי בצל — הדליקי את פנס הקיר כדי להבחין בערים</text>` : ''}` })}
+        <line x1="${FRIEZE.x + 18}" y1="${FRIEZE.y + 72}" x2="${FRIEZE.x + FRIEZE.w - 18}" y2="${FRIEZE.y + 72}" stroke="#525d78" stroke-width="2"/>
+        ${drawFrieze(FRIEZE.x + 48, FRIEZE.y + 42, 68, lit)}
+        ${!lit ? `<text x="${FRIEZE.x + FRIEZE.w / 2}" y="${FRIEZE.y + 92}" text-anchor="middle" direction="rtl" font-size="13.5" fill="#9aa7c4" font-family="Heebo, Georgia, serif">האפריז שרוי בצל — הדליקי את פנס הקיר כדי להבחין בערים</text>` : ''}` })}
 
       <!-- Watchman's parchment -->
       ${panel({ ...CAPTION, material: 'parchment', mount: 'pinned', rx: 4, body: `
-        <g font-family="Heebo, 'Frank Ruhl Libre', Georgia, serif" fill="#2e2210" direction="rtl" text-anchor="end">
-          <text x="${CAPTION.x + CAPTION.w - 18}" y="${CAPTION.y + 38}" font-size="18" font-weight="bold">"רק מי שער בלילה עובר בשער:</text>
-          <text x="${CAPTION.x + CAPTION.w - 18}" y="${CAPTION.y + 74}" font-size="16">מנו רק את השומרים הערים —</text>
-          <text x="${CAPTION.x + CAPTION.w - 18}" y="${CAPTION.y + 104}" font-size="16">חתולי טוקסידו ערים,</text>
-          <text x="${CAPTION.x + CAPTION.w - 18}" y="${CAPTION.y + 134}" font-size="16">עששיות דולקות, וירחים."</text>
-          <text x="${CAPTION.x + CAPTION.w - 18}" y="${CAPTION.y + 170}" font-size="14" fill="#6b4f22">(רדומים וכבויים אינם בתוקף)</text>
+        <g font-family="Heebo, 'Frank Ruhl Libre', Georgia, serif" fill="#2e2210" direction="rtl" text-anchor="middle">
+          <text x="${CAPTION.x + CAPTION.w / 2}" y="${CAPTION.y + 40}" font-size="17" font-weight="bold">"רק מי שער בלילה עובר בשער:</text>
+          <text x="${CAPTION.x + CAPTION.w / 2}" y="${CAPTION.y + 74}" font-size="16">מנו רק את השומרים הערים —</text>
+          <text x="${CAPTION.x + CAPTION.w / 2}" y="${CAPTION.y + 104}" font-size="16">חתולי טוקסידו ערים,</text>
+          <text x="${CAPTION.x + CAPTION.w / 2}" y="${CAPTION.y + 134}" font-size="16">עששיות דולקות, וירחים."</text>
+          <text x="${CAPTION.x + CAPTION.w / 2}" y="${CAPTION.y + 170}" font-size="14" fill="#6b4f22">(רדומים וכבויים אינם בתוקף)</text>
         </g>` })}
 
       <!-- Animated rusty brass doorbell -->
@@ -170,10 +170,10 @@ export default {
         <path d="M${PLANTER.x + 18} ${PLANTER.y + 74} L${PLANTER.x + 136} ${PLANTER.y + 74} L${PLANTER.x + 122} ${PLANTER.y + 148} L${PLANTER.x + 32} ${PLANTER.y + 148} Z" fill="url(#sk_stone)" stroke="#2c2418" stroke-width="2.5"/>
         <ellipse cx="${PLANTER.x + 56}" cy="${PLANTER.y + 62}" rx="28" ry="18" fill="#2f4d39"/>
         <ellipse cx="${PLANTER.x + 96}" cy="${PLANTER.y + 64}" rx="26" ry="16" fill="#243d2d"/>
-        ${!hasLighter ? `<g class="beckon" transform="translate(${PLANTER.x + 104} ${PLANTER.y + 52})">
+        ${!hasLighter ? `<g transform="translate(${PLANTER.x + 104} ${PLANTER.y + 52})"><g class="beckon">
           <rect x="-12" y="-15" width="24" height="28" rx="4" fill="#d9b65a" stroke="#2a1d05" stroke-width="2"/>
           <circle cx="0" cy="-2" r="5" fill="#ffb84d"/>
-        </g>` : ''}
+        </g></g>` : ''}
       </g>
 
       <!-- Iron wall lamp -->
@@ -189,7 +189,8 @@ export default {
       <g data-mount="bolts">
         ${open
           ? `<rect x="${GATE.x + 10}" y="${GATE.y + 20}" width="${GATE.w - 20}" height="${GATE.h - 30}" rx="8" fill="#070a14" opacity="0.88" stroke="#d9b150" stroke-width="3"/>
-             <text x="${GATE.x + GATE.w / 2}" y="${GATE.y + GATE.h / 2}" text-anchor="middle" direction="rtl" font-size="18" fill="#7cf0be" font-family="Heebo, Georgia, serif">השער אל החממה פתוח</text>`
+             <text x="${GATE.x + GATE.w / 2}" y="${GATE.y + GATE.h / 2 - 12}" text-anchor="middle" direction="rtl" font-size="17" fill="#7cf0be" font-family="Heebo, Georgia, serif">השער אל החממה</text>
+             <text x="${GATE.x + GATE.w / 2}" y="${GATE.y + GATE.h / 2 + 16}" text-anchor="middle" direction="rtl" font-size="18" font-weight="bold" fill="#7cf0be" font-family="Heebo, Georgia, serif">פתוח</text>`
           : `<rect x="${GATE.x + 18}" y="${GATE.y + 130}" width="${GATE.w - 36}" height="82" rx="8" fill="#101628" stroke="#d9b150" stroke-width="3" filter="url(#sk_drop)"/>
              <g font-family="Consolas, monospace" font-size="36" fill="#f7de8a" text-anchor="middle">
                ${d.map((v, i) => `<text x="${GATE.x + 54 + i * 50}" y="${GATE.y + 184}">${v}</text>`).join('')}
@@ -199,11 +200,11 @@ export default {
       <!-- Niche with silver collar seal -->
       ${open ? `<g data-mount="inset">
         <rect x="${NICHE.x}" y="${NICHE.y}" width="${NICHE.w}" height="${NICHE.h}" rx="8" fill="#0a0e1c" stroke="#d9b150" stroke-width="2.5"/>
-        ${tagHere ? `<g class="beckon" transform="translate(${NICHE.x + NICHE.w / 2} ${NICHE.y + 78})">
+        ${tagHere ? `<g transform="translate(${NICHE.x + NICHE.w / 2} ${NICHE.y + 78})"><g class="beckon">
           <circle cx="0" cy="0" r="28" fill="#18213a" stroke="#f7de8a" stroke-width="3"/>
           <circle cx="0" cy="0" r="21" fill="none" stroke="#5ea3d9" stroke-width="1.5"/>
           <text x="0" y="9" text-anchor="middle" font-size="24" fill="#f7de8a" font-family="Georgia, serif" font-weight="bold">M</text>
-        </g>` : ''}
+        </g></g>` : ''}
       </g>` : ''}
     </svg>`;
   },
@@ -276,9 +277,10 @@ export default {
     spots.push({
       id: 'caption', ...CAPTION, label: 'פתק השומר',
       onInteract(game) {
-        const html = `<p>"רק מי שער בלילה עובר בשער: מנו רק את השומרים הערים — חתולי טוקסידו ערים, עששיות דולקות, וירחים."</p>`;
+        const html = `<div class="parchment-note"><p><strong>"רק מי שער בלילה עובר בשער:</strong></p><p>מנו רק את השומרים הערים — חתולי טוקסידו ערים, עששיות דולקות, וירחים.</p><p style="opacity:0.75">(רדומים וכבויים אינם בתוקף)"</p></div>`;
         game.journal.add('note_ct_caption', { title: 'פתק שער החצר', category: 'note', html });
         game.say('"חתולי טוקסידו ערים, עששיות דולקות, וירחים." הפתק צורף לתיק הלילה.');
+        game.dialog({ title: 'פתק שער החצר', html });
       },
     });
 

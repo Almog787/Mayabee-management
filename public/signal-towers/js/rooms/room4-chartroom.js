@@ -51,13 +51,13 @@ export default {
       const west = WEST_ROCKS[c].startsWith('חסום');
       const east = !EAST_DEPTH[c].includes('עמוק');
       let mark = '';
-      if (isWest() && west) mark = `<text x="1180" y="${y + 6}" direction="rtl" text-anchor="end" font-size="18" fill="#ff8f8f" font-family="Heebo, 'Frank Ruhl Libre', Georgia, serif">✖ סלע</text>`;
-      else if (isWest()) mark = `<text x="1180" y="${y + 6}" direction="rtl" text-anchor="end" font-size="18" fill="#8fe0a0" font-family="Heebo, 'Frank Ruhl Libre', Georgia, serif">נקי</text>`;
-      else if (east) mark = `<text x="1180" y="${y + 6}" direction="rtl" text-anchor="end" font-size="17" fill="#ff8f8f" font-family="Heebo, 'Frank Ruhl Libre', Georgia, serif">${EAST_DEPTH[c].split(' — ')[0]} ✖</text>`;
-      else mark = `<text x="1180" y="${y + 6}" direction="rtl" text-anchor="end" font-size="17" fill="#8fe0a0" font-family="Heebo, 'Frank Ruhl Libre', Georgia, serif">${EAST_DEPTH[c].split(' — ')[0]}</text>`;
+      if (isWest() && west) mark = `<text x="1240" y="${y + 6}" direction="rtl" text-anchor="middle" font-size="18" fill="#ff8f8f" font-family="Heebo, 'Frank Ruhl Libre', Georgia, serif">✖ סלע</text>`;
+      else if (isWest()) mark = `<text x="1240" y="${y + 6}" direction="rtl" text-anchor="middle" font-size="18" fill="#8fe0a0" font-family="Heebo, 'Frank Ruhl Libre', Georgia, serif">נקי</text>`;
+      else if (east) mark = `<text x="1240" y="${y + 6}" direction="rtl" text-anchor="middle" font-size="17" fill="#ff8f8f" font-family="Heebo, 'Frank Ruhl Libre', Georgia, serif">${EAST_DEPTH[c].split(' — ')[0]} ✖</text>`;
+      else mark = `<text x="1240" y="${y + 6}" direction="rtl" text-anchor="middle" font-size="17" fill="#8fe0a0" font-family="Heebo, 'Frank Ruhl Libre', Georgia, serif">${EAST_DEPTH[c].split(' — ')[0]}</text>`;
       const sel = chosen === c ? 'stroke="#e8c85a" stroke-width="6"' : 'stroke="#5b6b7d" stroke-width="3" stroke-dasharray="10 8"';
       return `<line x1="360" y1="${y}" x2="1120" y2="${y}" ${sel}/>
-        <text x="320" y="${y + 7}" text-anchor="end" font-size="22" fill="#cfe4f0" font-family="Consolas, monospace">${c}</text>
+        <text x="315" y="${y + 7}" text-anchor="middle" font-size="22" fill="#cfe4f0" font-family="Consolas, monospace">${c}</text>
         ${mark}`;
     }).join('');
 

@@ -200,12 +200,14 @@ export default {
       </g>
 
       ${waxHere ? `
-      <g class="sway" transform="translate(${COMB_DX} 0)">
-        <path d="M250 300 Q244 340 262 360 Q292 366 300 330 Q304 300 280 288 Q260 282 250 300 Z" fill="#c9a227" stroke="#8a6a24" stroke-width="3"/>
-        <g fill="#a8842a" opacity="0.7">
-          <path d="M262 316 l6 -4 l6 4 l-2 7 l-8 0 z"/><path d="M276 328 l5 -3 l5 3 l-2 6 l-6 0 z"/>
+      <g transform="translate(${COMB_DX} 0)">
+        <g class="sway" style="transform-origin: 275px 325px;">
+          <path d="M250 300 Q244 340 262 360 Q292 366 300 330 Q304 300 280 288 Q260 282 250 300 Z" fill="#c9a227" stroke="#8a6a24" stroke-width="3"/>
+          <g fill="#a8842a" opacity="0.7">
+            <path d="M262 316 l6 -4 l6 4 l-2 7 l-8 0 z"/><path d="M276 328 l5 -3 l5 3 l-2 6 l-6 0 z"/>
+          </g>
+          <circle cx="255" cy="292" r="2.4" fill="#ffe08a" class="glow fast"/>
         </g>
-        <circle cx="255" cy="292" r="2.4" fill="#ffe08a" class="glow fast"/>
       </g>` : ''}
 
       <g data-mount="floor">

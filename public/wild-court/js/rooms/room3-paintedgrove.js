@@ -128,12 +128,12 @@ export default {
         <g transform="rotate(3 1155 365)" fill="#1e1a10" font-family="Heebo, 'Frank Ruhl Libre', Georgia, serif" opacity="0.92">
           <text x="1155" y="288" text-anchor="middle" direction="rtl" font-size="13" font-weight="700">חוקי הקרקע</text>
           <line x1="1075" y1="300" x2="1235" y2="300" stroke="#5aa552" stroke-width="1.5"/>
-          <text x="1240" y="330" text-anchor="end" direction="rtl" font-size="12">א · אין סמלים זהים</text>
-          <text x="1240" y="348" text-anchor="end" direction="rtl" font-size="12">    לאורך אותו גבול</text>
-          <text x="1240" y="384" text-anchor="end" direction="rtl" font-size="12">ג · הארה מתרחקת</text>
-          <text x="1240" y="402" text-anchor="end" direction="rtl" font-size="12">    מן היגואר</text>
-          <text x="1240" y="438" text-anchor="end" direction="rtl" font-size="12">ד · שלושה שכנים לכל</text>
-          <text x="1240" y="456" text-anchor="end" direction="rtl" font-size="12">    שטח; הכתר קשור לכולם</text>
+          <text x="1155" y="330" text-anchor="middle" direction="rtl" font-size="12">א · אין סמלים זהים</text>
+          <text x="1155" y="348" text-anchor="middle" direction="rtl" font-size="12">לאורך אותו גבול</text>
+          <text x="1155" y="384" text-anchor="middle" direction="rtl" font-size="12">ג · הארה מתרחקת</text>
+          <text x="1155" y="402" text-anchor="middle" direction="rtl" font-size="12">מן היגואר</text>
+          <text x="1155" y="438" text-anchor="middle" direction="rtl" font-size="12">ד · שלושה שכנים לכל</text>
+          <text x="1155" y="456" text-anchor="middle" direction="rtl" font-size="12">שטח; הכתר קשור לכולם</text>
         </g>
       </g>
 

@@ -52,7 +52,7 @@ export function initLandscapeAndPwa({ dialog, onOrientationChange }) {
 
   // 1. Service Worker registration
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+    navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).catch(() => {});
   }
 
   // 2. Capture native install prompt

@@ -60,7 +60,7 @@ export default {
         <text x="${BOARD.x + BOARD.w / 2}" y="${BOARD.y + 56}" text-anchor="middle" direction="rtl" font-size="14" fill="#d4a72a" font-family="Heebo, 'Frank Ruhl Libre', var(--serif, Georgia, serif)">"הסימנים מביטים אל המקום שממנו השורה מתחילה."</text>
         ${KEY.map(([g, l], i) => { const col = i % 3, rowi = Math.floor(i / 3); const x = BOARD.x + 70 + col * 130, y = BOARD.y + 118 + rowi * 104; return `<g transform="translate(${x} ${y})">${glyph(g, 'left')}<text x="34" y="9" font-size="24" fill="#f2d774" font-family="var(--serif, Georgia, serif)">${l}</text></g>`; }).join('')}
         <path d="M${BOARD.x + 34} ${BOARD.y + BOARD.h - 22} l26 0 m-26 0 l8 -6 m-8 6 l8 6" stroke="#d4a72a" stroke-width="2" fill="none"/>
-        <text x="${BOARD.x + BOARD.w - 28}" y="${BOARD.y + BOARD.h - 17}" text-anchor="end" direction="rtl" font-size="12" fill="#c9b98f" font-family="Heebo, 'Frank Ruhl Libre', var(--serif, Georgia, serif)">השורה הזו: הסימנים פונים שמאלה, לכן קוראים משמאל לימין</text>` })}
+        <text x="${BOARD.x + BOARD.w / 2}" y="${BOARD.y + BOARD.h - 17}" text-anchor="middle" direction="rtl" font-size="12" fill="#c9b98f" font-family="Heebo, 'Frank Ruhl Libre', var(--serif, Georgia, serif)">השורה הזו: הסימנים פונים שמאלה, לכן קוראים משמאל לימין</text>` })}
 
       <g data-mount="inset" font-family="Heebo, 'Frank Ruhl Libre', var(--serif, Georgia, serif)" direction="rtl" text-anchor="middle">
         <text x="${LINE.x + LINE.w / 2 + 2}" y="${LINE.y + 27}" font-size="17" fill="#0a0703" opacity="0.7">"קראי את שם אלת האמת, ואמרי אותו אל הארון."</text>
@@ -77,8 +77,8 @@ export default {
         ${done
           ? `<text x="${CAB.x + CAB.w / 2}" y="${CAB.y + 200}" text-anchor="middle" direction="rtl" font-size="18" fill="#5aa0d0" font-family="Heebo, 'Frank Ruhl Libre', var(--serif, Georgia, serif)">הארון עומד פתוח</text>`
           : `<text x="${CAB.x + CAB.w / 2}" y="${CAB.y + 160}" text-anchor="middle" direction="rtl" font-size="15" fill="#e8d6a8" font-family="Heebo, 'Frank Ruhl Libre', var(--serif, Georgia, serif)">אמרי את השם פנימה</text>`}
-        ${amuletHere ? `<g class="beckon" transform="translate(${CAB.x + CAB.w / 2} ${CAB.y + 150})">
-          <ellipse cx="0" cy="0" rx="20" ry="26" fill="#2f6fb0" stroke="#f2d774" stroke-width="3"/><circle cx="0" cy="-30" r="8" fill="#f2d774"/></g>` : ''}
+        ${amuletHere ? `<g transform="translate(${CAB.x + CAB.w / 2} ${CAB.y + 150})"><g class="beckon">
+          <ellipse cx="0" cy="0" rx="20" ry="26" fill="#2f6fb0" stroke="#f2d774" stroke-width="3"/><circle cx="0" cy="-30" r="8" fill="#f2d774"/></g></g>` : ''}
       </g>
 
       <g data-mount="wall">

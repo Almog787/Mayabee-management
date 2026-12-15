@@ -81,11 +81,13 @@ export default {
       <g data-mount="bolts">
         ${open
           ? `<rect x="${STRONG.x}" y="${STRONG.y}" width="${STRONG.w}" height="${STRONG.h}" fill="#171008"/>
-             <g class="beckon" transform="translate(${STRONG.x - 1110 + 10} ${STRONG.y - 250 + 40})">
-               <circle cx="1180" cy="520" r="9" fill="none" stroke="#d1a53f" stroke-width="4"/>
-               <path d="M1188 528 l24 24" stroke="#d1a53f" stroke-width="5" stroke-linecap="round"/>
-               <rect x="1220" y="430" width="110" height="64" rx="4" fill="#d9c493" transform="rotate(-4 1275 462)"/>
-               <rect x="1250" y="540" width="42" height="30" rx="5" fill="#e8dcc0"/>
+             <g transform="translate(${STRONG.x - 1110 + 10} ${STRONG.y - 250 + 40})">
+               <g class="beckon">
+                 <circle cx="1180" cy="520" r="9" fill="none" stroke="#d1a53f" stroke-width="4"/>
+                 <path d="M1188 528 l24 24" stroke="#d1a53f" stroke-width="5" stroke-linecap="round"/>
+                 <rect x="1220" y="430" width="110" height="64" rx="4" fill="#d9c493" transform="rotate(-4 1275 462)"/>
+                 <rect x="1250" y="540" width="42" height="30" rx="5" fill="#e8dcc0"/>
+               </g>
              </g>`
           : `<g transform="translate(${GRID.tx} ${GRID.ty}) scale(${GRID.k})">
              <rect x="1124" y="250" width="276" height="310" rx="8" fill="url(#sk_iron)" stroke="#171209" stroke-width="4"/>

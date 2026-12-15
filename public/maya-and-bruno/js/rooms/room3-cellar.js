@@ -100,20 +100,20 @@ export default {
         </g>
         <circle cx="${CLOCK.x + 70}" cy="${CLOCK.y + 82}" r="3.5" fill="#f7de8a"/>
         <rect x="${CLOCK.x + 34}" y="${CLOCK.y + 132}" width="72" height="170" rx="6" fill="#070a14" stroke="#6e531a" stroke-width="1.8"/>
-        <g class="mb-pendulum" transform="translate(${CLOCK.x + 70} ${CLOCK.y + 140})">
+        <g transform="translate(${CLOCK.x + 70} ${CLOCK.y + 140})"><g class="mb-pendulum">
           <line x1="0" y1="0" x2="0" y2="112" stroke="#d9b65a" stroke-width="3.5"/>
           <circle cx="0" cy="122" r="16" fill="url(#sk_brass)" stroke="#2a1d05" stroke-width="2"/>
-        </g>
+        </g></g>
       </g>
 
       ${cab
         ? panel({ ...CABINET, material: 'parchment', mount: 'nails', rx: 4, body: `
-          <g font-family="Heebo, Georgia, serif" fill="#2e2210" direction="rtl" text-anchor="end">
-            <text x="${CABINET.x + CABINET.w - 16}" y="${CABINET.y + 42}" font-size="16" font-weight="bold">פתק המרתף:</text>
-            <text x="${CABINET.x + CABINET.w - 16}" y="${CABINET.y + 76}" font-size="15">"קראי את תוויות</text>
-            <text x="${CABINET.x + CABINET.w - 16}" y="${CABINET.y + 104}" font-size="15">הבקבוקים לפי השעון:</text>
-            <text x="${CABINET.x + CABINET.w - 16}" y="${CABINET.y + 136}" font-size="15">התחילי ב-12:00 ונעי</text>
-            <text x="${CABINET.x + CABINET.w - 16}" y="${CABINET.y + 164}" font-size="15">עם כיוון המחוגים."</text>
+          <g font-family="Heebo, Georgia, serif" fill="#2e2210" direction="rtl" text-anchor="middle">
+            <text x="${CABINET.x + CABINET.w / 2}" y="${CABINET.y + 42}" font-size="16" font-weight="bold">פתק המרתף:</text>
+            <text x="${CABINET.x + CABINET.w / 2}" y="${CABINET.y + 76}" font-size="14.5">"קראי את תוויות</text>
+            <text x="${CABINET.x + CABINET.w / 2}" y="${CABINET.y + 104}" font-size="14.5">הבקבוקים לפי השעון:</text>
+            <text x="${CABINET.x + CABINET.w / 2}" y="${CABINET.y + 136}" font-size="14.5">התחילי ב-12:00 ונעי</text>
+            <text x="${CABINET.x + CABINET.w / 2}" y="${CABINET.y + 164}" font-size="14.5">עם כיוון המחוגים."</text>
           </g>` })
         : `<g data-mount="bolts">
             <rect x="${CABINET.x + 25}" y="${CABINET.y + 146}" width="160" height="40" rx="6" fill="#101628" stroke="#d9b150" stroke-width="2"/>
@@ -129,10 +129,10 @@ export default {
 
       ${open ? `<g data-mount="inset">
         <rect x="${NICHE.x}" y="${NICHE.y}" width="${NICHE.w}" height="${NICHE.h}" rx="8" fill="#0a0e1c" stroke="#f7de8a" stroke-width="2.5"/>
-        ${tagHere ? `<g class="beckon" transform="translate(${NICHE.x + NICHE.w / 2} ${NICHE.y + 70})">
+        ${tagHere ? `<g transform="translate(${NICHE.x + NICHE.w / 2} ${NICHE.y + 70})"><g class="beckon">
           <circle cx="0" cy="0" r="28" fill="#18213a" stroke="#f7de8a" stroke-width="3"/>
           <text x="0" y="9" text-anchor="middle" font-size="24" fill="#f7de8a" font-family="Georgia, serif" font-weight="bold">E</text>
-        </g>` : ''}
+        </g></g>` : ''}
       </g>` : ''}
     </svg>`;
   },

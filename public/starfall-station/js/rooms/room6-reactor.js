@@ -103,8 +103,8 @@ export default {
         ${BUSES.map((b, i) => `
           <g>
             <rect x="${BUS.x + 22}" y="${BUS.y + 64 + i * 62}" width="${BUS.w - 44}" height="52" rx="8" fill="#0d0a12" stroke="#26313f" stroke-width="2"/>
-            <text x="${BUS.x + BUS.w - 36}" y="${BUS.y + 85 + i * 62}" text-anchor="end" direction="rtl" font-size="12" fill="#9fb0c4" font-family="Heebo, Consolas, monospace">${b.name}</text>
-            <text x="${BUS.x + BUS.w - 36}" y="${BUS.y + 105 + i * 62}" text-anchor="end" direction="rtl" font-size="13" fill="${solved ? '#7bc47f' : '#8fa3b8'}" font-family="Heebo, Consolas, monospace">נדרש ${b.need} ${solved ? '— מוזן ✓' : ''}</text>
+            <text x="${BUS.x + BUS.w / 2}" y="${BUS.y + 85 + i * 62}" text-anchor="middle" direction="rtl" font-size="12" fill="#9fb0c4" font-family="Heebo, Consolas, monospace">${b.name}</text>
+            <text x="${BUS.x + BUS.w / 2}" y="${BUS.y + 105 + i * 62}" text-anchor="middle" direction="rtl" font-size="13" fill="${solved ? '#7bc47f' : '#8fa3b8'}" font-family="Heebo, Consolas, monospace">נדרש ${b.need} ${solved ? '— מוזן ✓' : ''}</text>
           </g>`).join('')}
         ${fuseOut ? '' : `
           <g class="flicker">

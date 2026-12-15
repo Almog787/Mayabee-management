@@ -75,10 +75,10 @@ export default {
       </g>
 
       ${panel({ ...CARVE, material: 'sandstone', mount: 'inset', rx: 4, body: `
-        <g font-family="Heebo, 'Frank Ruhl Libre', var(--serif, Georgia, serif)" fill="#2e2210" direction="rtl" text-anchor="end">
-          <text x="${CARVE.x + CARVE.w - 18}" y="${CARVE.y + 34}" font-size="19">"משקל הלב שלוש-עשרה דבן.</text>
-          <text x="${CARVE.x + CARVE.w - 18}" y="${CARVE.y + 66}" font-size="19">שלושה גביעים בכף הנוצה, ואף אחד</text>
-          <text x="${CARVE.x + CARVE.w - 18}" y="${CARVE.y + 98}" font-size="19">אינו נשאר ריק. השוו את הנוצה אליו."</text>
+        <g font-family="Heebo, 'Frank Ruhl Libre', var(--serif, Georgia, serif)" fill="#2e2210" direction="rtl" text-anchor="middle">
+          <text x="${CARVE.x + CARVE.w / 2}" y="${CARVE.y + 34}" font-size="18.5">"משקל הלב שלוש-עשרה דבן.</text>
+          <text x="${CARVE.x + CARVE.w / 2}" y="${CARVE.y + 66}" font-size="18.5">שלושה גביעים בכף הנוצה, ואף אחד</text>
+          <text x="${CARVE.x + CARVE.w / 2}" y="${CARVE.y + 98}" font-size="18.5">אינו נשאר ריק. השוו את הנוצה אליו."</text>
         </g>` })}
 
       <g data-mount="floor">

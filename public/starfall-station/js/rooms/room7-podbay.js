@@ -339,11 +339,11 @@ function arrayScene(state) {
       <rect x="${UA.con.x + 4}" y="${UA.con.y + 4}" width="${UA.con.w - 8}" height="${UA.con.h - 8}" rx="12" fill="none" stroke="${pass && cap && gel ? '#7bc47f' : '#2b3547'}" stroke-width="3"/>
       <text x="${UA.con.x + UA.con.w / 2}" y="${UA.con.y + 30}" text-anchor="middle" direction="rtl" font-size="14" fill="#cfd8e3" font-family="Heebo, Consolas, monospace">בקרת השידור</text>
       <text x="${UA.con.x + UA.con.w / 2}" y="${UA.con.y + 50}" text-anchor="middle" direction="rtl" font-size="11.5" fill="#4fd8d0" font-family="Heebo, Consolas, monospace">"שישה רסיסים יוצרים מילה. מיעוט הפסגות מדבר ראשון."</text>
-      <g font-family="Heebo, Consolas, monospace" font-size="12" direction="rtl" text-anchor="end">
-        <text x="${UA.con.x + UA.con.w - 30}" y="${UA.con.y + 82}" fill="${gel ? '#7bc47f' : '#ff8f8f'}">${gel ? '✓' : '✗'} פולט ${gel ? 'אוחה' : 'סדוק'}</text>
-        <text x="${UA.con.x + UA.con.w - 30}" y="${UA.con.y + 106}" fill="${cap ? '#7bc47f' : '#ff8f8f'}">${cap ? '✓' : '✗'} טעינה ${cap ? 'יושבת בשקע' : 'ריקה'}</text>
-        <text x="${UA.con.x + UA.con.w - 30}" y="${UA.con.y + 130}" fill="${pass ? '#7bc47f' : '#ff8f8f'}">${pass ? '✓' : '✗'} סיסמה קולית ${pass ? 'אוחזה ואושרה' : 'נדרשת'}</text>
-        <text x="${UA.con.x + UA.con.w - 30}" y="${UA.con.y + 154}" fill="${aligned ? '#7bc47f' : '#ff8f8f'}">${aligned ? '✓' : '✗'} צלחת ${aligned ? 'נעולה: AZ 117 · EL 43' : `AZ ${az} · EL ${el}`}</text>
+      <g font-family="Heebo, Consolas, monospace" font-size="12" direction="rtl" text-anchor="middle">
+        <text x="${UA.con.x + UA.con.w / 2}" y="${UA.con.y + 82}" fill="${gel ? '#7bc47f' : '#ff8f8f'}">${gel ? '✓' : '✗'} פולט ${gel ? 'אוחה' : 'סדוק'}</text>
+        <text x="${UA.con.x + UA.con.w / 2}" y="${UA.con.y + 106}" fill="${cap ? '#7bc47f' : '#ff8f8f'}">${cap ? '✓' : '✗'} טעינה ${cap ? 'יושבת בשקע' : 'ריקה'}</text>
+        <text x="${UA.con.x + UA.con.w / 2}" y="${UA.con.y + 130}" fill="${pass ? '#7bc47f' : '#ff8f8f'}">${pass ? '✓' : '✗'} סיסמה קולית ${pass ? 'אוחזה ואושרה' : 'נדרשת'}</text>
+        <text x="${UA.con.x + UA.con.w / 2}" y="${UA.con.y + 154}" fill="${aligned ? '#7bc47f' : '#ff8f8f'}">${aligned ? '✓' : '✗'} צלחת ${aligned ? 'נעולה: AZ 117 · EL 43' : `AZ ${az} · EL ${el}`}</text>
       </g>
       ${prepped
         ? `<rect x="${UA.con.x + 90}" y="${UA.con.y + 168}" width="260" height="34" rx="9" fill="rgba(79,216,208,0.18)" stroke="#4fd8d0" stroke-width="2.5" class="beckon"/>

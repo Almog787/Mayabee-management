@@ -104,12 +104,12 @@ export default {
           <text x="${S.cx - 32}" y="${S.topY + 107}" text-anchor="middle" font-size="18" fill="#f7de8a" font-family="Georgia, serif" font-weight="bold">H</text>
         </g>` : ''}
 
-        ${keyHere ? `<g class="beckon" transform="translate(${S.cx + 38} ${S.topY + 100})">
+        ${keyHere ? `<g transform="translate(${S.cx + 38} ${S.topY + 100})"><g class="beckon">
           <circle cx="0" cy="-10" r="9" fill="none" stroke="#f7de8a" stroke-width="3"/>
           <line x1="0" y1="-1" x2="0" y2="20" stroke="#f7de8a" stroke-width="3" stroke-linecap="round"/>
           <line x1="0" y1="12" x2="8" y2="12" stroke="#f7de8a" stroke-width="3"/>
           <line x1="0" y1="18" x2="6" y2="18" stroke="#f7de8a" stroke-width="3"/>
-        </g>` : ''}
+        </g></g>` : ''}
       </g>
 
       <!-- Midnight Orchid on botanical pedestal -->
@@ -127,10 +127,10 @@ export default {
       </g>
 
       ${panel({ ...CARVE, material: 'parchment', mount: 'easel', floorY: 790, rx: 4, body: `
-        <g font-family="Heebo, 'Frank Ruhl Libre', Georgia, serif" fill="#2e2210" direction="rtl" text-anchor="end">
-          <text x="${CARVE.x + CARVE.w - 18}" y="${CARVE.y + 38}" font-size="18" font-weight="bold">"משקל הכד הוא 14 גרם.</text>
-          <text x="${CARVE.x + CARVE.w - 18}" y="${CARVE.y + 74}" font-size="16">שלוש צלוחיות בכף השנייה —</text>
-          <text x="${CARVE.x + CARVE.w - 18}" y="${CARVE.y + 108}" font-size="16">מלאי את שלושתן כך שיתאזנו."</text>
+        <g font-family="Heebo, 'Frank Ruhl Libre', Georgia, serif" fill="#2e2210" direction="rtl" text-anchor="middle">
+          <text x="${CARVE.x + CARVE.w / 2}" y="${CARVE.y + 38}" font-size="17" font-weight="bold">"משקל הכד הוא 14 גרם.</text>
+          <text x="${CARVE.x + CARVE.w / 2}" y="${CARVE.y + 74}" font-size="15.5">שלוש צלוחיות בכף השנייה —</text>
+          <text x="${CARVE.x + CARVE.w / 2}" y="${CARVE.y + 108}" font-size="15.5">מלאי את שלושתן כך שיתאזנו."</text>
         </g>` })}
 
       <g data-mount="floor">

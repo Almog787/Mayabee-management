@@ -65,11 +65,11 @@ export default {
 
       <!-- פתק תוכנית הצוות: הכלל לארבע שלך -->
       ${panel({ x: 150, y: 330, w: 300, h: 130, material: 'paper', mount: 'pinned', tilt: -2, body: `
-        <g font-family="Heebo, 'Frank Ruhl Libre', Georgia, serif" fill="#26221a" text-anchor="end" direction="rtl" transform="rotate(-2 300 395)">
-          <text x="432" y="362" font-size="14" font-weight="bold">${isHand() ? 'תוכנית — סנוור המצלמות' : 'תוכנית — ניתוב השידור'}</text>
-          <text x="432" y="388" font-size="13">סובבי כל אחת רבע-מעגל</text>
-          <text x="432" y="408" font-size="13">עם כיוון השעון מהמקום שבו</text>
-          <text x="432" y="428" font-size="13">השותף מדווח ש${isHand() ? 'היא רשומה.' : 'הוא מחווט.'}</text>
+        <g font-family="Heebo, 'Frank Ruhl Libre', Georgia, serif" fill="#26221a" text-anchor="middle" direction="rtl" transform="rotate(-2 300 395)">
+          <text x="300" y="362" font-size="14" font-weight="bold">${isHand() ? 'תוכנית — סנוור המצלמות' : 'תוכנית — ניתוב השידור'}</text>
+          <text x="300" y="388" font-size="13">סובבי כל אחת רבע-מעגל</text>
+          <text x="300" y="408" font-size="13">עם כיוון השעון מהמקום שבו</text>
+          <text x="300" y="428" font-size="13">השותף מדווח ש${isHand() ? 'היא רשומה.' : 'הוא מחווט.'}</text>
         </g>` })}
 
       ${done ? `<text x="800" y="820" text-anchor="middle" direction="rtl" font-size="18" fill="#8fe0a0" font-family="Heebo, 'Frank Ruhl Libre', Georgia, serif">${isHand() ? 'כל פינה מכוסה — המסלול חשוך' : 'כל ארבעת הערוצים מנותבים — השידור שלם'}</text>` : ''}

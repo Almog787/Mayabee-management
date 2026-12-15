@@ -135,11 +135,11 @@ export default {
           font-family="Heebo, Consolas, monospace">${flow ? 'מעגל: סגור ✓' : 'מעגל: מנותק'}</text>` })}
 
       ${panel({ ...NOTE, material: 'paper', mount: 'pinned', tilt: 3, body: `
-        <g font-family="Heebo, Consolas, monospace" fill="#26221a" direction="rtl" text-anchor="end" transform="rotate(3 ${NOTE.x + NOTE.w / 2} ${NOTE.y + NOTE.h / 2})">
-          <text x="${NOTE.x + NOTE.w - 10}" y="${NOTE.y + 24}" font-size="11" font-weight="bold">פתק שירות · צומת B-2</text>
-          <text x="${NOTE.x + NOTE.w - 10}" y="${NOTE.y + 42}" font-size="11.5">מצמד מרכזי</text>
-          <text x="${NOTE.x + NOTE.w - 10}" y="${NOTE.y + 58}" font-size="11.5">נגזר בפינוי.</text>
-          <text x="${NOTE.x + NOTE.w - 10}" y="${NOTE.y + 75}" font-size="11.5">עקפו מעליו.</text>
+        <g font-family="Heebo, Consolas, monospace" fill="#26221a" direction="rtl" text-anchor="middle" transform="rotate(3 ${NOTE.x + NOTE.w / 2} ${NOTE.y + NOTE.h / 2})">
+          <text x="${NOTE.x + NOTE.w / 2}" y="${NOTE.y + 24}" font-size="11" font-weight="bold">פתק שירות · צומת B-2</text>
+          <text x="${NOTE.x + NOTE.w / 2}" y="${NOTE.y + 42}" font-size="11.5">מצמד מרכזי</text>
+          <text x="${NOTE.x + NOTE.w / 2}" y="${NOTE.y + 58}" font-size="11.5">נגזר בפינוי.</text>
+          <text x="${NOTE.x + NOTE.w / 2}" y="${NOTE.y + 75}" font-size="11.5">עקפו מעליו.</text>
         </g>` })}
 
       <g data-mount="wall">

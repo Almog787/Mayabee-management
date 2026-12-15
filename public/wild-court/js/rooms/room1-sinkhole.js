@@ -156,9 +156,11 @@ export default {
           : ''}
       </g>
 
-      <g class="sway" style="transform-origin: 900px 812px;" transform="translate(256 12)">
-        <rect x="600" y="770" width="88" height="60" rx="2" fill="#e4dcc0" stroke="#b9a878" stroke-width="2" transform="rotate(6 644 800)"/>
-        <path d="M612 786 h64 M612 796 h58 M612 806 h62 M612 816 h40" stroke="#9a8a5c" stroke-width="1.4" transform="rotate(6 644 800)"/>
+      <g transform="translate(256 12)">
+        <g class="sway" style="transform-origin: 644px 800px;">
+          <rect x="600" y="770" width="88" height="60" rx="2" fill="#e4dcc0" stroke="#b9a878" stroke-width="2" transform="rotate(6 644 800)"/>
+          <path d="M612 786 h64 M612 796 h58 M612 806 h62 M612 816 h40" stroke="#9a8a5c" stroke-width="1.4" transform="rotate(6 644 800)"/>
+        </g>
       </g>
 
       <g style="animation: sink_drift_a 10s ease-in-out infinite"><circle cx="520" cy="440" r="4" fill="#ffe08a" class="glow fast"/></g>

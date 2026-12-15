@@ -106,8 +106,8 @@ export default {
       ${panel({ ...MAN, material: 'glass', mount: 'bolts', rx: 8, body: `
         <text x="${MAN.x + MAN.w / 2}" y="${MAN.y + 28}" text-anchor="middle" direction="rtl" font-size="13" fill="#4fd8d0" font-family="Heebo, Consolas, monospace">רשימת צוות</text>
         ${['אוקאפור — פונה ✓', 'איברה — פונה ✓', 'צ׳ן — פונה ✓', 'דלקרואה — פונה ✓', 'סנדובל — פונה ✓'].map((t, i) =>
-          `<text x="${MAN.x + MAN.w - 18}" y="${MAN.y + 50 + i * 18}" text-anchor="end" direction="rtl" font-size="11.5" fill="#7bc47f" font-family="Heebo, Consolas, monospace">${t}</text>`).join('')}
-        <text x="${MAN.x + MAN.w - 18}" y="${MAN.y + 148}" text-anchor="end" direction="rtl" font-size="11.5" fill="#ff8f8f" font-family="Heebo, Consolas, monospace" class="flicker">ווס, א. — נפטרה · גיבוי: הושלם</text>` })}
+          `<text x="${MAN.x + MAN.w / 2}" y="${MAN.y + 50 + i * 18}" text-anchor="middle" direction="rtl" font-size="11.5" fill="#7bc47f" font-family="Heebo, Consolas, monospace">${t}</text>`).join('')}
+        <text x="${MAN.x + MAN.w / 2}" y="${MAN.y + 148}" text-anchor="middle" direction="rtl" font-size="11.5" fill="#ff8f8f" font-family="Heebo, Consolas, monospace" class="flicker">ווס, א. — נפטרה · גיבוי: הושלם</text>` })}
 
       <g data-mount="wall">
         ${open ? `
